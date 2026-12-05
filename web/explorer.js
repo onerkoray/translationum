@@ -118,6 +118,26 @@ function recordLanguages(record) {
   return values(record, "target_language").map(code => languages[code] ?? code).join(" · ") || "Dil kaydı yok";
 }
 
+const outcomes = [
+  ["grouped_records", "Gruplanan", "grouped"],
+  ["without_work_authority", "Eser otoritesi yok", "missing"],
+  ["singleton_records", "Tekil otorite", "singleton"],
+  ["ambiguous_authorities", "Belirsiz", "ambiguous"],
+  ["without_record_id", "Kayıt kimliği yok", "missing-id"]
+];
+
+function reportStats(report) {
+  const counts = report.counts;
+  if (!counts || !Number.isSafeInteger(counts.records) || counts.records < 0
+      || !outcomes.every(([key]) => Number.isSafeInteger(counts[key]) && counts[key] >= 0)
+      || outcomes.reduce((sum, [key]) => sum + counts[key], 0) !== counts.records
+      || counts.grouped_records !== report.groups.reduce((sum, group) => sum + group.members.length, 0)
+      || counts.ambiguous_authorities !== report.ambiguous_records.length) {
+    return null;
+  }
+  return counts;
+}
+
 function setup() {
   const get = id => document.getElementById(id);
   const [input, status, workspace, query, results, groupList, work, edition, provenance, sourcePanel] =
@@ -127,6 +147,45 @@ function setup() {
   let report;
   let selection;
   let generation = 0;
+
+  const analytics = get("analytics");
+  const metrics = get("metrics");
+  const distribution = get("distribution-bar");
+  const legend = get("distribution-legend");
+  const formatNumber = new Intl.NumberFormat("tr-TR");
+  const formatPercent = new Intl.NumberFormat("tr-TR", { style: "percent", maximumFractionDigits: 1 });
+
+  function showAnalytics(data) {
+    const counts = reportStats(data);
+    analytics.hidden = !counts;
+    if (!counts) return;
+    const coverage = counts.records ? formatPercent.format(counts.grouped_records / counts.records) : "—";
+    const cards = [
+      ["Taranan kayıt", formatNumber.format(counts.records)],
+      ["Eser önerisi", formatNumber.format(data.groups.length)],
+      ["Gruplama kapsamı", coverage],
+      ["Editör incelemesi", formatNumber.format(counts.ambiguous_authorities)]
+    ];
+    metrics.replaceChildren(...cards.map(([label, value]) => {
+      const card = create("div", undefined, "metric");
+      card.append(create("span", label), create("strong", value));
+      return card;
+    }));
+    distribution.replaceChildren();
+    legend.replaceChildren();
+    for (const [key, label, theme] of outcomes) {
+      if (counts[key] > 0) {
+        const segment = create("span", undefined, theme);
+        segment.style.flexGrow = String(counts[key]);
+        distribution.append(segment);
+      }
+      const item = create("li");
+      item.append(create("span", undefined, "swatch " + theme), create("span", label),
+        create("strong", formatNumber.format(counts[key])));
+      legend.append(item);
+    }
+    distribution.hidden = counts.records === 0;
+  }
 
   function showRecord(record) {
     const rows = create("ul", undefined, "evidence");
@@ -224,6 +283,7 @@ function setup() {
     const current = ++generation;
     status.textContent = "Rapor okunuyor…";
     workspace.hidden = true;
+    analytics.hidden = true;
     try {
       const data = validateReport(await read());
       if (current !== generation) return;
@@ -235,6 +295,7 @@ function setup() {
       query.value = "";
       sourcePanel.open = false;
       showSource(data);
+      showAnalytics(data);
       search();
       workspace.hidden = false;
       status.textContent = data.provenance.source + " · " + data.groups.length + " eser önerisi"
@@ -272,4 +333,4 @@ function setup() {
 }
 
 if (typeof document !== "undefined") setup();
-if (typeof module !== "undefined") module.exports = { validateReport, title, matches, sourceURL };
+if (typeof module !== "undefined") module.exports = { validateReport, title, matches, sourceURL, reportStats };
