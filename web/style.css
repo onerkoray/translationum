@@ -39,3 +39,5 @@ summary { cursor: pointer; font-weight: 650; }
 .flag { color: var(--accent); font-weight: 650; }
 @media (max-width: 730px) { .workspace { grid-template-columns: 1fr; gap: 1rem; } .detail { padding: 1rem; } }
 @media (max-width: 420px) { main,.masthead { width: calc(100% - 1.5rem); } .masthead { flex-wrap: wrap; } .evidence li { grid-template-columns: 1fr; gap: .15rem; } }
+
+.examples:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem; }

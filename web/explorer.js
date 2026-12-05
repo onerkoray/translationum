@@ -177,16 +177,17 @@ function setup() {
     ]));
   }
 
-  input.addEventListener("change", async () => {
-    const file = input.files[0];
+  async function loadReport(read, activeExample) {
     const current = ++generation;
-    if (!file) return;
     status.textContent = "Rapor okunuyorâ€¦";
     workspace.hidden = true;
     try {
-      const data = validateReport(JSON.parse(await file.text()));
+      const data = validateReport(await read());
       if (current !== generation) return;
       report = data;
+      for (const button of examples) {
+        button.setAttribute("aria-pressed", String(button === activeExample));
+      }
       selection = undefined;
       query.value = "";
       sourcePanel.open = false;
@@ -198,7 +199,28 @@ function setup() {
     } catch (error) {
       if (current === generation) status.textContent = "Rapor aÃ§Ä±lamadÄ±. " + error.message;
     }
+  }
+
+  input.addEventListener("change", () => {
+    const file = input.files[0];
+    if (file) loadReport(async () => JSON.parse(await file.text()));
   });
+
+  const examples = [...document.querySelectorAll("[data-example]")];
+  if (location.protocol === "https:" || location.protocol === "http:") {
+    document.querySelector(".examples").hidden = false;
+    for (const button of examples) {
+      button.addEventListener("click", () => {
+        input.value = "";
+        loadReport(async () => {
+          const response = await fetch("examples/bnf-" + button.dataset.example + ".json");
+          if (!response.ok) throw new Error("Örnek rapor indirilemedi.");
+          return response.json();
+        }, button);
+      });
+    }
+    examples[0].click();
+  }
 
   query.addEventListener("input", () => { if (report) search(); });
 }

@@ -11,12 +11,17 @@
 <body>
   <header class="masthead">
     <a href="index.html" class="brand">Translationum</a>
-    <span>Katalog araştırma pilotu</span>
+    <a href="https://github.com/onerkoray/translationum">GitHub</a>
   </header>
   <main>
     <section class="intro">
       <h1>Çeviri kataloğu</h1>
-      <p>Baskıları karşılaştırın. Her eser bağlantısının dayandığı katalog alanını görün.</p>
+      <p>Baskıları karşılaştırın. Önerilen eser bağlantılarının dayandığı katalog alanlarını inceleyin.</p>
+      <div class="examples" role="group" aria-label="BnF örnekleri" hidden>
+        <button type="button" data-example="camus" aria-pressed="false">Camus · L’Étranger</button>
+        <button type="button" data-example="kafka" aria-pressed="false">Kafka · Die Verwandlung</button>
+      </div>
+      <p><a href="https://github.com/onerkoray/translationum/tree/main/docs/quality/edition-audit">Katalog denetimi</a></p>
       <label for="report">Eser inceleme raporu</label>
       <input id="report" type="file" accept=".json,application/json">
       <p id="status" role="status">Başlamak için translationum-review ile üretilen bir JSON raporu açın.</p>
