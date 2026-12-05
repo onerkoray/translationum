@@ -47,6 +47,17 @@
         </div>
         <p class="count" id="result-count" aria-live="polite"></p>
         <div id="groups" class="list"></div>
+        <section class="ledger" aria-labelledby="ledger-title">
+          <h3 id="ledger-title">İnceleme oturumu</h3>
+          <p id="review-progress" class="subtle"></p>
+          <progress id="review-progress-bar" aria-labelledby="ledger-title"></progress>
+          <div class="ledger-actions">
+            <button id="next-pending" type="button">Sıradaki kayıt</button>
+            <button id="export-decisions" type="button">Kararları indir</button>
+            <label class="file-control" for="import-decisions">Karar dosyası aç<input id="import-decisions" type="file" accept=".json,application/json"></label>
+          </div>
+          <p id="ledger-status" role="status"></p>
+        </section>
         <section id="review-panel" hidden aria-labelledby="review-title">
           <h3 id="review-title">Editör incelemesi</h3>
           <div id="review-records" class="list"></div>
@@ -55,6 +66,22 @@
       <section class="detail" aria-label="Seçilen eser veya katalog kaydı">
         <div id="work"></div>
         <div id="edition"></div>
+        <form id="decision-form" class="decision-form" hidden>
+          <h3>Editör kararı</h3>
+          <label for="decision">Karar</label>
+          <select id="decision" required>
+            <option value="">Karar seçin</option>
+            <option value="accepted">Eser bağlantısını kabul et</option>
+            <option value="rejected">Bağlantıyı reddet</option>
+            <option value="deferred">İncelemeye bırak</option>
+          </select>
+          <label for="decision-authority" id="authority-label" hidden>Seçilen eser otoritesi</label>
+          <select id="decision-authority" hidden></select>
+          <label for="decision-note">Gerekçe</label>
+          <textarea id="decision-note" rows="3" required maxlength="2000"></textarea>
+          <button type="submit">Kararı kaydet</button>
+          <button id="remove-decision" type="button" hidden>Kararı kaldır</button>
+        </form>
         <details id="source-panel">
           <summary>Raporun kaynağı</summary>
           <div id="provenance"></div>

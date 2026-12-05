@@ -10,7 +10,8 @@
 
 Phase 0 has a Rust coverage CLI, streaming record evidence, and [initial SRU reports](docs/quality/README.md).
 A preliminary same-catalogue work-link review groups exact uniform-title authority references.
-A local explorer opens review JSON and exposes editions, MARC evidence, and provenance.
+The local explorer opens review JSON, exposes MARC evidence and provenance,
+and exports reasoned editorial decisions tied to the exact input report.
 The [edition-link audit](docs/quality/edition-audit/README.md) measured 90.1% target-link precision on the targeted BnF sample and no proposals on the DNB sample. The public work-link release remains on hold. Bulk-export coverage and independent editorial validation remain open.
 
 Estimated first public release: 8–12 months at 6–8 hours a week.

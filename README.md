@@ -79,6 +79,14 @@ MARC evidence and open the source panel to inspect provenance and checksums.
 Records linked to multiple work authorities appear in the editorial review
 section, where you can inspect the competing references and their MARC fields.
 
+For each proposed or ambiguous record, save an acceptance, rejection or
+deferral with a reason. An acceptance on an ambiguous record requires
+choosing one of its reported authority references. Use **Sıradaki kayıt**
+to move to the next unresolved record. Download the decisions before closing
+the page and import them with the same catalogue report to resume. Imports
+are verified against the report identity and preserve existing session
+decisions. The JSON ledger carries the source and report checksums.
+
 Try the bundled BnF reports for [Camus’ *L’Étranger*](web/examples/bnf-camus.json)
 or [Kafka’s *Die Verwandlung*](web/examples/bnf-kafka.json). Save the JSON
 file and open it in the explorer. The reports contain candidate links and

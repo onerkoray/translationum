@@ -25,15 +25,21 @@ function validateReport(report) {
       || !Array.isArray(report.groups) || !Array.isArray(report.ambiguous_records)) {
     throw new Error("Beklenen Translationum eser inceleme raporu açılamadı.");
   }
+  const recordIds = new Set();
+  function uniqueRecord(record) {
+    validateRecord(record);
+    if (recordIds.has(record.record_id)) throw new Error("Raporda aynı kayıt kimliği tekrarlanıyor.");
+    recordIds.add(record.record_id);
+  }
   for (const group of report.groups) {
-    if (!isText(group?.authority?.value) || !Array.isArray(group.original_languages)
+    if (!isText(group?.authority?.value) || !isText(group?.authority?.subfield) || !Array.isArray(group.original_languages)
         || !group.original_languages.every(isText) || typeof group.conflicting_original_languages !== "boolean"
         || !Array.isArray(group.members) || group.members.length < 2) {
       throw new Error("Eser grubu geçersiz.");
     }
-    group.members.forEach(validateRecord);
+    group.members.forEach(uniqueRecord);
   }
-  report.ambiguous_records.forEach(validateRecord);
+  report.ambiguous_records.forEach(uniqueRecord);
   return report;
 }
 
@@ -138,6 +144,59 @@ function reportStats(report) {
   return counts;
 }
 
+const ledgerSchema = "translationum.editorial-decisions/1";
+
+function reviewItems(report) {
+  const items = new Map();
+  for (const group of report.groups) {
+    for (const record of group.members) {
+      items.set(record.record_id, { record, group, authorities: [group.authority] });
+    }
+  }
+  for (const record of report.ambiguous_records) {
+    const authorities = [...new Map(record.evidence
+      .filter(entry => entry.kind === "work_authority_id" && isText(entry.subfield))
+      .map(({ subfield, value }) => [JSON.stringify([subfield, value]), { subfield, value }])).values()];
+    items.set(record.record_id, { record, group: undefined, authorities });
+  }
+  return items;
+}
+
+function ledgerIdentity(report) {
+  const p = report.provenance;
+  return { source: p.source, rule: report.rule, mapping_version: p.mapping_version,
+    input_sha256: p.input_sha256, observation_export_sha256: p.observation_export_sha256 };
+}
+
+function validateDecision(decision, item) {
+  if (!item || !["accepted", "rejected", "deferred"].includes(decision?.status)
+      || !isText(decision.reason) || decision.reason.length > 2000) {
+    throw new Error("Karar, kayıt kimliği veya gerekçe geçersiz.");
+  }
+  const authority = decision.status === "accepted"
+    ? item.authorities.find(entry => entry.subfield === decision.authority?.subfield
+      && entry.value === decision.authority?.value)
+    : null;
+  if (decision.status === "accepted" ? !authority : decision.authority !== null) {
+    throw new Error("Karar geçerli bir eser otoritesine bağlı değil.");
+  }
+  return { record_id: item.record.record_id, status: decision.status, authority, reason: decision.reason.trim() };
+}
+
+function readLedger(data, report, items) {
+  if (data?.schema !== ledgerSchema || !Array.isArray(data.decisions)
+      || Object.entries(ledgerIdentity(report)).some(([key, value]) => data.report?.[key] !== value)) {
+    throw new Error("Karar dosyası bu katalog raporuna ait değil.");
+  }
+  const decisions = new Map();
+  for (const row of data.decisions) {
+    const decision = validateDecision(row, items.get(row?.record_id));
+    if (decisions.has(decision.record_id)) throw new Error("Karar dosyasında kayıt tekrarı var.");
+    decisions.set(decision.record_id, decision);
+  }
+  return decisions;
+}
+
 function setup() {
   const get = id => document.getElementById(id);
   const [input, status, workspace, query, results, groupList, work, edition, provenance, sourcePanel] =
@@ -154,6 +213,124 @@ function setup() {
   const legend = get("distribution-legend");
   const formatNumber = new Intl.NumberFormat("tr-TR");
   const formatPercent = new Intl.NumberFormat("tr-TR", { style: "percent", maximumFractionDigits: 1 });
+
+  const form = get("decision-form");
+  const verdict = get("decision");
+  const authority = get("decision-authority");
+  const authorityLabel = get("authority-label");
+  const note = get("decision-note");
+  const remove = get("remove-decision");
+  const progress = get("review-progress");
+  const progressBar = get("review-progress-bar");
+  const ledgerStatus = get("ledger-status");
+  const next = get("next-pending");
+  const exportButton = get("export-decisions");
+  const importInput = get("import-decisions");
+  let items = new Map();
+  let decisions = new Map();
+  const sessions = new Map();
+  let activeItem;
+  let preferredRecord;
+
+  function showProgress() {
+    const resolved = [...decisions.values()].filter(row => row.status !== "deferred").length;
+    progress.textContent = `${resolved} / ${items.size} kayıt karara bağlandı`
+      + (decisions.size > resolved ? ` · ${decisions.size - resolved} ertelendi` : "");
+    progressBar.max = items.size || 1;
+    progressBar.value = resolved;
+    next.disabled = resolved === items.size;
+    exportButton.disabled = decisions.size === 0;
+  }
+
+  function showAuthority() {
+    const choose = activeItem?.authorities.length > 1 && verdict.value === "accepted";
+    authority.hidden = authorityLabel.hidden = !choose;
+    authority.required = Boolean(choose);
+  }
+
+  function showDecision(record) {
+    activeItem = items.get(record.record_id);
+    const saved = decisions.get(record.record_id);
+    form.hidden = !activeItem;
+    verdict.value = saved?.status ?? "";
+    note.value = saved?.reason ?? "";
+    remove.hidden = !saved;
+    authority.replaceChildren(new Option("Otorite seçin", ""), ...activeItem.authorities
+      .map((entry, index) => new Option(`$${entry.subfield} · ${entry.value}`, String(index))));
+    authority.value = saved?.authority
+      ? String(activeItem.authorities.findIndex(entry => entry.value === saved.authority.value
+        && entry.subfield === saved.authority.subfield)) : "";
+    showAuthority();
+  }
+
+  function saveDecision(event) {
+    event.preventDefault();
+    try {
+      const picked = activeItem.authorities.length === 1 ? activeItem.authorities[0]
+        : (authority.value === "" ? undefined : activeItem.authorities[Number(authority.value)]);
+      const decision = validateDecision({ status: verdict.value, reason: note.value,
+        authority: verdict.value === "accepted" ? picked : null }, activeItem);
+      decisions.set(decision.record_id, decision);
+      showProgress();
+      showDecision(activeItem.record);
+      ledgerStatus.textContent = "Karar kaydedildi. Oturumu saklamak için karar dosyasını indirin.";
+    } catch (error) {
+      ledgerStatus.textContent = error.message;
+    }
+  }
+
+  verdict.addEventListener("change", showAuthority);
+  form.addEventListener("submit", saveDecision);
+  remove.addEventListener("click", () => {
+    if (!activeItem) return;
+    decisions.delete(activeItem.record.record_id);
+    showProgress();
+    showDecision(activeItem.record);
+    ledgerStatus.textContent = "Karar kaldırıldı.";
+  });
+  next.addEventListener("click", () => {
+    const queue = [...items.values()];
+    const position = queue.indexOf(activeItem) + 1;
+    const item = [...queue.slice(position), ...queue.slice(0, position)]
+      .find(entry => !decisions.has(entry.record.record_id)
+        || decisions.get(entry.record.record_id).status === "deferred");
+    if (!item) return;
+    query.value = "";
+    selection = item.group ?? item.record;
+    preferredRecord = item.record;
+    search();
+    verdict.focus();
+  });
+  exportButton.addEventListener("click", () => {
+    const rows = [...items.keys()].flatMap(id => decisions.has(id) ? [decisions.get(id)] : []);
+    const json = JSON.stringify({ schema: ledgerSchema, report: ledgerIdentity(report), decisions: rows }, null, 2);
+    const url = URL.createObjectURL(new Blob([json + "\n"], { type: "application/json" }));
+    const link = create("a");
+    link.href = url;
+    link.download = "translationum-decisions.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  importInput.addEventListener("change", async () => {
+    const file = importInput.files[0];
+    importInput.value = "";
+    const current = generation;
+    if (!file || !report) return;
+    try {
+      const loaded = JSON.parse(await file.text());
+      if (current !== generation) return;
+      const incoming = readLedger(loaded, report, items);
+      // Existing decisions take precedence so an older file cannot overwrite edits.
+      for (const [id, decision] of incoming) {
+        if (!decisions.has(id)) decisions.set(id, decision);
+      }
+      showProgress();
+      if (activeItem) showDecision(activeItem.record);
+      ledgerStatus.textContent = "Dosya açıldı. Bu oturumdaki mevcut kararlar korundu.";
+    } catch (error) {
+      if (current === generation) ledgerStatus.textContent = error.message;
+    }
+  });
 
   function showAnalytics(data) {
     const counts = reportStats(data);
@@ -201,16 +378,21 @@ function setup() {
       rows.append(row);
     }
     edition.replaceChildren(create("h3", "Katalog kanıtı"), create("p", record.record_id, "subtle"), rows);
+    showDecision(record);
   }
 
   function showWork(group) {
     edition.replaceChildren();
+    form.hidden = true;
+    activeItem = undefined;
     if (!group) {
       work.replaceChildren(create("h2", "Eser bulunamadı"));
       return;
     }
     const buttons = create("div", undefined, "editions");
-    const initialRecord = matchingRecord(group, query.value) ?? group.members[0];
+    const initialRecord = group.members.includes(preferredRecord) ? preferredRecord
+      : matchingRecord(group, query.value) ?? group.members[0];
+    preferredRecord = undefined;
     group.members.forEach(record => {
       const label = values(record, "publication_title")[0] ?? record.record_id;
       const context = [...values(record, "material_designation"), recordLanguages(record)].join(" · ");
@@ -288,6 +470,13 @@ function setup() {
       const data = validateReport(await read());
       if (current !== generation) return;
       report = data;
+      items = reviewItems(data);
+      const sessionKey = JSON.stringify(ledgerIdentity(data));
+      if (!sessions.has(sessionKey)) sessions.set(sessionKey, new Map());
+      decisions = sessions.get(sessionKey);
+      ledgerStatus.textContent = "";
+      preferredRecord = undefined;
+      showProgress();
       for (const button of examples) {
         button.setAttribute("aria-pressed", String(button === activeExample));
       }
@@ -333,4 +522,4 @@ function setup() {
 }
 
 if (typeof document !== "undefined") setup();
-if (typeof module !== "undefined") module.exports = { validateReport, title, matches, sourceURL, reportStats };
+if (typeof module !== "undefined") module.exports = { validateReport, title, matches, sourceURL, reportStats, reviewItems, ledgerIdentity, readLedger };

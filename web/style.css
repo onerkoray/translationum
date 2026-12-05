@@ -93,3 +93,15 @@ summary { cursor: pointer; font-weight: 650; }
   nav { gap: .65rem; font-size: .82rem; }
   .evidence li { grid-template-columns: 1fr; gap: .15rem; }
 }
+
+.ledger, .decision-form { border-top: 1px solid var(--line); margin-top: 1.25rem; }
+.ledger progress { width: 100%; accent-color: var(--accent); }
+.ledger-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
+.ledger-actions button, .decision-form button { padding: .45rem .65rem; background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; font-size: .85rem; font-weight: 650; }
+.ledger-actions button:disabled { cursor: default; opacity: .55; }
+#ledger-status { font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+.decision-form label { display: block; font-size: .85rem; font-weight: 650; margin-top: .55rem; }
+.decision-form select, .decision-form textarea { display: block; width: 100%; font: inherit; color: inherit; background: var(--canvas); border: 1px solid var(--line); border-radius: .5rem; padding: .5rem; }
+.decision-form textarea { resize: vertical; }
+.decision-form button { margin: .65rem .4rem 0 0; }
+.decision-form button[type="submit"] { color: var(--accent); border-color: var(--accent); }
