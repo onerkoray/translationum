@@ -207,13 +207,16 @@ function setup() {
   });
 
   const examples = [...document.querySelectorAll("[data-example]")];
-  if (location.protocol === "https:" || location.protocol === "http:") {
+  const bundledExamples = get("bundled-examples");
+  if (bundledExamples || location.protocol === "https:" || location.protocol === "http:") {
     document.querySelector(".examples").hidden = false;
     for (const button of examples) {
       button.addEventListener("click", () => {
         input.value = "";
         loadReport(async () => {
-          const response = await fetch("examples/bnf-" + button.dataset.example + ".json");
+          const name = button.dataset.example;
+          if (bundledExamples) return JSON.parse(bundledExamples.textContent)[name];
+          const response = await fetch("examples/bnf-" + name + ".json");
           if (!response.ok) throw new Error("Örnek rapor indirilemedi.");
           return response.json();
         }, button);

@@ -62,8 +62,18 @@ and person identities for the resolution step.
 
 ## Open the local explorer
 
-Open [web/index.html](web/index.html) in a browser and choose a work review
-JSON report. The explorer reads the file on-device. Search by title,
+Serve the explorer from the repository root with Python 3.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+Open [the local explorer](http://127.0.0.1:8000) to try the included Camus and
+Kafka reports. You can also open [web/index.html](web/index.html) directly
+and select a downloaded work review JSON file. To bundle both examples in
+one HTML file that works offline, run
+`python web/build_offline.py translationum.html` and open the resulting file.
+The explorer reads selected files on-device. Search by title,
 catalogue record ID, or authority reference. Select a record to inspect its
 MARC evidence and open the source panel to inspect provenance and checksums.
 
