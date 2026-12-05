@@ -2,10 +2,15 @@
 
 | Phase | Scope | Exit criterion |
 |---|---|---|
-| 0 · Validation | Download DNB + BnF dumps; measure fill rates of source language (041 $h / UNIMARC 101 $c), original title (240 / 500), translator role (relator `trl` / UNIMARC 730), authority ids | Quality profile per source published; go / no-go |
-| 1 · Pilot | BnF only: literature translated into French, observations → works → editions | Pamuk, Orhan; Kafka; Tolstoy resolved by hand-checked sample with ≥ 95 % precision |
+| 0 · Validation | Download DNB + BnF dumps; measure fill rates of source language (041 $h / UNIMARC 101 $c), uniform title (130/240 / UNIMARC 500), translator role (MARC21 $4 `trl` / UNIMARC $4 `730`), authority ids | Quality profile per source published; go / no-go |
+| 1 · Pilot | BnF only: literature translated into French, observations → works → editions | Camus, Kafka and Tolstoy checked against an independently reviewed sample with ≥ 95 % precision |
 | 2 · Second source | DNB; cross-catalogue work matching; person crosswalk via Wikidata | Same sample checked across both catalogues |
 | 3 · Release | Parquet + static DuckDB-WASM explorer, Zenodo DOI, methods note | v1 release cited by DOI |
 | 4 · Growth | NKP and further CC0 catalogues; relay-translation detection | Each new source admitted with a quality profile |
+
+Phase 0 has a Rust coverage CLI, streaming record evidence, and [initial SRU reports](docs/quality/README.md).
+A preliminary same-catalogue work-link review groups exact uniform-title authority references.
+A local explorer opens review JSON and exposes editions, MARC evidence, and provenance.
+The [edition-link audit](docs/quality/edition-audit/README.md) measured 90.1% target-link precision on the targeted BnF sample and no proposals on the DNB sample. The public work-link release remains on hold. Bulk-export coverage and independent editorial validation remain open.
 
 Estimated first public release: 8–12 months at 6–8 hours a week.

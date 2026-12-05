@@ -1,0 +1,31 @@
+{
+  "version": "unimarc-xml/2",
+  "publication_title_tag": "200",
+  "language_tag": "101",
+  "original_language": "c",
+  "intermediate_language": "b",
+  "title_tags": [
+    "500"
+  ],
+  "name_tags": [
+    "700",
+    "701",
+    "702",
+    "710",
+    "711",
+    "712",
+    "720",
+    "721",
+    "722"
+  ],
+  "authority_codes": [
+    "3"
+  ],
+  "role_code": "4",
+  "translator": "730",
+  "work_authority_codes": [
+    "3"
+  ],
+  "uniform_title_language": "m",
+  "authority_link_note": "2"
+}

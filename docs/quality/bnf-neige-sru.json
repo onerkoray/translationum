@@ -1,0 +1,34 @@
+{
+  "schema": "translationum.coverage/1",
+  "source": "BnF",
+  "source_url": "https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author%20all%20%22orhan%20pamuk%22%20and%20bib.title%20all%20%22neige%22&recordSchema=unimarcXchange&maximumRecords=20",
+  "retrieved_on": "2026-12-04",
+  "format": "unimarc",
+  "input_sha256": "57d721ef9b032f52de073ce22b3607038fee466fccd5e489edf6b1bf997992dd",
+  "coverage": {
+    "all_records": {
+      "records": 5,
+      "with_record_id": 5,
+      "marked_translation": 3,
+      "with_original_language_field": 3,
+      "with_usable_original_language": 3,
+      "with_intermediate_language": 0,
+      "with_uniform_title": 5,
+      "with_translator_role": 4,
+      "with_name_authority_id": 5,
+      "with_translator_authority_id": 4
+    },
+    "translation_candidates": {
+      "records": 4,
+      "with_record_id": 4,
+      "marked_translation": 3,
+      "with_original_language_field": 3,
+      "with_usable_original_language": 3,
+      "with_intermediate_language": 0,
+      "with_uniform_title": 4,
+      "with_translator_role": 4,
+      "with_name_authority_id": 4,
+      "with_translator_authority_id": 4
+    }
+  }
+}

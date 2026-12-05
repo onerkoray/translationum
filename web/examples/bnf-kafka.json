@@ -1,0 +1,1758 @@
+{
+  "schema": "translationum.work-review/1",
+  "rule": "catalogue_uniform_title_authority_exact/1",
+  "provenance": {
+    "source": "BnF",
+    "source_url": "https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author%20all%20%22franz%20kafka%22%20and%20bib.title%20all%20%22metamorphose%22&recordSchema=unimarcXchange&maximumRecords=25",
+    "retrieved_on": "2026-12-05",
+    "input_sha256": "b4475510d479bb6f9ee7adccc50d17f4a135c942c4fdaa299ad9065e148e7b50",
+    "observation_export_sha256": "325652d03e6b00fe066447aee13dd4eb42aad26c48edc613e9d432c060a2975c",
+    "mapping_version": "unimarc-xml/2"
+  },
+  "counts": {
+    "records": 22,
+    "without_record_id": 0,
+    "without_work_authority": 3,
+    "ambiguous_authorities": 0,
+    "singleton_records": 1,
+    "grouped_records": 18,
+    "groups": 1
+  },
+  "groups": [
+    {
+      "authority": {
+        "subfield": "3",
+        "value": "12215943"
+      },
+      "conflicting_original_languages": false,
+      "original_languages": [
+        "ger"
+      ],
+      "members": [
+        {
+          "record_id": "FRBNF322965290000008",
+          "record_ordinal": 2,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 5,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "publication_title",
+              "value": "Die Verwandlung , von Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 12,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 16,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 16,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "allemand",
+              "tag": "500",
+              "field_ordinal": 16,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 16,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 17,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF322965350000005",
+          "record_ordinal": 17,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 6,
+              "indicator": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "La métamorphose",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11928140",
+              "tag": "702",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Vialatte",
+              "tag": "702",
+              "field_ordinal": 22,
+              "subfield": "a",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Alexandre",
+              "tag": "702",
+              "field_ordinal": 22,
+              "subfield": "b",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "translator_role",
+              "value": "730",
+              "tag": "702",
+              "field_ordinal": 22,
+              "subfield": "4",
+              "subfield_ordinal": 6
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF34584060000000X",
+          "record_ordinal": 3,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 7,
+              "indicator": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "La Métamorphose",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 23,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "12642622",
+              "tag": "702",
+              "field_ordinal": 24,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11928140",
+              "tag": "702",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Vialatte",
+              "tag": "702",
+              "field_ordinal": 25,
+              "subfield": "a",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Alexandre",
+              "tag": "702",
+              "field_ordinal": 25,
+              "subfield": "b",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "translator_role",
+              "value": "730",
+              "tag": "702",
+              "field_ordinal": 25,
+              "subfield": "4",
+              "subfield_ordinal": 5
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF346377310000004",
+          "record_ordinal": 18,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 7,
+              "indicator": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "La Métamorphose",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 23,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11928140",
+              "tag": "702",
+              "field_ordinal": 24,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Vialatte",
+              "tag": "702",
+              "field_ordinal": 24,
+              "subfield": "a",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Alexandre",
+              "tag": "702",
+              "field_ordinal": 24,
+              "subfield": "b",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "translator_role",
+              "value": "730",
+              "tag": "702",
+              "field_ordinal": 24,
+              "subfield": "4",
+              "subfield_ordinal": 5
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF349958130000002",
+          "record_ordinal": 14,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "mul",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "publication_title",
+              "value": "La Métamorphose",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "multilingue",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "12123639",
+              "tag": "702",
+              "field_ordinal": 26,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Briu",
+              "tag": "702",
+              "field_ordinal": 26,
+              "subfield": "a",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Jean-Jacques",
+              "tag": "702",
+              "field_ordinal": 26,
+              "subfield": "b",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "translator_role",
+              "value": "730",
+              "tag": "702",
+              "field_ordinal": 26,
+              "subfield": "4",
+              "subfield_ordinal": 6
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF352249720000001",
+          "record_ordinal": 7,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 7,
+              "indicator": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "La Métamorphose",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 23,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11928140",
+              "tag": "702",
+              "field_ordinal": 24,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Vialatte",
+              "tag": "702",
+              "field_ordinal": 24,
+              "subfield": "a",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Alexandre",
+              "tag": "702",
+              "field_ordinal": 24,
+              "subfield": "b",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "translator_role",
+              "value": "730",
+              "tag": "702",
+              "field_ordinal": 24,
+              "subfield": "4",
+              "subfield_ordinal": 5
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF354168370000008",
+          "record_ordinal": 22,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 8,
+              "indicator": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 8,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 8,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "La métamorphose",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 24,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11913662",
+              "tag": "702",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF356057860000004",
+          "record_ordinal": 13,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 7,
+              "indicator": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "La métamorphose",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "12017711",
+              "tag": "702",
+              "field_ordinal": 23,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Ziegler",
+              "tag": "702",
+              "field_ordinal": 23,
+              "subfield": "a",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Martin",
+              "tag": "702",
+              "field_ordinal": 23,
+              "subfield": "b",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "translator_role",
+              "value": "730",
+              "tag": "702",
+              "field_ordinal": 23,
+              "subfield": "4",
+              "subfield_ordinal": 6
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF371075540000009",
+          "record_ordinal": 11,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 7,
+              "indicator": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "La métamorphose",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 24,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11898786",
+              "tag": "702",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF401810590000008",
+          "record_ordinal": 21,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 8,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "publication_title",
+              "value": "La métamorphose",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "13894706",
+              "tag": "702",
+              "field_ordinal": 26,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF409606160000003",
+          "record_ordinal": 9,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 4,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "publication_title",
+              "value": "Die Verwandlung",
+              "tag": "200",
+              "field_ordinal": 11,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 16,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 16,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "allemand",
+              "tag": "500",
+              "field_ordinal": 16,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 16,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 17,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "12984747",
+              "tag": "702",
+              "field_ordinal": 18,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF412876560000000",
+          "record_ordinal": 4,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "publication_title",
+              "value": "La métamorphose",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "12519498",
+              "tag": "702",
+              "field_ordinal": 26,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF420531980000000",
+          "record_ordinal": 12,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 7,
+              "indicator": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "bre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "An treuzstummadur",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "breton",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 23,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "14444372",
+              "tag": "702",
+              "field_ordinal": 24,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Talbot",
+              "tag": "702",
+              "field_ordinal": 24,
+              "subfield": "a",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Yann",
+              "tag": "702",
+              "field_ordinal": 24,
+              "subfield": "b",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "translator_role",
+              "value": "730",
+              "tag": "702",
+              "field_ordinal": 24,
+              "subfield": "4",
+              "subfield_ordinal": 5
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF425387380000004",
+          "record_ordinal": 1,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "publication_title",
+              "value": "La métamorphose",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 16,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 16,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 16,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 16,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "13894706",
+              "tag": "702",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF442564490000005",
+          "record_ordinal": 15,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 7,
+              "indicator": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "La métamorphose",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 23,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 23,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 23,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 23,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11898786",
+              "tag": "702",
+              "field_ordinal": 26,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF444755020000002",
+          "record_ordinal": 10,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 7,
+              "indicator": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "La métamorphose",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 20,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "13334573",
+              "tag": "702",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11928140",
+              "tag": "702",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Vialatte",
+              "tag": "702",
+              "field_ordinal": 22,
+              "subfield": "a",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Alexandre",
+              "tag": "702",
+              "field_ordinal": 22,
+              "subfield": "b",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "translator_role",
+              "value": "730",
+              "tag": "702",
+              "field_ordinal": 22,
+              "subfield": "4",
+              "subfield_ordinal": 6
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF450580550000006",
+          "record_ordinal": 20,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 7,
+              "indicator": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "original_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "c",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "publication_title",
+              "value": "La métamorphose",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "allemand-français",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 24,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "12040204",
+              "tag": "702",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Vasseur",
+              "tag": "702",
+              "field_ordinal": 25,
+              "subfield": "a",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Jean-Pierre",
+              "tag": "702",
+              "field_ordinal": 25,
+              "subfield": "b",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "translator_role",
+              "value": "730",
+              "tag": "702",
+              "field_ordinal": 25,
+              "subfield": "4",
+              "subfield_ordinal": 6
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF450580620000000",
+          "record_ordinal": 19,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 7,
+              "indicator": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "eng",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "original_language",
+              "value": "ger",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "c",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "publication_title",
+              "value": "La métamorphose",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "12215943",
+              "tag": "500",
+              "field_ordinal": 23,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "Die Verwandlung",
+              "tag": "500",
+              "field_ordinal": 23,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "anglais-français",
+              "tag": "500",
+              "field_ordinal": 23,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "authority_link_note",
+              "value": "lien automatique",
+              "tag": "500",
+              "field_ordinal": 23,
+              "subfield": "2",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11909301",
+              "tag": "700",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "12040204",
+              "tag": "702",
+              "field_ordinal": 26,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Vasseur",
+              "tag": "702",
+              "field_ordinal": 26,
+              "subfield": "a",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Jean-Pierre",
+              "tag": "702",
+              "field_ordinal": 26,
+              "subfield": "b",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "translator_role",
+              "value": "730",
+              "tag": "702",
+              "field_ordinal": 26,
+              "subfield": "4",
+              "subfield_ordinal": 6
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ambiguous_records": []
+}

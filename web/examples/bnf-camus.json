@@ -1,0 +1,2133 @@
+{
+  "schema": "translationum.work-review/1",
+  "rule": "catalogue_uniform_title_authority_exact/1",
+  "provenance": {
+    "source": "BnF",
+    "source_url": "https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author%20all%20%22albert%20camus%22%20and%20bib.title%20all%20%22%C3%A9tranger%22&recordSchema=unimarcXchange&maximumRecords=45",
+    "retrieved_on": "2026-12-05",
+    "input_sha256": "fc6ef74747c376cf0eff2dc6fd3c566bf0ba28d92cf492fd97929ef9b4583f8a",
+    "observation_export_sha256": "c4cbae560894dde7213414d6aaa636a0b0aae4a50aad13b3f1316f90d7341569",
+    "mapping_version": "unimarc-xml/2"
+  },
+  "counts": {
+    "records": 44,
+    "without_record_id": 0,
+    "without_work_authority": 12,
+    "ambiguous_authorities": 0,
+    "singleton_records": 2,
+    "grouped_records": 30,
+    "groups": 2
+  },
+  "groups": [
+    {
+      "authority": {
+        "subfield": "3",
+        "value": "11958514"
+      },
+      "conflicting_original_languages": false,
+      "original_languages": [
+        "fre"
+      ],
+      "members": [
+        {
+          "record_id": "FRBNF319028990000005",
+          "record_ordinal": 23,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 5,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 5,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF319029000000008",
+          "record_ordinal": 18,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 5,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 5,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "m",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 20,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF319029020000002",
+          "record_ordinal": 32,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF319029040000007",
+          "record_ordinal": 13,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 5,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 5,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF319029060000001",
+          "record_ordinal": 31,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 23,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF319029080000006",
+          "record_ordinal": 39,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 6,
+              "indicator": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "dan",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "Den Fremmede",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "danois",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 20,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "10956726",
+              "tag": "702",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Hartvig",
+              "tag": "702",
+              "field_ordinal": 21,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Magna",
+              "tag": "702",
+              "field_ordinal": 21,
+              "subfield": "b",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "translator_role",
+              "value": "730",
+              "tag": "702",
+              "field_ordinal": 21,
+              "subfield": "4",
+              "subfield_ordinal": 4
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF329395600000009",
+          "record_ordinal": 6,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 5,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 5,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'Etranger",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 20,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF329395610000006",
+          "record_ordinal": 40,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 8,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 8,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 24,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "14031190",
+              "tag": "702",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF329395630000000",
+          "record_ordinal": 27,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "tur",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "Yabanci [L'Etranger], roman. Çeviren : Samih Tiryakioǧlu",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "turc",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11530208",
+              "tag": "702",
+              "field_ordinal": 23,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Tiryakioğlu",
+              "tag": "702",
+              "field_ordinal": 23,
+              "subfield": "a",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Samih",
+              "tag": "702",
+              "field_ordinal": 23,
+              "subfield": "b",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "translator_role",
+              "value": "730",
+              "tag": "702",
+              "field_ordinal": 23,
+              "subfield": "4",
+              "subfield_ordinal": 6
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF346808060000003",
+          "record_ordinal": 3,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'Étranger",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF348135630000007",
+          "record_ordinal": 7,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF351484310000004",
+          "record_ordinal": 2,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF35148450000000X",
+          "record_ordinal": 38,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 6,
+              "indicator": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "dan",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "Den Fremmede",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "danois",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 20,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "12878608",
+              "tag": "702",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Hartvig",
+              "tag": "702",
+              "field_ordinal": 21,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "translator_name_part",
+              "value": "Magna",
+              "tag": "702",
+              "field_ordinal": 21,
+              "subfield": "b",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "translator_role",
+              "value": "730",
+              "tag": "702",
+              "field_ordinal": 21,
+              "subfield": "4",
+              "subfield_ordinal": 4
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF352244360000008",
+          "record_ordinal": 19,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 8,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 8,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'Étranger",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF356692660000004",
+          "record_ordinal": 8,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 8,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 8,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'Etranger",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 23,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF357956400000005",
+          "record_ordinal": 28,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 24,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF358102720000008",
+          "record_ordinal": 34,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 24,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11914170",
+              "tag": "702",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF371047300000004",
+          "record_ordinal": 21,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11923198",
+              "tag": "702",
+              "field_ordinal": 23,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF38126619000000X",
+          "record_ordinal": 10,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "13887239",
+              "tag": "712",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "13887239",
+              "tag": "712",
+              "field_ordinal": 26,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "13887239",
+              "tag": "712",
+              "field_ordinal": 27,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF389545620000009",
+          "record_ordinal": 9,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 19,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11890510",
+              "tag": "702",
+              "field_ordinal": 23,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "13922316",
+              "tag": "712",
+              "field_ordinal": 24,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "13974401",
+              "tag": "712",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "13922316",
+              "tag": "712",
+              "field_ordinal": 26,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF41167746000000X",
+          "record_ordinal": 14,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 6,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 23,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF414044920000009",
+          "record_ordinal": 25,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 24,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF41630073000000X",
+          "record_ordinal": 17,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 5,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 5,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "m",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 20,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF42213383000000X",
+          "record_ordinal": 22,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 9,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 9,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 17,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 24,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 24,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 24,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 27,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF427138270000001",
+          "record_ordinal": 11,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 8,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 8,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 21,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 24,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF436623930000002",
+          "record_ordinal": 29,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 22,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 25,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF44172817000000X",
+          "record_ordinal": 30,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "chi",
+              "tag": "101",
+              "field_ordinal": 5,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 5,
+              "subfield": "c",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_title",
+              "value": "Ji ren",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "publication_title",
+              "value": "畸人",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "chinois",
+              "tag": "500",
+              "field_ordinal": 20,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 23,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF452705200000004",
+          "record_ordinal": 12,
+          "translation_candidate": true,
+          "evidence": [
+            {
+              "kind": "translation_indicator",
+              "value": "1",
+              "tag": "101",
+              "field_ordinal": 4,
+              "indicator": 1
+            },
+            {
+              "kind": "original_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 4,
+              "subfield": "c",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "target_language",
+              "value": "hat",
+              "tag": "101",
+              "field_ordinal": 4,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 4,
+              "subfield": "a",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "publication_title",
+              "value": "Yon nèg apa",
+              "tag": "200",
+              "field_ordinal": 12,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "11958514",
+              "tag": "500",
+              "field_ordinal": 17,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 17,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français-haïtien",
+              "tag": "500",
+              "field_ordinal": 17,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "700",
+              "field_ordinal": 20,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "authority": {
+        "subfield": "3",
+        "value": "29584861"
+      },
+      "conflicting_original_languages": false,
+      "original_languages": [],
+      "members": [
+        {
+          "record_id": "FRBNF435766700000003",
+          "record_ordinal": 37,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 8,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "29584861",
+              "tag": "500",
+              "field_ordinal": 28,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 28,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 28,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11902605",
+              "tag": "700",
+              "field_ordinal": 31,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "702",
+              "field_ordinal": 32,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        },
+        {
+          "record_id": "FRBNF436596850000005",
+          "record_ordinal": 36,
+          "translation_candidate": false,
+          "evidence": [
+            {
+              "kind": "target_language",
+              "value": "fre",
+              "tag": "101",
+              "field_ordinal": 7,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "publication_title",
+              "value": "L'étranger",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "work_authority_id",
+              "value": "29584861",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "uniform_title",
+              "value": "L'étranger",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "a",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "uniform_title_language",
+              "value": "français",
+              "tag": "500",
+              "field_ordinal": 18,
+              "subfield": "m",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11902605",
+              "tag": "700",
+              "field_ordinal": 21,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "name_authority_id",
+              "value": "11894985",
+              "tag": "702",
+              "field_ordinal": 22,
+              "subfield": "3",
+              "subfield_ordinal": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ambiguous_records": []
+}

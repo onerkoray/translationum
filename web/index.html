@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Translationum · Çeviri kataloğu</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="explorer.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a href="index.html" class="brand">Translationum</a>
+    <span>Katalog araştırma pilotu</span>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>Çeviri kataloğu</h1>
+      <p>Baskıları karşılaştırın. Her eser bağlantısının dayandığı katalog alanını görün.</p>
+      <label for="report">Eser inceleme raporu</label>
+      <input id="report" type="file" accept=".json,application/json">
+      <p id="status" role="status">Başlamak için translationum-review ile üretilen bir JSON raporu açın.</p>
+    </section>
+
+    <section id="workspace" class="workspace" hidden aria-label="Katalog tarayıcısı">
+      <aside>
+        <div class="search">
+          <label for="query">Eser ve kayıt ara</label>
+          <input id="query" type="search" placeholder="Başlık, katalog no. veya otorite kimliği">
+        </div>
+        <p class="count" id="result-count" aria-live="polite"></p>
+        <div id="groups" class="list"></div>
+      </aside>
+      <section class="detail" aria-label="Seçilen eser">
+        <div id="work"></div>
+        <div id="edition"></div>
+        <details id="source-panel">
+          <summary>Raporun kaynağı</summary>
+          <div id="provenance"></div>
+        </details>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

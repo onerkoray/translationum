@@ -1,9 +1,80 @@
-# Translationum (working name)
+# Translationum
 
-A living, open successor to UNESCO's *Index Translationum*: the world's
-translations as a graph, rebuilt from open national-library catalogues, with
-every fact traceable to the record it came from.
+Translationum is a research project for tracing published translations across
+national-library catalogues. It aims to link works, editions, translators,
+and languages to the catalogue records that support each relationship.
 
-Status: **design**. Read [ARCHITECTURE.md](ARCHITECTURE.md),
-[ROADMAP.md](ROADMAP.md) and the database schema in
-[schema/001_init.sql](schema/001_init.sql).
+**Status** · Research preview. The Rust CLI measures field
+coverage in bibliographic MARC21 XML and BnF UNIMARC MarcXchange files. It
+accepts SRU XML responses and gzip-compressed files. A work review command now
+proposes links for records that share a uniform-title authority reference. A local
+browser pilot lets readers inspect these reports. Catalogue-wide validation
+and a public graph are planned in later phases. The [edition-link audit](docs/quality/edition-audit/README.md)
+reviewed 347 BnF and DNB records. Promoting every proposed BnF record to its
+query’s target work yielded 90.1% precision. The rule emitted no proposals
+for the DNB sample.
+
+## Profile a catalogue sample
+
+Use Rust 1.89 or later. Save a bibliographic export locally and pass its
+catalogue, format, and provenance to the CLI.
+
+```sh
+cargo run --locked -p tg-cli -- --source BnF --format unimarc \
+  --retrieved-on 2026-12-04 data/bnf-neige-sru.xml
+cargo run --locked -p tg-cli -- --source DNB --format marc21 \
+  --retrieved-on 2026-12-04 data/dnb-sru.xml.gz
+```
+
+Pass `--source-url` with the exact download or query URL used to acquire the
+input. The JSON report includes the SHA-256 of the input bytes. It counts
+fields for all records and for records with at least one translation signal.
+Use the corresponding record count as the denominator for fill rates.
+
+## Export record evidence
+
+Pass `--observations` to stream one JSON Lines entry per bibliographic record,
+followed by a provenance manifest. This preserves repeated fields, disagreements
+between fields, and the specific name field that carries a translator role.
+
+```sh
+cargo run --locked -p tg-cli -- --source BnF --format unimarc \
+  --observations data/bnf-neige-sru.xml > data/bnf-observations.jsonl
+```
+
+The final `manifest` line contains the input SHA-256 and coverage totals.
+Check for that line and a successful exit before using the output.
+
+## Review proposed work links
+
+Use a fresh observation export made with the current version.
+
+```sh
+cargo run --locked -p tg-cli --bin translationum-review -- \
+  data/bnf-observations.jsonl > data/bnf-work-review.json
+```
+
+The review groups records from one catalogue by an exact uniform-title
+authority reference. It includes field evidence for every member, surfaces
+conflicting original-language codes, and lists records with multiple authority
+references for separate review. Groups are proposals. The command leaves work
+and person identities for the resolution step.
+
+## Open the local explorer
+
+Open [web/index.html](web/index.html) in a browser and choose a work review
+JSON report. The explorer reads the file on-device. Search by title,
+catalogue record ID, or authority reference. Select a record to inspect its
+MARC evidence and open the source panel to inspect provenance and checksums.
+
+Try the bundled BnF reports for [Camus’ *L’Étranger*](web/examples/bnf-camus.json)
+or [Kafka’s *Die Verwandlung*](web/examples/bnf-kafka.json). Save the JSON
+file and open it in the explorer. The reports contain candidate links and
+include the original query, retrieval date and checksums. To regenerate a report, run the
+observation export and work review commands above on a BnF bibliographic
+export. Keep the source URL and retrieval date in the observation manifest.
+The workflow processes catalogue metadata. It does not fetch book contents.
+
+[Sample reports and methodology](docs/quality/README.md) ·
+[Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) ·
+[PostgreSQL schema](schema/001_init.sql)

@@ -1,0 +1,34 @@
+{
+  "schema": "translationum.coverage/1",
+  "source": "DNB",
+  "source_url": "https://services.dnb.de/sru/dnb?version=1.1&operation=searchRetrieve&query=tit%3Dschnee&recordSchema=MARC21-xml&maximumRecords=20",
+  "retrieved_on": "2026-12-04",
+  "format": "marc21",
+  "input_sha256": "16ca3519aa671c2898df853ff16c4a288e2a6aee2c08643023cd79b512b7d9c0",
+  "coverage": {
+    "all_records": {
+      "records": 20,
+      "with_record_id": 20,
+      "marked_translation": 0,
+      "with_original_language_field": 4,
+      "with_usable_original_language": 4,
+      "with_intermediate_language": 0,
+      "with_uniform_title": 3,
+      "with_translator_role": 4,
+      "with_name_authority_id": 16,
+      "with_translator_authority_id": 4
+    },
+    "translation_candidates": {
+      "records": 4,
+      "with_record_id": 4,
+      "marked_translation": 0,
+      "with_original_language_field": 4,
+      "with_usable_original_language": 4,
+      "with_intermediate_language": 0,
+      "with_uniform_title": 3,
+      "with_translator_role": 4,
+      "with_name_authority_id": 4,
+      "with_translator_authority_id": 4
+    }
+  }
+}

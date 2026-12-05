@@ -1,0 +1,35 @@
+{
+  "version": "marc21-xml/2",
+  "publication_title_tag": "245",
+  "language_tag": "041",
+  "original_language": "h",
+  "intermediate_language": "k",
+  "title_tags": [
+    "130",
+    "240"
+  ],
+  "name_tags": [
+    "100",
+    "110",
+    "111",
+    "700",
+    "710",
+    "711"
+  ],
+  "authority_codes": [
+    "0",
+    "1"
+  ],
+  "role_code": "4",
+  "translator": "trl",
+  "fixed_target_language": {
+    "tag": "008",
+    "start": 35,
+    "end": 38
+  },
+  "work_authority_codes": [
+    "0",
+    "1"
+  ],
+  "uniform_title_language": "l"
+}

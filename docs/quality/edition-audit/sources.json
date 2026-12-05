@@ -1,0 +1,64 @@
+[
+  {
+    "name": "bnf-peste",
+    "url": "https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author+all+%22albert+camus%22+and+bib.title+all+%22peste%22&recordSchema=unimarcXchange&maximumRecords=50",
+    "total": 69,
+    "records": 48,
+    "sha256": "e203a28019e55bc75adcb496e43ae7212433b75802b430fc7461e5bcb397467c",
+    "retrieved_on": "2026-12-05"
+  },
+  {
+    "name": "bnf-proces",
+    "url": "https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author+all+%22franz+kafka%22+and+bib.title+all+%22proc%C3%A8s%22&recordSchema=unimarcXchange&maximumRecords=50",
+    "total": 70,
+    "records": 42,
+    "sha256": "cb35fc6f61c5f28b32c9d07756c5a08399495353954de6edf170f81eff0a1692",
+    "retrieved_on": "2026-12-05"
+  },
+  {
+    "name": "bnf-crime",
+    "url": "https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author+all+%22dostoievski%22+and+bib.title+all+%22crime+ch%C3%A2timent%22&recordSchema=unimarcXchange&maximumRecords=50",
+    "total": 152,
+    "records": 41,
+    "sha256": "b46c96fe5a502fcaf2c73ffea3b16e5df772a8070adc156c010dd3996afd29f5",
+    "retrieved_on": "2026-12-05"
+  },
+  {
+    "name": "bnf-anna",
+    "url": "https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author+all+%22tolstoi%22+and+bib.title+all+%22anna+karenine%22&recordSchema=unimarcXchange&maximumRecords=50",
+    "total": 128,
+    "records": 50,
+    "sha256": "fb04c167fcc45c9f113a4e51d99c4fdd81a4569fc65e512d77498d434c698f3f",
+    "retrieved_on": "2026-12-05"
+  },
+  {
+    "name": "dnb-kafka",
+    "url": "https://services.dnb.de/sru/dnb?version=1.1&operation=searchRetrieve&query=tit%3Dverwandlung+and+per%3Dkafka&recordSchema=MARC21-xml&maximumRecords=50",
+    "total": 901,
+    "records": 50,
+    "sha256": "b08c4bdfe3288fa8b386bc5fa94cfe80d965f233a053c7147b3ae5ff6f4caa8f",
+    "retrieved_on": "2026-12-05"
+  },
+  {
+    "name": "dnb-camus",
+    "url": "https://services.dnb.de/sru/dnb?version=1.1&operation=searchRetrieve&query=tit%3Dfremde+and+per%3Dcamus&recordSchema=MARC21-xml&maximumRecords=50",
+    "total": 83,
+    "records": 50,
+    "sha256": "f80b7907bc4f60238be90a20846dfc39758d71980c94a719bae9a5d0634ea36b",
+    "retrieved_on": "2026-12-05"
+  },
+  {
+    "name": "bnf-camus",
+    "url": "https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author%20all%20%22albert%20camus%22%20and%20bib.title%20all%20%22%C3%A9tranger%22&recordSchema=unimarcXchange&maximumRecords=45",
+    "records": 44,
+    "sha256": "fc6ef74747c376cf0eff2dc6fd3c566bf0ba28d92cf492fd97929ef9b4583f8a",
+    "retrieved_on": "2026-12-05"
+  },
+  {
+    "name": "bnf-kafka",
+    "url": "https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author%20all%20%22franz%20kafka%22%20and%20bib.title%20all%20%22metamorphose%22&recordSchema=unimarcXchange&maximumRecords=25",
+    "records": 22,
+    "sha256": "b4475510d479bb6f9ee7adccc50d17f4a135c942c4fdaa299ad9065e148e7b50",
+    "retrieved_on": "2026-12-05"
+  }
+]

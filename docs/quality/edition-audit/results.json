@@ -1,0 +1,90 @@
+{
+  "bnf-peste": {
+    "records": 48,
+    "without_record_id": 0,
+    "without_work_authority": 20,
+    "ambiguous_authorities": 0,
+    "singleton_records": 2,
+    "grouped_records": 26,
+    "groups": 1,
+    "target_proposed": 26,
+    "review_report_sha256": "5fdd253284a6f34df936b2c221e96ad722ded12c823478f082df24498b2c286d"
+  },
+  "bnf-proces": {
+    "records": 42,
+    "without_record_id": 0,
+    "without_work_authority": 14,
+    "ambiguous_authorities": 0,
+    "singleton_records": 1,
+    "grouped_records": 27,
+    "groups": 2,
+    "target_proposed": 20,
+    "review_report_sha256": "49404d36a3d702e20da2b244f71257f6ed8fbf948fb555fb97935337375204cb"
+  },
+  "bnf-crime": {
+    "records": 41,
+    "without_record_id": 0,
+    "without_work_authority": 9,
+    "ambiguous_authorities": 0,
+    "singleton_records": 1,
+    "grouped_records": 31,
+    "groups": 2,
+    "target_proposed": 29,
+    "review_report_sha256": "f162159519047c6782e2c0891d11baae23c08d225f36e8a19cdbc0cf19dad60b"
+  },
+  "bnf-anna": {
+    "records": 50,
+    "without_record_id": 0,
+    "without_work_authority": 0,
+    "ambiguous_authorities": 0,
+    "singleton_records": 0,
+    "grouped_records": 50,
+    "groups": 3,
+    "target_proposed": 43,
+    "review_report_sha256": "eddde598298cfa4ecd931bcc2366740b627a43796c16eca2396d36f814f089c4"
+  },
+  "dnb-kafka": {
+    "records": 50,
+    "without_record_id": 0,
+    "without_work_authority": 50,
+    "ambiguous_authorities": 0,
+    "singleton_records": 0,
+    "grouped_records": 0,
+    "groups": 0,
+    "target_proposed": 0,
+    "review_report_sha256": "7fa4e58022870dfd0da49b50898534faab2e1bc1f937976b9aa6401c38341e8a"
+  },
+  "dnb-camus": {
+    "records": 50,
+    "without_record_id": 0,
+    "without_work_authority": 50,
+    "ambiguous_authorities": 0,
+    "singleton_records": 0,
+    "grouped_records": 0,
+    "groups": 0,
+    "target_proposed": 0,
+    "review_report_sha256": "f3fc0d80fc407a2db73b6f815cbb4307ba88eba697d684e9c0552e9f3c90429a"
+  },
+  "bnf-camus": {
+    "records": 44,
+    "without_record_id": 0,
+    "without_work_authority": 12,
+    "ambiguous_authorities": 0,
+    "singleton_records": 2,
+    "grouped_records": 30,
+    "groups": 2,
+    "target_proposed": 28,
+    "review_report_sha256": "26adac5b5e2c9ac9fb09ae7e46caa6472f350d5e57717f416d3ef8c785ec6224"
+  },
+  "bnf-kafka": {
+    "records": 22,
+    "without_record_id": 0,
+    "without_work_authority": 3,
+    "ambiguous_authorities": 0,
+    "singleton_records": 1,
+    "grouped_records": 18,
+    "groups": 1,
+    "target_proposed": 18,
+    "review_report_sha256": "800c520d043562925ce69507e99c745136a57682584fcdb1071233799528b594"
+  }
+}

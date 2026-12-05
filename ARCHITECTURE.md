@@ -70,8 +70,13 @@ SQL, and SQL keeps the release reproducible. See `schema/001_init.sql`.
 
 ## 5. Tooling
 
-* Rust workspace (same conventions as trueup and CloakDB): `tg-marc`,
-  `tg-ingest`, `tg-resolve`, `tg-publish`, `tg-cli`.
+* The Rust workspace starts with `tg-marc` and `tg-cli` for the
+  [catalogue coverage pilot](docs/quality/README.md). The profiler reads
+  streaming XML, uses versioned field mappings and hashes the input bytes.
+  `tg-resolve` produces candidate groups for review from a completed observation
+  export. It scopes the first rule to catalogue authority references and keeps
+  conflicting fields visible. Persistent ingestion, human decisions and publication
+  follow in later phases.
 * trueup verifies that a rebuilt database equals the previous release except
   where the changelog says it should — the two projects test each other.
 
