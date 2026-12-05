@@ -6,8 +6,8 @@
     "source_url": "https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author%20all%20%22franz%20kafka%22%20and%20bib.title%20all%20%22metamorphose%22&recordSchema=unimarcXchange&maximumRecords=25",
     "retrieved_on": "2026-12-05",
     "input_sha256": "b4475510d479bb6f9ee7adccc50d17f4a135c942c4fdaa299ad9065e148e7b50",
-    "observation_export_sha256": "325652d03e6b00fe066447aee13dd4eb42aad26c48edc613e9d432c060a2975c",
-    "mapping_version": "unimarc-xml/2"
+    "observation_export_sha256": "24e2f71dd4a70c361bd768a3d1f598a9ad2702a1627b0cc75b738b6465b02e64",
+    "mapping_version": "unimarc-xml/3"
   },
   "counts": {
     "records": 22,
@@ -47,6 +47,22 @@
               "value": "Die Verwandlung , von Franz Kafka",
               "tag": "200",
               "field_ordinal": 12,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 12,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "catalogue_note",
+              "value": "Bücherei \"Der jüngste Tag\". Band 22-23",
+              "tag": "300",
+              "field_ordinal": 15,
               "subfield": "a",
               "subfield_ordinal": 1
             },
@@ -127,6 +143,30 @@
               "field_ordinal": 14,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "traduit de l'allemand par Alexandre Vialatte",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "g",
+              "subfield_ordinal": 4
             },
             {
               "kind": "work_authority_id",
@@ -235,6 +275,38 @@
               "value": "La Métamorphose",
               "tag": "200",
               "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "[traduit par Alexandre Vialatte] ; vue par Antonio Totero",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "catalogue_note",
+              "value": "Tiré à 99 ex.. Signatures de l'artiste",
+              "tag": "300",
+              "field_ordinal": 18,
               "subfield": "a",
               "subfield_ordinal": 1
             },
@@ -357,6 +429,38 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_subtitle",
+              "value": "et autres récits",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "e",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "traduit de l'allemand par Alexandre Vialatte",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 5
+            },
+            {
               "kind": "work_authority_id",
               "value": "12215943",
               "tag": "500",
@@ -450,6 +554,30 @@
               "field_ordinal": 15,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "trad. nouv. par Jean-Jacques Briu",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 4
             },
             {
               "kind": "work_authority_id",
@@ -562,6 +690,30 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "trad. de l'allemand par Alexandre Vialatte",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 4
+            },
+            {
               "kind": "work_authority_id",
               "value": "12215943",
               "tag": "500",
@@ -672,6 +824,30 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "ill. de Jean-Claude Luton",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "g",
+              "subfield_ordinal": 4
+            },
+            {
               "kind": "work_authority_id",
               "value": "12215943",
               "tag": "500",
@@ -756,6 +932,38 @@
               "field_ordinal": 15,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_subtitle",
+              "value": "texte intégral",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "e",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "trad. et postf. de Martin Ziegler",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 5
             },
             {
               "kind": "work_authority_id",
@@ -868,6 +1076,38 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "texte présenté, trad. et annoté par Claude David",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "catalogue_note",
+              "value": "Bibliogr. p. 128-129",
+              "tag": "300",
+              "field_ordinal": 19,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
               "kind": "work_authority_id",
               "value": "12215943",
               "tag": "500",
@@ -937,6 +1177,38 @@
               "field_ordinal": 15,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "material_designation",
+              "value": "Enregistrement sonore",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_subtitle",
+              "value": "texte intégral",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "e",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Kafka",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "lu par Pascal Greggory",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 5
             },
             {
               "kind": "work_authority_id",
@@ -1010,6 +1282,30 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 11,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "von Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 11,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "[Titelbild von Ottomar Starke]",
+              "tag": "200",
+              "field_ordinal": 11,
+              "subfield": "g",
+              "subfield_ordinal": 4
+            },
+            {
               "kind": "work_authority_id",
               "value": "12215943",
               "tag": "500",
@@ -1079,6 +1375,38 @@
               "field_ordinal": 14,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "material_designation",
+              "value": "Enregistrement sonore",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "publication_subtitle",
+              "value": "texte intégral",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "e",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka, aut.",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "f",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "lu par Daniel Mesguich",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "g",
+              "subfield_ordinal": 5
             },
             {
               "kind": "work_authority_id",
@@ -1165,6 +1493,30 @@
               "field_ordinal": 15,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "troet diwar an alamaneg gant Yann Talbot",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 4
             },
             {
               "kind": "work_authority_id",
@@ -1262,6 +1614,30 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "material_designation",
+              "value": "Enregistrement sonore",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka, aut.",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "texte intégral lu par Pascal Greggory",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "g",
+              "subfield_ordinal": 4
+            },
+            {
               "kind": "work_authority_id",
               "value": "12215943",
               "tag": "500",
@@ -1344,6 +1720,38 @@
               "value": "La métamorphose",
               "tag": "200",
               "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "texte présenté, traduit et annoté par Claude David",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "catalogue_note",
+              "value": "Bibliogr. p. 128-129. Notes bibliogr.",
+              "tag": "300",
+              "field_ordinal": 19,
               "subfield": "a",
               "subfield_ordinal": 1
             },
@@ -1432,6 +1840,38 @@
               "field_ordinal": 15,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "calligraphiée et illustrée par Raymond Grandjean...",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "[ouvrage traduit de l'allemand et préfacé Alexandre Vialatte]",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 5
             },
             {
               "kind": "work_authority_id",
@@ -1560,6 +2000,38 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "[traduction française,] Jean-Pierre Vasseur,...",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "catalogue_note",
+              "value": "Texte allemand et trad. française en regard",
+              "tag": "300",
+              "field_ordinal": 19,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
               "kind": "work_authority_id",
               "value": "12215943",
               "tag": "500",
@@ -1674,6 +2146,38 @@
               "value": "La métamorphose",
               "tag": "200",
               "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "material_designation",
+              "value": "Texte imprimé",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "b",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Franz Kafka",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "[traduction française,] Jean-Pierre Vasseur,...",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "catalogue_note",
+              "value": "Texte bilingue anglais-français établi à partir de la langue originale en allemand",
+              "tag": "300",
+              "field_ordinal": 20,
               "subfield": "a",
               "subfield_ordinal": 1
             },

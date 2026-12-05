@@ -1,13 +1,16 @@
 "use strict";
 
 const labels = {
-  publication_title: "YayÄ±n baÅŸlÄ±ÄŸÄ±", uniform_title: "TekbiÃ§im baÅŸlÄ±k",
-  uniform_title_language: "TekbiÃ§im baÅŸlÄ±k dili", work_authority_id: "Eser otorite baÅŸvurusu",
-  authority_link_note: "BaÄŸlantÄ± notu", original_language: "Ã–zgÃ¼n dil",
-  target_language: "KayÄ±t dili", translator_name_part: "Ã‡evirmen adÄ±",
-  translator_role: "Ã‡evirmen rolÃ¼", name_authority_id: "KiÅŸi otorite baÅŸvurusu"
+  publication_subtitle: "Alt başlık", responsibility_statement: "Sorumluluk bildirimi",
+  material_designation: "Materyal veya içerik türü", catalogue_note: "Katalog notu",
+  uniform_title_qualifier: "Başlık niteleyicisi",
+  publication_title: "Yayın başlığı", uniform_title: "Tekbiçim başlık",
+  uniform_title_language: "Tekbiçim başlık dili", work_authority_id: "Eser otorite başvurusu",
+  authority_link_note: "Bağlantı notu", original_language: "Özgün dil",
+  target_language: "Kayıt dili", translator_name_part: "Çevirmen adı",
+  translator_role: "Çevirmen rolü", name_authority_id: "Kişi otorite başvurusu"
 };
-const languages = { fre: "FransÄ±zca", fra: "FransÄ±zca", ger: "Almanca", deu: "Almanca", tur: "TÃ¼rkÃ§e", eng: "Ä°ngilizce", spa: "Ä°spanyolca" };
+const languages = { fre: "Fransızca", fra: "Fransızca", ger: "Almanca", deu: "Almanca", tur: "Türkçe", eng: "İngilizce", spa: "İspanyolca" };
 const shaPattern = /^[0-9a-f]{64}$/i;
 
 function isText(value) {
@@ -20,26 +23,29 @@ function validateReport(report) {
       || !isText(provenance?.source) || !isText(provenance.mapping_version)
       || !shaPattern.test(provenance.input_sha256) || !shaPattern.test(provenance.observation_export_sha256)
       || !Array.isArray(report.groups) || !Array.isArray(report.ambiguous_records)) {
-    throw new Error("Beklenen Translationum eser inceleme raporu aÃ§Ä±lamadÄ±.");
+    throw new Error("Beklenen Translationum eser inceleme raporu açılamadı.");
   }
   for (const group of report.groups) {
     if (!isText(group?.authority?.value) || !Array.isArray(group.original_languages)
         || !group.original_languages.every(isText) || typeof group.conflicting_original_languages !== "boolean"
         || !Array.isArray(group.members) || group.members.length < 2) {
-      throw new Error("Eser grubu geÃ§ersiz.");
+      throw new Error("Eser grubu geçersiz.");
     }
-    for (const record of group.members) {
-      if (!isText(record?.record_id) || typeof record.translation_candidate !== "boolean"
-          || !Array.isArray(record.evidence) || !record.evidence.every(entry => isText(entry?.kind)
-          && isText(entry?.value) && isText(entry?.tag)
-          && Number.isSafeInteger(entry.field_ordinal) && entry.field_ordinal > 0
-          && (entry.fixed_range === undefined || (Array.isArray(entry.fixed_range)
-          && entry.fixed_range.length === 2 && entry.fixed_range.every(Number.isSafeInteger))))) {
-        throw new Error("Katalog kaydÄ± veya kanÄ±t alanÄ± geÃ§ersiz.");
-      }
-    }
+    group.members.forEach(validateRecord);
   }
+  report.ambiguous_records.forEach(validateRecord);
   return report;
+}
+
+function validateRecord(record) {
+  if (!isText(record?.record_id) || typeof record.translation_candidate !== "boolean"
+      || !Array.isArray(record.evidence) || !record.evidence.every(entry => isText(entry?.kind)
+      && isText(entry?.value) && isText(entry?.tag)
+      && Number.isSafeInteger(entry.field_ordinal) && entry.field_ordinal > 0
+      && (entry.fixed_range === undefined || (Array.isArray(entry.fixed_range)
+      && entry.fixed_range.length === 2 && entry.fixed_range.every(Number.isSafeInteger))))) {
+    throw new Error("Katalog kaydı veya kanıt alanı geçersiz.");
+  }
 }
 
 function values(record, kind) {
@@ -53,15 +59,24 @@ function title(group) {
 }
 
 function searchable(value) {
-  return value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/Ä±/g, "i");
+  return value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/ı/g, "i");
+}
+
+function recordMatches(record, query, authority = "") {
+  const fields = [authority, record.record_id,
+    ...values(record, "publication_title"), ...values(record, "uniform_title"),
+    ...values(record, "publication_subtitle"), ...values(record, "responsibility_statement"),
+    ...values(record, "uniform_title_qualifier"), ...values(record, "work_authority_id")];
+  const text = searchable(fields.join(" "));
+  return searchable(query).trim().split(/\s+/).every(word => text.includes(word));
+}
+
+function matchingRecord(group, query) {
+  return group.members.find(record => recordMatches(record, query, group.authority.value));
 }
 
 function matches(group, query) {
-  const fields = [group.authority.value, ...group.members.flatMap(record => [
-    record.record_id, ...values(record, "publication_title"), ...values(record, "uniform_title")
-  ])];
-  const text = searchable(fields.join(" "));
-  return searchable(query).trim().split(/\s+/).every(word => text.includes(word));
+  return matchingRecord(group, query) !== undefined;
 }
 
 function sourceURL(value) {
@@ -100,13 +115,15 @@ function choice(name, context, current, select) {
 }
 
 function recordLanguages(record) {
-  return values(record, "target_language").map(code => languages[code] ?? code).join(" Â· ") || "Dil kaydÄ± yok";
+  return values(record, "target_language").map(code => languages[code] ?? code).join(" · ") || "Dil kaydı yok";
 }
 
 function setup() {
   const get = id => document.getElementById(id);
   const [input, status, workspace, query, results, groupList, work, edition, provenance, sourcePanel] =
     ["report", "status", "workspace", "query", "result-count", "groups", "work", "edition", "provenance", "source-panel"].map(get);
+  const reviewPanel = get("review-panel");
+  const reviewList = get("review-records");
   let report;
   let selection;
   let generation = 0;
@@ -118,60 +135,86 @@ function setup() {
       const row = create("li");
       const position = [field, "alan " + observation.field_ordinal];
       if (observation.subfield_ordinal != null) position.push("alt alan " + observation.subfield_ordinal);
-      if (observation.fixed_range) position.push("bayt aralÄ±ÄŸÄ± " + observation.fixed_range.join("â€“"));
+      if (observation.fixed_range) position.push("bayt aralığı " + observation.fixed_range.join("–"));
       const location = create("div");
-      location.append(create("strong", labels[observation.kind] ?? observation.kind), create("div", position.join(" Â· "), "subtle"));
+      location.append(create("strong", labels[observation.kind] ?? observation.kind), create("div", position.join(" · "), "subtle"));
       row.append(location, create("code", observation.value));
       rows.append(row);
     }
-    edition.replaceChildren(create("h3", "Katalog kanÄ±tÄ±"), create("p", record.record_id, "subtle"), rows);
+    edition.replaceChildren(create("h3", "Katalog kanıtı"), create("p", record.record_id, "subtle"), rows);
   }
 
   function showWork(group) {
     edition.replaceChildren();
     if (!group) {
-      work.replaceChildren(create("h2", "Eser bulunamadÄ±"));
+      work.replaceChildren(create("h2", "Eser bulunamadı"));
       return;
     }
     const buttons = create("div", undefined, "editions");
-    group.members.forEach((record, index) => {
+    const initialRecord = matchingRecord(group, query.value) ?? group.members[0];
+    group.members.forEach(record => {
       const label = values(record, "publication_title")[0] ?? record.record_id;
-      buttons.append(choice(label, recordLanguages(record), index === 0, selected => {
+      const context = [...values(record, "material_designation"), recordLanguages(record)].join(" · ");
+      buttons.append(choice(label, context, record === initialRecord, selected => {
         for (const button of buttons.children) button.setAttribute("aria-pressed", String(button === selected));
         showRecord(record);
       }));
     });
-    work.replaceChildren(create("p", "EÅŸleÅŸtirme Ã¶nerisi", "subtle"), create("h2", title(group)),
+    work.replaceChildren(create("p", "Eşleştirme önerisi", "subtle"), create("h2", title(group)),
       definitionList([
-        ["Otorite baÅŸvurusu", group.authority.value],
-        ["Ã–zgÃ¼n dil", group.original_languages.map(code => languages[code] ?? code).join(" Â· ") || "KodlanmamÄ±ÅŸ"]
+        ["Otorite başvurusu", group.authority.value],
+        ["Özgün dil", group.original_languages.map(code => languages[code] ?? code).join(" · ") || "Kodlanmamış"]
       ]));
-    if (group.conflicting_original_languages) work.append(create("p", "Ã–zgÃ¼n dil kodlarÄ± Ã§eliÅŸiyor.", "flag"));
-    work.append(create("h3", "BaskÄ± kayÄ±tlarÄ±"), buttons);
-    showRecord(group.members[0]);
+    if (group.conflicting_original_languages) work.append(create("p", "Özgün dil kodları çelişiyor.", "flag"));
+    work.append(create("h3", "Baskı kayıtları"), buttons);
+    showRecord(initialRecord);
+  }
+
+  function showSelection() {
+    if (!selection || selection.members) {
+      showWork(selection);
+      return;
+    }
+    const name = values(selection, "publication_title")[0] ?? selection.record_id;
+    work.replaceChildren(create("p", "Birden fazla eser otoritesine bağlı kayıt", "flag"),
+      create("h2", name));
+    showRecord(selection);
+  }
+
+  function select(item, button) {
+    selection = item;
+    for (const list of [groupList, reviewList]) {
+      for (const option of list.children) option.setAttribute("aria-pressed", String(option === button));
+    }
+    showSelection();
   }
 
   function search() {
     const groups = report.groups.filter(group => matches(group, query.value));
-    if (!groups.includes(selection)) selection = groups[0];
-    results.textContent = groups.length + " eser Ã¶nerisi";
-    groupList.replaceChildren(...groups.map(group => choice(title(group), group.members.length + " katalog kaydÄ±", group === selection,
-      selected => {
-        selection = group;
-        for (const button of groupList.children) button.setAttribute("aria-pressed", String(button === selected));
-        showWork(group);
-      })));
-    showWork(selection);
+    const reviewRecords = report.ambiguous_records.filter(record => recordMatches(record, query.value));
+    if (!groups.includes(selection) && !reviewRecords.includes(selection)) {
+      selection = groups[0] ?? reviewRecords[0];
+    }
+    results.textContent = groups.length + " eser önerisi"
+      + (report.ambiguous_records.length ? " · " + reviewRecords.length + " belirsiz kayıt" : "");
+    groupList.replaceChildren(...groups.map(group => choice(title(group),
+      group.members.length + " kayıt · " + group.authority.value, group === selection,
+      button => select(group, button))));
+    reviewList.replaceChildren(...reviewRecords.map(record => choice(
+      values(record, "publication_title")[0] ?? record.record_id, record.record_id, record === selection,
+      button => select(record, button))));
+    reviewPanel.hidden = reviewRecords.length === 0;
+    showSelection();
   }
 
   function showSource(data) {
     const p = data.provenance;
     const url = sourceURL(p.source_url);
-    const link = url ? create("a", "Katalog sorgusunu aÃ§") : create("span", "Sorgu adresi kaydedilmemiÅŸ");
+    const link = url ? create("a", "Katalog sorgusunu aç") : create("span", "Sorgu adresi kaydedilmemiş");
     if (url) link.href = url;
     provenance.replaceChildren(definitionList([
-      ["Katalog", p.source], ["AlÄ±nma tarihi", p.retrieved_on || "KaydedilmemiÅŸ"],
-      ["Sorgu", link], ["Alan eÅŸlemesi", p.mapping_version], ["Kural", data.rule],
+      ["Katalog", p.source], ["Alınma tarihi", p.retrieved_on || "Kaydedilmemiş"],
+      ["Sorgu", link], ["Alan eşlemesi", p.mapping_version], ["Kural", data.rule],
       ["XML SHA-256", create("code", p.input_sha256)],
       ["JSONL SHA-256", create("code", p.observation_export_sha256)]
     ]));
@@ -179,7 +222,7 @@ function setup() {
 
   async function loadReport(read, activeExample) {
     const current = ++generation;
-    status.textContent = "Rapor okunuyorâ€¦";
+    status.textContent = "Rapor okunuyor…";
     workspace.hidden = true;
     try {
       const data = validateReport(await read());
@@ -194,10 +237,10 @@ function setup() {
       showSource(data);
       search();
       workspace.hidden = false;
-      status.textContent = data.provenance.source + " Â· " + data.groups.length + " eser Ã¶nerisi"
-        + (data.ambiguous_records.length ? " Â· " + data.ambiguous_records.length + " belirsiz kayÄ±t" : "");
+      status.textContent = data.provenance.source + " · " + data.groups.length + " eser önerisi"
+        + (data.ambiguous_records.length ? " · " + data.ambiguous_records.length + " belirsiz kayıt" : "");
     } catch (error) {
-      if (current === generation) status.textContent = "Rapor aÃ§Ä±lamadÄ±. " + error.message;
+      if (current === generation) status.textContent = "Rapor açılamadı. " + error.message;
     }
   }
 

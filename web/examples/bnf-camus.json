@@ -6,8 +6,8 @@
     "source_url": "https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.author%20all%20%22albert%20camus%22%20and%20bib.title%20all%20%22%C3%A9tranger%22&recordSchema=unimarcXchange&maximumRecords=45",
     "retrieved_on": "2026-12-05",
     "input_sha256": "fc6ef74747c376cf0eff2dc6fd3c566bf0ba28d92cf492fd97929ef9b4583f8a",
-    "observation_export_sha256": "c4cbae560894dde7213414d6aaa636a0b0aae4a50aad13b3f1316f90d7341569",
-    "mapping_version": "unimarc-xml/2"
+    "observation_export_sha256": "0f8b7cc3c26ef1ee64729db794e352131ca510b5674b978a325b71042f536c20",
+    "mapping_version": "unimarc-xml/3"
   },
   "counts": {
     "records": 44,
@@ -57,6 +57,22 @@
               "field_ordinal": 13,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "publication_subtitle",
+              "value": "roman",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "e",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "f",
+              "subfield_ordinal": 3
             },
             {
               "kind": "work_authority_id",
@@ -122,6 +138,22 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "publication_subtitle",
+              "value": "roman",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "e",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
               "kind": "work_authority_id",
               "value": "11958514",
               "tag": "500",
@@ -181,6 +213,22 @@
               "value": "L'étranger",
               "tag": "200",
               "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "par Albert Camus",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "catalogue_note",
+              "value": "Le titre est réparti sur plusieurs p.",
+              "tag": "300",
+              "field_ordinal": 19,
               "subfield": "a",
               "subfield_ordinal": 1
             },
@@ -248,6 +296,14 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
               "kind": "work_authority_id",
               "value": "11958514",
               "tag": "500",
@@ -307,6 +363,30 @@
               "value": "L'étranger",
               "tag": "200",
               "field_ordinal": 14,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "publication_subtitle",
+              "value": "roman",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "e",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "catalogue_note",
+              "value": "Bibliogr. p. 397-432 . Index",
+              "tag": "300",
+              "field_ordinal": 17,
               "subfield": "a",
               "subfield_ordinal": 1
             },
@@ -379,6 +459,22 @@
               "field_ordinal": 14,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "[Oversat fra Fransk af Magna Hartvig]",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "g",
+              "subfield_ordinal": 3
             },
             {
               "kind": "work_authority_id",
@@ -476,6 +572,30 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "publication_subtitle",
+              "value": "roman",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "e",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "catalogue_note",
+              "value": "Envoi autographe de l'auteur à Louis Germain",
+              "tag": "300",
+              "field_ordinal": 16,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
               "kind": "work_authority_id",
               "value": "11958514",
               "tag": "500",
@@ -537,6 +657,22 @@
               "field_ordinal": 16,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "étude et notes de Maurice Bruézière,...",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "g",
+              "subfield_ordinal": 3
             },
             {
               "kind": "work_authority_id",
@@ -606,6 +742,22 @@
               "value": "Yabanci [L'Etranger], roman. Çeviren : Samih Tiryakioǧlu",
               "tag": "200",
               "field_ordinal": 15,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus,...",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "catalogue_note",
+              "value": "Varlik buyuk cep kitaplari. N° 59",
+              "tag": "300",
+              "field_ordinal": 18,
               "subfield": "a",
               "subfield_ordinal": 1
             },
@@ -705,6 +857,14 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
               "kind": "work_authority_id",
               "value": "11958514",
               "tag": "500",
@@ -768,6 +928,22 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "publication_subtitle",
+              "value": "roman",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "e",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
               "kind": "work_authority_id",
               "value": "11958514",
               "tag": "500",
@@ -827,6 +1003,22 @@
               "value": "L'étranger",
               "tag": "200",
               "field_ordinal": 14,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "catalogue_note",
+              "value": "Pantheon books",
+              "tag": "300",
+              "field_ordinal": 17,
               "subfield": "a",
               "subfield_ordinal": 1
             },
@@ -899,6 +1091,22 @@
               "field_ordinal": 14,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "på dansk [fra fransk] ved Magna Hartvig",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "g",
+              "subfield_ordinal": 3
             },
             {
               "kind": "work_authority_id",
@@ -996,6 +1204,14 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
               "kind": "work_authority_id",
               "value": "11958514",
               "tag": "500",
@@ -1055,6 +1271,30 @@
               "value": "L'Etranger",
               "tag": "200",
               "field_ordinal": 16,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "publication_subtitle",
+              "value": "roman",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "e",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "catalogue_note",
+              "value": "Tiré à 1000 ex. sur alfa dans un cartonnage d'éditeur d'après la maquette de Mario Prassinos. Ex. n°705",
+              "tag": "300",
+              "field_ordinal": 19,
               "subfield": "a",
               "subfield_ordinal": 1
             },
@@ -1122,6 +1362,14 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
               "kind": "work_authority_id",
               "value": "11958514",
               "tag": "500",
@@ -1183,6 +1431,22 @@
               "field_ordinal": 15,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "[dossier par Joël Malrieu]",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 3
             },
             {
               "kind": "work_authority_id",
@@ -1256,6 +1520,22 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "préf. par Robert Sabatier",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 3
+            },
+            {
               "kind": "work_authority_id",
               "value": "11958514",
               "tag": "500",
@@ -1325,6 +1605,38 @@
               "field_ordinal": 13,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "publication_subtitle",
+              "value": "texte intégral",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "e",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus, aut.",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "présenté par Jules Roy",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "g",
+              "subfield_ordinal": 4
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Michaël Lonsdale, voix",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "g",
+              "subfield_ordinal": 5
             },
             {
               "kind": "work_authority_id",
@@ -1404,6 +1716,30 @@
               "field_ordinal": 14,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "publication_subtitle",
+              "value": "[texte intégral enregistré par Albert Camus en 1954]",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "e",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus, aut.",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "[François-Régis Bastide, prod.]",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "g",
+              "subfield_ordinal": 4
             },
             {
               "kind": "work_authority_id",
@@ -1493,6 +1829,14 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
               "kind": "work_authority_id",
               "value": "11958514",
               "tag": "500",
@@ -1554,6 +1898,14 @@
               "field_ordinal": 15,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 2
             },
             {
               "kind": "work_authority_id",
@@ -1619,6 +1971,22 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "publication_subtitle",
+              "value": "roman",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "e",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "f",
+              "subfield_ordinal": 3
+            },
+            {
               "kind": "work_authority_id",
               "value": "11958514",
               "tag": "500",
@@ -1680,6 +2048,14 @@
               "field_ordinal": 17,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 17,
+              "subfield": "f",
+              "subfield_ordinal": 2
             },
             {
               "kind": "work_authority_id",
@@ -1745,6 +2121,22 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "accompagné des dessins de José Muñoz",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "g",
+              "subfield_ordinal": 3
+            },
+            {
               "kind": "work_authority_id",
               "value": "11958514",
               "tag": "500",
@@ -1806,6 +2198,14 @@
               "field_ordinal": 15,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 2
             },
             {
               "kind": "work_authority_id",
@@ -1871,10 +2271,50 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "responsibility_statement",
+              "value": "[Ya bo ka mou]",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Ai li ma lin yi",
+              "tag": "200",
+              "field_ordinal": 13,
+              "subfield": "g",
+              "subfield_ordinal": 3
+            },
+            {
               "kind": "publication_title",
               "value": "畸人",
               "tag": "200",
               "field_ordinal": 14,
+              "subfield": "a",
+              "subfield_ordinal": 1
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "[亚勃卡缪]",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "艾骊马琳译",
+              "tag": "200",
+              "field_ordinal": 14,
+              "subfield": "g",
+              "subfield_ordinal": 3
+            },
+            {
+              "kind": "catalogue_note",
+              "value": "Reprod. en fac-sim. de l'édition publiée en 1978 par l'Alliance française de Singapour",
+              "tag": "300",
+              "field_ordinal": 17,
               "subfield": "a",
               "subfield_ordinal": 1
             },
@@ -1957,6 +2397,14 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "responsibility_statement",
+              "value": "Albert Camus",
+              "tag": "200",
+              "field_ordinal": 12,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
               "kind": "work_authority_id",
               "value": "11958514",
               "tag": "500",
@@ -2022,6 +2470,22 @@
               "subfield_ordinal": 1
             },
             {
+              "kind": "responsibility_statement",
+              "value": "Jacques Ferrandez",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "d'après l'oeuvre d'Albert Camus",
+              "tag": "200",
+              "field_ordinal": 16,
+              "subfield": "g",
+              "subfield_ordinal": 3
+            },
+            {
               "kind": "work_authority_id",
               "value": "29584861",
               "tag": "500",
@@ -2083,6 +2547,22 @@
               "field_ordinal": 15,
               "subfield": "a",
               "subfield_ordinal": 1
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "Jacques Ferrandez",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "f",
+              "subfield_ordinal": 2
+            },
+            {
+              "kind": "responsibility_statement",
+              "value": "d'après l'oeuvre d'Albert Camus",
+              "tag": "200",
+              "field_ordinal": 15,
+              "subfield": "g",
+              "subfield_ordinal": 3
             },
             {
               "kind": "work_authority_id",

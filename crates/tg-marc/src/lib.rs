@@ -78,6 +78,11 @@ pub struct Observation {
 #[serde(rename_all = "snake_case")]
 pub enum ObservationKind {
     PublicationTitle,
+    PublicationSubtitle,
+    ResponsibilityStatement,
+    MaterialDesignation,
+    CatalogueNote,
+    UniformTitleQualifier,
     UniformTitle,
     UniformTitleLanguage,
     WorkAuthorityId,
@@ -197,7 +202,22 @@ impl Field {
             } else if translator && matches!(code.as_str(), "a" | "b") {
                 Kind::TranslatorNamePart
             } else {
-                continue;
+                match (
+                    mapping.publication_title_tag.as_str(),
+                    tag.as_str(),
+                    code.as_str(),
+                ) {
+                    ("200", "200", "e") | ("245", "245", "b") => Kind::PublicationSubtitle,
+                    ("200", "200", "f" | "g") | ("245", "245", "c") => {
+                        Kind::ResponsibilityStatement
+                    }
+                    ("200", "200", "b") | ("245", "336", "a" | "b") => Kind::MaterialDesignation,
+                    ("200", "300" | "327", "a") | ("245", "500" | "505", "a") => {
+                        Kind::CatalogueNote
+                    }
+                    ("200", "500", "n") => Kind::UniformTitleQualifier,
+                    _ => continue,
+                }
             };
             out.push(Observation {
                 kind,
@@ -533,7 +553,12 @@ mod tests {
               <subfield code="a">fre</subfield><subfield code="c">tur</subfield>
               <subfield code="c">und</subfield>
             </datafield>
-            <datafield tag="500"><subfield code="a">Uniform title</subfield></datafield>
+            <datafield tag="200">
+              <subfield code="a">Published title</subfield><subfield code="b">Moving images</subfield>
+              <subfield code="e">Subtitle</subfield><subfield code="g">Adapted by an editor</subfield>
+            </datafield>
+            <datafield tag="500"><subfield code="a">Uniform title</subfield><subfield code="n">film</subfield></datafield>
+            <datafield tag="300"><subfield code="a">Based on the novel</subfield></datafield>
             <datafield tag="702">
               <subfield code="3">authority-1</subfield>
               <subfield code="a">Translator</subfield><subfield code="4">730</subfield>
@@ -552,7 +577,7 @@ mod tests {
         assert_eq!(coverage.all_records.records, 2);
         assert_eq!(lines[0]["record_ordinal"], 1);
         assert_eq!(lines[0]["record_id"], "bnf-1");
-        assert_eq!(lines[0]["mapping_version"], "unimarc-xml/2");
+        assert_eq!(lines[0]["mapping_version"], "unimarc-xml/3");
         assert_eq!(lines[1]["record_ordinal"], 2);
         assert!(lines[1]["record_id"].is_null());
 
@@ -567,6 +592,15 @@ mod tests {
         assert_eq!(find("tur")["subfield_ordinal"], 2);
         assert_eq!(find("und")["subfield_ordinal"], 3);
         assert_eq!(find("Uniform title")["kind"], "uniform_title");
+        assert_eq!(find("Moving images")["kind"], "material_designation");
+        assert_eq!(find("Subtitle")["kind"], "publication_subtitle");
+        assert_eq!(
+            find("Adapted by an editor")["kind"],
+            "responsibility_statement"
+        );
+        assert_eq!(find("Adapted by an editor")["subfield_ordinal"], 4);
+        assert_eq!(find("film")["kind"], "uniform_title_qualifier");
+        assert_eq!(find("Based on the novel")["kind"], "catalogue_note");
         assert_eq!(
             find("authority-1")["field_ordinal"],
             find("730")["field_ordinal"]
@@ -582,11 +616,23 @@ mod tests {
         let xml = format!(
             r#"<record><controlfield tag="008">{}ger  </controlfield>
           <datafield tag="041"><subfield code="a">fre</subfield></datafield>
+          <datafield tag="245"><subfield code="c">Kafka; translated by a contributor</subfield></datafield>
+          <datafield tag="336"><subfield code="b">txt</subfield></datafield>
+          <datafield tag="505"><subfield code="a">Includes two stories</subfield></datafield>
           </record>"#,
             " ".repeat(35)
         );
         extract(xml.as_bytes(), Format::Marc21, |record| {
-            assert_eq!(record.observations.len(), 2);
+            assert_eq!(record.observations.len(), 5);
+            assert_eq!(
+                record.observations[2].kind,
+                ObservationKind::ResponsibilityStatement
+            );
+            assert_eq!(
+                record.observations[3].kind,
+                ObservationKind::MaterialDesignation
+            );
+            assert_eq!(record.observations[4].kind, ObservationKind::CatalogueNote);
             let fixed = &record.observations[0];
             assert_eq!(fixed.value, "ger");
             assert_eq!(fixed.fixed_range, Some([35, 38]));

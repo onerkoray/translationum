@@ -76,6 +76,8 @@ one HTML file that works offline, run
 The explorer reads selected files on-device. Search by title,
 catalogue record ID, or authority reference. Select a record to inspect its
 MARC evidence and open the source panel to inspect provenance and checksums.
+Records linked to multiple work authorities appear in the editorial review
+section, where you can inspect the competing references and their MARC fields.
 
 Try the bundled BnF reports for [Camus’ *L’Étranger*](web/examples/bnf-camus.json)
 or [Kafka’s *Die Verwandlung*](web/examples/bnf-kafka.json). Save the JSON

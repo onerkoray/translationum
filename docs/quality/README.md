@@ -40,6 +40,16 @@ translator roles on different name fields remain separate. A translation
 candidate is a record for review and can carry conflicting evidence.
 The export has no resolved work or person identifiers.
 
+Mapping version 3 also preserves evidence needed to inspect adaptations,
+recordings and collections. BnF exports include material designation
+(200 $b), subtitle (200 $e), responsibility (200 $f and $g), notes and
+contents (300 $a and 327 $a), and uniform-title qualifiers (500 $n).
+MARC21 exports include subtitle (245 $b), responsibility (245 $c),
+content type (336 $a and $b), and notes and contents (500 $a and 505 $a).
+Each value keeps its original field and subfield positions. The explorer
+shows this evidence with the edition, and the work-link rule remains
+based on the exact authority reference.
+
 Check the process exit status and require the final manifest before importing
 an export. The manifest uses `translationum.observations/1` and records scope,
 the input SHA-256, and the scanned record count. A failed scan can leave
@@ -63,12 +73,11 @@ original-language code. Codes can differ because of cataloguing conventions;
 the export preserves them for review. Title similarity and cross-catalogue
 identifier links are out of scope for this rule.
 
-The review requires a single source, the current versioned mappings, unique
+The review requires a single source, the version 2 or 3 mappings, unique
 catalogue record IDs, consistent record ordinals and a terminal manifest with
 the expected record count and input digest. The digest identifies the source
 bytes declared by the extractor. The reviewer hashes the exact observation export separately. It uses that
-export as input and does not re-read the original XML. Earlier mapping exports must be regenerated
-to include the new authority evidence.
+export as input and does not re-read the original XML. Regenerate version 2 exports to include the additional editorial evidence.
 
 The BnF sample selects records matching Orhan Pamuk and *Neige*. The DNB
 sample selects the first 20 records returned for the title query *Schnee*.

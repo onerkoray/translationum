@@ -85,6 +85,7 @@ Rust report counts and hashes. The local XML files and intermediate
 outputs are ignored by Git. SRU results can change. Recheck response hashes
 before comparing a new run to this audit.
 
+Use the Rust source at tag `v0.1.0-preview.1`, which emits mapping version 2.
 For each verified XML snapshot, run the following commands. Substitute
 the format, source URL and path from the manifest. Use UTF-8 for all outputs.
 
