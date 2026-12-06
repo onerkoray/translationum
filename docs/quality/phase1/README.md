@@ -126,16 +126,34 @@ errors:
 ## Precision sample
 
 [precision-sample.md](bnf/precision-sample.md) lists 60 multi-record works
-chosen deterministically. Its verdict column is empty: it is for human
-review. A first pass by the assistant that wrote this rule (not a human
-review, and not counted as one) found no cluster joining two different
-originals by matching error; 4 of 60 clusters span several volumes or
-selections because 454 itself names the series or the collected source
-(*Throne of glass*, *My little pony* and two collected-stories volumes whose
-French editions are different selections). Record counts therefore overstate
-editions for series; rank by distinct translators
-([top-works-by-translators.csv](bnf/top-works-by-translators.csv)) when the
-question is "most translated".
+chosen deterministically, with **every** member record (159), its volume or
+part (454 `$h`) and a link to the BnF catalogue. Each work takes two
+verdicts: *work* (same original work; volumes of one series count as one)
+and *part* (same volume too).
+
+A first review of the 60 clusters and 157 then-listed records found no
+record joined to a different original work. Six clusters join **different
+volumes** of one original, and 454 `$h` says so in every case: nos. 11, 16,
+22, 31, 41 and 45 (manga and comics volumes, *My little pony* vol. 1 and 3,
+Elmore Leonard's *Complete western stories* parts I and III). An earlier
+note here counted *Throne of glass* as a series-level merge; it is not: all
+six records are editions of volume 1 (`461 $v 1`), retitled by the
+publisher.
+
+The part level is now a published rule, `normalised_full_title_and_part`:
+
+| level | works | works spanning several volumes | precision, manual links | recall, manual links |
+|---|---:|---:|---:|---:|
+| work (454 `$t`) | 207 195 | 2 596 (1.3 %) | 0.976 | 0.725 |
+| part (454 `$t` + `$h`) | 220 603 | 0 | 0.976 | 0.697 |
+
+Precision does not change and recall drops at the part level: the BnF's own
+work links put volumes of one work under one authority. The work level is
+therefore the one that agrees with the catalogue; the part level answers
+"which volumes were translated". Record counts overstate editions for
+series either way; rank by distinct translators
+([top-works-by-translators.csv](bnf/top-works-by-translators.csv)) for
+"most translated".
 
 ## Phase 1 status
 
@@ -149,8 +167,8 @@ author listings.
 
 Not yet solved, in priority order (Phase 2):
 
-1. a **granularity field**: mark clusters whose members' publication titles
-   differ while 454 is constant (series, selections);
+1. a **granularity field** beyond 454 `$h`: clusters whose 454 names a
+   series or collected source without a part (selections);
 2. **romanisation folding** for Cyrillic, Greek and Japanese titles,
    evaluated on the manual links before adoption;
 3. **cross-catalogue joining** with the DNB from 1990, where uniform titles
