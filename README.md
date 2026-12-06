@@ -14,10 +14,32 @@ reviewed 347 BnF and DNB records. Promoting every proposed BnF record to its
 query’s target work yielded 90.1% precision. The rule emitted no proposals
 for the DNB sample.
 
+## What the catalogues contain
+
+The Phase 0 [bulk profiles](docs/quality/bulk/README.md) read every record
+of two national catalogues, not a sample:
+
+| | DNB, all title data | BnF, national bibliography of books |
+|---|---:|---:|
+| records | 40 100 473 | 2 780 793 |
+| coded translations | 794 927 (2.0 %) | 433 736 (15.6 %) |
+| translator authority ID on a translation | 28.1 % | 57.7 % |
+| uniform title on a translation candidate | 24.4 % | 5.0 % |
+
+The BnF codes translations and translators; the DNB codes uniform titles and
+almost no translations before 1990. Japanese rose from 0.2 % of coded
+translations into French in the 1960s to 17.3 % in the 2020s. Every number
+links back to the checksummed file it came from; the
+[flows view](web/flows.html) charts them.
+
 ## Profile a catalogue sample
 
 Use Rust 1.89 or later. Save a bibliographic export locally and pass its
-catalogue, format, and provenance to the CLI.
+catalogue, format, and provenance to the CLI. The CLI reads MARC XML (also
+inside SRU responses) and ISO 2709 bulk files (`.mrc`), gzip-compressed or
+not, and `-` reads standard input. `--expect-sha256` refuses an input whose
+checksum differs from the publisher's; `--limit N` profiles only the first
+N records.
 
 ```sh
 cargo run --locked -p tg-cli -- --source BnF --format unimarc \

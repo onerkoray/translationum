@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Translationum · Çeviri akışları</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="flows.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a href="index.html" class="brand"><span class="mark" aria-hidden="true">T</span>Translationum</a>
+    <nav aria-label="Proje">
+      <a href="index.html">Katalog</a>
+      <a href="flows.html" aria-current="page">Akışlar</a>
+      <a href="https://github.com/onerkoray/translationum/tree/main/docs/quality/bulk">Yöntem</a>
+      <a href="https://github.com/onerkoray/translationum">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div><h1>Çeviri akışları</h1>
+      <p>Ulusal kütüphanelerin tüm kayıtlarında kodlanmış çeviriler: hangi dilden, hangi dile, hangi onyılda.</p></div>
+      <div class="report-controls">
+        <div class="examples" role="group" aria-label="Katalog">
+          <button type="button" data-source="bnf" aria-pressed="true">BnF · Fransa</button>
+          <button type="button" data-source="dnb" aria-pressed="false">DNB · Almanya</button>
+        </div>
+      </div>
+      <p id="status" role="status">Yükleniyor…</p>
+    </section>
+    <section id="flows" class="analytics flows" aria-live="polite"></section>
+  </main>
+</body>
+</html>

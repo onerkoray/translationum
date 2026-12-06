@@ -105,3 +105,14 @@ summary { cursor: pointer; font-weight: 650; }
 .decision-form textarea { resize: vertical; }
 .decision-form button { margin: .65rem .4rem 0 0; }
 .decision-form button[type="submit"] { color: var(--accent); border-color: var(--accent); }
+.flows svg { width: 100%; height: auto; margin-top: .6rem; }
+.flows .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin-bottom: 1.6rem; }
+.flows .metrics div { background: var(--surface); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; display: grid; }
+.flows .metrics strong { font-size: 1.5rem; letter-spacing: -.03em; }
+.flows .metrics span { color: var(--muted); font-size: .85rem; }
+.flows .distribution-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; list-style: none; padding: 0; }
+.flows .distribution-legend span { display: inline-block; width: .8rem; height: .8rem; border-radius: .2rem; margin-right: .35rem; vertical-align: -.05rem; }
+.flow-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.4rem; margin: 1.6rem 0; }
+.flow-tables table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: .6rem; }
+.flow-tables th, .flow-tables td { text-align: left; padding: .3rem .4rem; border-bottom: 1px solid var(--line); }
+.flow-tables td:not(:first-child), .flow-tables th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }

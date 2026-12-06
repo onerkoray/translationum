@@ -12,6 +12,8 @@ Phase 0 has a Rust coverage CLI, streaming record evidence, and [initial SRU rep
 A preliminary same-catalogue work-link review groups exact uniform-title authority references.
 The local explorer opens review JSON, exposes MARC evidence and provenance,
 and exports reasoned editorial decisions tied to the exact input report.
-The [edition-link audit](docs/quality/edition-audit/README.md) measured 90.1% target-link precision on the targeted BnF sample and no proposals on the DNB sample. The public work-link release remains on hold. Bulk-export coverage and independent editorial validation remain open.
+The [edition-link audit](docs/quality/edition-audit/README.md) measured 90.1% target-link precision on the targeted BnF sample and no proposals on the DNB sample. The public work-link release remains on hold.
+
+**Phase 0 bulk profiles are done** ([findings](docs/quality/bulk/README.md)): all 40.1 million DNB title records (dump of 2026-10-13) and the 2.78 million records of the BnF national bibliography of books (file of 2026-01-14), each traced to a SHA-256. Decision: BnF go from 1970; DNB go from 1990 as the Phase 2 source. Independent editorial validation remains open.
 
 Estimated first public release: 8–12 months at 6–8 hours a week.
