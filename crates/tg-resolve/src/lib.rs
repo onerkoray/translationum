@@ -127,7 +127,12 @@ impl ReviewState {
         ensure!(
             matches!(
                 record.mapping_version.as_str(),
-                "marc21-xml/2" | "marc21-xml/3" | "unimarc-xml/2" | "unimarc-xml/3"
+                "marc21-xml/2"
+                    | "marc21-xml/3"
+                    | "marc21-xml/4"
+                    | "unimarc-xml/2"
+                    | "unimarc-xml/3"
+                    | "unimarc-xml/4"
             ),
             "unsupported mapping {}; regenerate the observations with the current exporter",
             record.mapping_version
@@ -193,8 +198,11 @@ impl ReviewState {
         ensure!(
             matches!(
                 (manifest.format.as_str(), version.as_str()),
-                ("marc21", "marc21-xml/2" | "marc21-xml/3")
-                    | ("unimarc", "unimarc-xml/2" | "unimarc-xml/3")
+                ("marc21", "marc21-xml/2" | "marc21-xml/3" | "marc21-xml/4")
+                    | (
+                        "unimarc",
+                        "unimarc-xml/2" | "unimarc-xml/3" | "unimarc-xml/4"
+                    )
             ),
             "manifest format does not match the mapping version"
         );
@@ -256,8 +264,15 @@ fn authority_key(observation: &Observation, version: &str) -> Result<Authority> 
     ensure!(
         matches!(
             (version, observation.tag.as_str(), code),
-            ("unimarc-xml/2" | "unimarc-xml/3", "500", "3")
-                | ("marc21-xml/2" | "marc21-xml/3", "130" | "240", "0" | "1")
+            (
+                "unimarc-xml/2" | "unimarc-xml/3" | "unimarc-xml/4",
+                "500",
+                "3"
+            ) | (
+                "marc21-xml/2" | "marc21-xml/3" | "marc21-xml/4",
+                "130" | "240",
+                "0" | "1"
+            )
         ),
         "authority ID appears in an unsupported MARC field"
     );

@@ -32,6 +32,20 @@ struct Mapping {
     /// Subfield of the language field holding the target language.
     target_language_subfield: Option<String>,
     publication_year: Option<YearField>,
+    /// Linking field naming the original (UNIMARC 454 "translation of",
+    /// MARC 21 765 "original language entry").
+    original_title: Option<LinkTitle>,
+    /// Name fields of primary responsibility (authors), as opposed to
+    /// contributors such as translators.
+    #[serde(default)]
+    creator_tags: Vec<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct LinkTitle {
+    tag: String,
+    title: String,
+    part: Option<String>,
 }
 
 /// Where the first publication year is: a fixed control field (MARC21 008)
@@ -251,6 +265,12 @@ pub enum ObservationKind {
     TranslatorRole,
     TranslatorNamePart,
     NameAuthorityId,
+    /// Authority ID on a name field of primary responsibility (author).
+    CreatorAuthorityId,
+    /// Title of the original, from the translation linking field.
+    OriginalTitle,
+    /// Part or volume of the original named in the linking field.
+    OriginalTitlePart,
 }
 
 /// Evidence from one record, with its position in the selected input.
@@ -358,6 +378,19 @@ impl Field {
             } else if uniform_title && mapping.authority_link_note.as_deref() == Some(code.as_str())
             {
                 Kind::AuthorityLinkNote
+            } else if let Some(link) = mapping.original_title.as_ref().filter(|l| l.tag == tag)
+                && (code == link.title || link.part.as_deref() == Some(code.as_str()))
+            {
+                if code == link.title {
+                    Kind::OriginalTitle
+                } else {
+                    Kind::OriginalTitlePart
+                }
+            } else if name
+                && mapping.authority_codes.contains(&code)
+                && mapping.creator_tags.contains(&tag)
+            {
+                Kind::CreatorAuthorityId
             } else if name && mapping.authority_codes.contains(&code) {
                 Kind::NameAuthorityId
             } else if translator && code == mapping.role_code && value == mapping.translator {
@@ -1009,6 +1042,8 @@ mod tests {
             </datafield>
             <datafield tag="500"><subfield code="a">Uniform title</subfield><subfield code="n">film</subfield></datafield>
             <datafield tag="300"><subfield code="a">Based on the novel</subfield></datafield>
+            <datafield tag="454"><subfield code="t">&#152;Der &#156;Prozess</subfield><subfield code="h">Band 2</subfield></datafield>
+            <datafield tag="700"><subfield code="3">author-1</subfield><subfield code="a">Author</subfield></datafield>
             <datafield tag="702">
               <subfield code="3">authority-1</subfield>
               <subfield code="a">Translator</subfield><subfield code="4">730</subfield>
@@ -1027,7 +1062,7 @@ mod tests {
         assert_eq!(coverage.all_records.records, 2);
         assert_eq!(lines[0]["record_ordinal"], 1);
         assert_eq!(lines[0]["record_id"], "bnf-1");
-        assert_eq!(lines[0]["mapping_version"], "unimarc-xml/3");
+        assert_eq!(lines[0]["mapping_version"], "unimarc-xml/4");
         assert_eq!(lines[1]["record_ordinal"], 2);
         assert!(lines[1]["record_id"].is_null());
 
@@ -1051,6 +1086,10 @@ mod tests {
         assert_eq!(find("Adapted by an editor")["subfield_ordinal"], 4);
         assert_eq!(find("film")["kind"], "uniform_title_qualifier");
         assert_eq!(find("Based on the novel")["kind"], "catalogue_note");
+        assert_eq!(find("\u{98}Der \u{9c}Prozess")["kind"], "original_title");
+        assert_eq!(find("Band 2")["kind"], "original_title_part");
+        assert_eq!(find("author-1")["kind"], "creator_authority_id");
+        assert_eq!(find("authority-1")["kind"], "name_authority_id");
         assert_eq!(
             find("authority-1")["field_ordinal"],
             find("730")["field_ordinal"]

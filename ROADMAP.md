@@ -14,6 +14,8 @@ The local explorer opens review JSON, exposes MARC evidence and provenance,
 and exports reasoned editorial decisions tied to the exact input report.
 The [edition-link audit](docs/quality/edition-audit/README.md) measured 90.1% target-link precision on the targeted BnF sample and no proposals on the DNB sample. The public work-link release remains on hold.
 
+**Phase 1 pilot has run** ([findings](docs/quality/phase1/README.md)): 474 106 BnF translation records grouped into 207 195 works by author authority + original language + normalised 454 $t; 0.976 precision and 0.863 same-level recall against the BnF's manual work links. The ≥ 95 % exit criterion waits on human review of the published sample.
+
 **Phase 0 bulk profiles are done** ([findings](docs/quality/bulk/README.md)): all 40.1 million DNB title records (dump of 2026-10-13) and the 2.78 million records of the BnF national bibliography of books (file of 2026-01-14), each traced to a SHA-256. Decision: BnF go from 1970; DNB go from 1990 as the Phase 2 source. Independent editorial validation remains open.
 
 Estimated first public release: 8–12 months at 6–8 hours a week.
