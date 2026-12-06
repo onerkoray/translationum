@@ -37,11 +37,16 @@ pub enum Rule {
     /// As `NormalisedTitle` but ignoring the original language code, which
     /// recovers records whose language was coded inconsistently.
     NormalisedTitleAnyLanguage,
+    /// As `NormalisedFullTitle`, plus the normalised volume or part of the
+    /// original (UNIMARC 454 $h): volume 1 and volume 2 of a manga series
+    /// become two clusters. The part level of the same works.
+    NormalisedFullTitleAndPart,
 }
 
-pub const RULES: [Rule; 4] = [
+pub const RULES: [Rule; 5] = [
     Rule::ExactTitle,
     Rule::NormalisedFullTitle,
+    Rule::NormalisedFullTitleAndPart,
     Rule::NormalisedTitle,
     Rule::NormalisedTitleAnyLanguage,
 ];
@@ -168,11 +173,26 @@ impl Translation {
             }
             Rule::NormalisedTitle => (self.original_language.as_deref()?, normalise_title(title)),
             Rule::NormalisedTitleAnyLanguage => ("*", normalise_title(title)),
+            Rule::NormalisedFullTitleAndPart => {
+                let part = self.part().unwrap_or_default();
+                (
+                    self.original_language.as_deref()?,
+                    format!("{}\u{1f}{part}", normalise(title, false)),
+                )
+            }
         };
         if title.is_empty() {
             return None;
         }
         Some(format!("{creator}\u{1f}{language}\u{1f}{title}"))
+    }
+
+    /// The normalised volume or part of the original, when catalogued.
+    pub fn part(&self) -> Option<String> {
+        self.original_title_part
+            .as_deref()
+            .map(normalise_part)
+            .filter(|p| !p.is_empty())
     }
 
     fn gold(&self) -> Option<&str> {
@@ -231,6 +251,51 @@ fn normalise(title: &str, main_title_only: bool) -> String {
     out
 }
 
+/// Normalise a volume or part designation: "Vol. 3", "Tome 3", "Band 3"
+/// and "Part III" all become "3"; other words are kept, lower-cased.
+pub fn normalise_part(part: &str) -> String {
+    const NOISE: [&str; 14] = [
+        "vol", "volume", "volumes", "tome", "t", "part", "partie", "band", "bd", "book", "livre",
+        "n", "no", "nr",
+    ];
+    let folded: String = part
+        .nfkd()
+        .filter(|c| !is_combining_mark(*c))
+        .flat_map(char::to_lowercase)
+        .map(|c| if c.is_alphanumeric() { c } else { ' ' })
+        .collect();
+    folded
+        .split_whitespace()
+        .filter(|w| !NOISE.contains(w))
+        .map(|w| roman(w).map_or_else(|| w.trim_start_matches('0').to_owned(), |n| n.to_string()))
+        .map(|w| if w.is_empty() { "0".to_owned() } else { w })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+fn roman(word: &str) -> Option<u32> {
+    if word.is_empty() || !word.chars().all(|c| "ivxlc".contains(c)) {
+        return None;
+    }
+    let value = |c| match c {
+        'i' => 1,
+        'v' => 5,
+        'x' => 10,
+        'l' => 50,
+        _ => 100,
+    };
+    let digits: Vec<u32> = word.chars().map(value).collect();
+    let mut total = 0;
+    for (i, d) in digits.iter().enumerate() {
+        if digits.get(i + 1).is_some_and(|next| next > d) {
+            total -= *d as i64;
+        } else {
+            total += *d as i64;
+        }
+    }
+    u32::try_from(total).ok().filter(|n| *n > 0)
+}
+
 /// Read translation records from one observations export. Non-candidates
 /// are skipped, so full and `--candidates-only` exports give the same result.
 pub fn read(input: impl BufRead, into: &mut Vec<Translation>) -> Result<u64> {
@@ -267,6 +332,8 @@ pub struct Work {
     pub target_languages: BTreeMap<String, usize>,
     pub translators: usize,
     pub parts: BTreeSet<String>,
+    /// Distinct normalised volumes or parts among the members (454 $h).
+    pub distinct_parts: usize,
     pub work_authorities: BTreeMap<String, usize>,
     pub members: Vec<Member>,
 }
@@ -279,6 +346,8 @@ pub struct Member {
     pub original_title: String,
     pub publication_title: Option<String>,
     pub target_language: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub original_title_part: Option<String>,
 }
 
 /// Group translations into works under `rule`, largest first.
@@ -329,6 +398,7 @@ pub fn cluster(translations: &[Translation], rule: Rule) -> Vec<Work> {
                     original_title: display_title(m.original_title.as_deref().unwrap_or_default()),
                     publication_title: m.publication_title.as_deref().map(display_title),
                     target_language: m.target_language.clone(),
+                    original_title_part: m.original_title_part.clone(),
                 })
                 .collect();
             members
@@ -343,6 +413,11 @@ pub fn cluster(translations: &[Translation], rule: Rule) -> Vec<Work> {
                 records: members.len(),
                 target_languages,
                 translators: translators.len(),
+                distinct_parts: members
+                    .iter()
+                    .filter_map(|m| m.original_title_part.as_deref().map(normalise_part))
+                    .collect::<BTreeSet<_>>()
+                    .len(),
                 parts,
                 work_authorities,
                 members,
@@ -613,6 +688,8 @@ pub struct WorkCounts {
     pub clustered_records: usize,
     pub works_with_several_records: usize,
     pub works_with_several_target_languages: usize,
+    /// Works whose members name two or more different volumes or parts.
+    pub works_spanning_parts: usize,
 }
 
 pub const CAVEAT: &str = "The reference is the catalogue's own work authority links (UNIMARC 500 $3). \
@@ -638,6 +715,7 @@ pub fn metrics(translations: &[Translation], disagreement_limit: usize) -> Metri
                     .iter()
                     .filter(|w| w.target_languages.len() > 1)
                     .count(),
+                works_spanning_parts: clustered.iter().filter(|w| w.distinct_parts > 1).count(),
             },
         );
         agreement_rows.push(agreement(translations, rule, "all_links", |_| true));
@@ -686,6 +764,31 @@ mod tests {
         assert_eq!(normalise_title("VOINA I MIR."), "voina i mir");
         assert_eq!(normalise_title("L'étranger = The stranger"), "l etranger");
         assert_eq!(normalise_title("\u{98}The \u{9c}"), "");
+        assert_eq!(normalise_part("Vol. 3"), "3");
+        assert_eq!(normalise_part("Tome 03"), "3");
+        assert_eq!(normalise_part("Part III"), "3");
+        assert_eq!(normalise_part("Band 2 : Teil 1"), "2 teil 1");
+    }
+
+    #[test]
+    fn part_rule_separates_volumes_only_where_they_are_catalogued() {
+        let mut records = vec![
+            t("1", "a", "jpn", "Shitsurakuen", &[]),
+            t("2", "a", "jpn", "Shitsurakuen", &[]),
+            t("3", "a", "jpn", "Shitsurakuen", &[]),
+            t("4", "a", "eng", "Throne of glass", &[]),
+            t("5", "a", "eng", "Throne of glass", &[]),
+        ];
+        records[0].original_title_part = Some("Vol. 1".into());
+        records[1].original_title_part = Some("Volume 1".into());
+        records[2].original_title_part = Some("Vol. 2".into());
+        let works = cluster(&records, Rule::NormalisedFullTitle);
+        assert_eq!(works[0].distinct_parts, 2);
+        let sizes: Vec<_> = cluster(&records, Rule::NormalisedFullTitleAndPart)
+            .iter()
+            .map(|w| w.records)
+            .collect();
+        assert_eq!(sizes, vec![2, 2, 1]);
     }
 
     #[test]

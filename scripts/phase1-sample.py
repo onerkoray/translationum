@@ -49,22 +49,26 @@ lines = [
     "# Precision review sample",
     "",
     f"{size} works with at least two records, chosen by SHA-256 of the work key from "
-    f"{len(multi)} such works. For each, a reviewer checks that every listed edition "
-    "translates the same original. Verdict: **ok**, or **wrong: n** with the number of "
-    "records that do not belong.",
+    f"{len(multi)} such works. Every member record is listed. For each work a reviewer "
+    "gives two verdicts: **work**, whether every record translates the same original work "
+    "(volumes of one series or multi-volume work count as the same work), and **part**, "
+    "whether they also translate the same volume or part. Write **ok**, or **wrong: n** "
+    "with the number of records that do not belong.",
     "",
 ]
 for i, (_, w) in enumerate(multi[:size], 1):
-    lines.append(f"## {i}. {cell(w['original_title'])} ({w['original_language']}, author {w['creator']}, {w['records']} records)")
+    parts = f", {w['distinct_parts']} distinct volumes or parts" if w.get("distinct_parts", 0) > 1 else ""
+    lines.append(f"## {i}. {cell(w['original_title'])} ({w['original_language']}, author {w['creator']}, {w['records']} records{parts})")
     lines.append("")
-    lines.append("| Record | Catalogued original title | French title | Target |")
-    lines.append("|---|---|---|---|")
-    for m in w["members"][:8]:
-        lines.append(f"| {m['record_id']} | {cell(m['original_title'])} | {cell(m['publication_title'])} | {m['target_language'] or ''} |")
-    if w["records"] > 8:
-        lines.append(f"| … | {w['records'] - 8} more | | |")
+    lines.append("| Record | Catalogued original title | Volume or part (454 $h) | French title | Target |")
+    lines.append("|---|---|---|---|---|")
+    for m in w["members"]:
+        link = f"[{m['record_id']}](https://catalogue.bnf.fr/rechercher.do?motRecherche={m['record_id']})" if m['record_id'] else ""
+        lines.append(f"| {link} | {cell(m['original_title'])} | {cell(m.get('original_title_part'))} | {cell(m['publication_title'])} | {m['target_language'] or ''} |")
     lines.append("")
-    lines.append("Verdict: ")
+    lines.append("Verdict, work: ")
+    lines.append("")
+    lines.append("Verdict, part: ")
     lines.append("")
 (out_dir / "precision-sample.md").write_text("\n".join(lines), encoding="utf-8")
 print(f"{len(rows)} works, {len(multi)} with several records")
