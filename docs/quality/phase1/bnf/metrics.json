@@ -18,25 +18,36 @@
       "works": 212342,
       "clustered_records": 304112,
       "works_with_several_records": 48270,
-      "works_with_several_target_languages": 1574
+      "works_with_several_target_languages": 1574,
+      "works_spanning_parts": 2616
     },
     "normalised_full_title": {
       "works": 207195,
       "clustered_records": 304101,
       "works_with_several_records": 50176,
-      "works_with_several_target_languages": 1635
+      "works_with_several_target_languages": 1635,
+      "works_spanning_parts": 2596
+    },
+    "normalised_full_title_and_part": {
+      "works": 220603,
+      "clustered_records": 304112,
+      "works_with_several_records": 48016,
+      "works_with_several_target_languages": 1634,
+      "works_spanning_parts": 0
     },
     "normalised_title": {
       "works": 205757,
       "clustered_records": 304101,
       "works_with_several_records": 50667,
-      "works_with_several_target_languages": 1644
+      "works_with_several_target_languages": 1644,
+      "works_spanning_parts": 2579
     },
     "normalised_title_any_language": {
       "works": 210887,
       "clustered_records": 313514,
       "works_with_several_records": 52758,
-      "works_with_several_target_languages": 1865
+      "works_with_several_target_languages": 1865,
+      "works_spanning_parts": 2582
     }
   },
   "agreement": [
@@ -115,6 +126,44 @@
         "reference_broader_than_original_title": 1679
       },
       "recall_same_level": 0.8632
+    },
+    {
+      "subset": "all_links",
+      "rule": "normalised_full_title_and_part",
+      "records": 11408,
+      "predicted_pairs": 28250,
+      "reference_pairs": 48167,
+      "agreeing_pairs": 27954,
+      "precision": 0.9895,
+      "recall": 0.5804,
+      "f1": 0.7316,
+      "singleton_reference_works": 1858,
+      "missed_pairs": {
+        "different_creator": 1274,
+        "different_original_language": 584,
+        "title_variant": 7425,
+        "reference_broader_than_original_title": 10930
+      },
+      "recall_same_level": 0.7507
+    },
+    {
+      "subset": "manual_links",
+      "rule": "normalised_full_title_and_part",
+      "records": 2596,
+      "predicted_pairs": 7496,
+      "reference_pairs": 10501,
+      "agreeing_pairs": 7315,
+      "precision": 0.9759,
+      "recall": 0.6966,
+      "f1": 0.8129,
+      "singleton_reference_works": 615,
+      "missed_pairs": {
+        "different_creator": 866,
+        "different_original_language": 252,
+        "title_variant": 89,
+        "reference_broader_than_original_title": 1979
+      },
+      "recall_same_level": 0.8584
     },
     {
       "subset": "all_links",
