@@ -51,11 +51,12 @@ translationum-works p0.jsonl p1.jsonl … --works works.jsonl --metrics metrics.
 
 ## Across catalogues
 
-The [BnF × DNB join](docs/quality/crosswalk/README.md) finds 13 046 works in
-both catalogues by a person key (surname skeleton, initial, birth year) and
-the original title, from the full DNB dump (40.1 million records, CC0). The
-two catalogues share no identifiers; where both know the author's ISNI, it
-agrees in 96.7 % of joined works.
+The [BnF × DNB join](docs/quality/crosswalk/README.md) produces 13 046
+candidate work groups using a person key (surname skeleton, initial, birth year)
+and the original title. It uses the full DNB dump (40.1 million records, CC0).
+Where both catalogues record an author's ISNI, it agrees in 96.7 % of groups.
+The [catalogue review](docs/quality/crosswalk/crosswalk-sample.md) records
+the evidence for the 60 sampled groups.
 
 ## Profile a catalogue sample
 
@@ -145,3 +146,9 @@ The workflow processes catalogue metadata. It does not fetch book contents.
 [Sample reports and methodology](docs/quality/README.md) ·
 [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) ·
 [PostgreSQL schema](schema/001_init.sql)
+
+## Licensing
+
+The code uses [Apache-2.0](LICENSE). The project's original derived outputs
+use CC BY 4.0 under the terms in [Data licensing and attribution](DATA-LICENSE.md),
+which also lists the catalogue sources and their terms.

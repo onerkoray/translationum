@@ -1,6 +1,6 @@
-# BnF × DNB: the same works in two catalogues
+# BnF × DNB: candidate work groups in two catalogues
 
-**13 046 works are found in both catalogues**: 28 654 BnF and 29 027 DNB
+**13 046 candidate work groups** include 28 654 BnF and 29 027 DNB
 translation records join. The two catalogues share no record or authority
 identifiers, so the join runs through a person key and the original title.
 Where both catalogues know the author's ISNI, it agrees in 3 601 of 3 725
@@ -66,10 +66,11 @@ different forms.
   Mark Twain, P. D. James, Curzio Malaparte …) are each one person with two
   ISNI records. So the conflicts measure duplication in ISNI, not errors of
   the person key.
-* **Human review.** The verdict column of
-  [crosswalk-sample.md](crosswalk-sample.md) is empty. No common reference
-  exists for the two catalogues, so the join is reported by coverage and
-  agreement, not precision, until that review is done.
+* **Catalogue pre-review.** The original titles and creator headings in the
+  linked records support all 60 sampled work joins in the
+  [AI-assisted review](crosswalk-sample.md). The corpus-wide counts measure
+  join coverage and ISNI agreement. A human review and a shared reference
+  would support an independent precision estimate.
 
 ## What the join shows
 
