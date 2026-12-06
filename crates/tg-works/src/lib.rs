@@ -45,9 +45,14 @@ pub enum Rule {
     /// romanised title is reduced to a consonant skeleton, so "Vojna i mir"
     /// and "Voïna i mir" (two romanisation systems) agree.
     FoldedFullTitle,
+    /// `FoldedFullTitle`, plus a leading article of the original language
+    /// dropped when the catalogue did not mark it as non-sorting ("The
+    /// Murder on the links" and "Murder on the links" agree).
+    CandidateFullTitle,
 }
 
-pub const RULES: [Rule; 6] = [
+pub const RULES: [Rule; 7] = [
+    Rule::CandidateFullTitle,
     Rule::FoldedFullTitle,
     Rule::ExactTitle,
     Rule::NormalisedFullTitle,
@@ -178,9 +183,12 @@ impl Translation {
             }
             Rule::NormalisedTitle => (self.original_language.as_deref()?, normalise_title(title)),
             Rule::NormalisedTitleAnyLanguage => ("*", normalise_title(title)),
-            Rule::FoldedFullTitle => {
+            Rule::FoldedFullTitle | Rule::CandidateFullTitle => {
                 let language = self.original_language.as_deref()?;
-                let title = normalise(title, false);
+                let mut title = normalise(title, false);
+                if rule == Rule::CandidateFullTitle {
+                    title = strip_article(language, &title).to_owned();
+                }
                 let folded = if ROMANISED.contains(&language) {
                     skeleton(&title)
                 } else {
@@ -264,6 +272,33 @@ fn normalise(title: &str, main_title_only: bool) -> String {
         }
     }
     out
+}
+
+/// Leading articles by original language (MARC language codes). Elided
+/// forms ("l'", "dell'") arrive as a separate word after normalisation.
+fn articles(language: &str) -> &'static [&'static str] {
+    match language {
+        "eng" => &["the", "a", "an"],
+        "fre" => &["le", "la", "les", "l", "un", "une"],
+        "ger" => &["der", "die", "das", "ein", "eine"],
+        "ita" => &["il", "lo", "la", "i", "gli", "le", "l", "un", "una", "uno"],
+        "spa" => &["el", "la", "los", "las", "un", "una"],
+        "por" => &["o", "a", "os", "as", "um", "uma"],
+        "dut" => &["de", "het", "een"],
+        "swe" | "dan" | "nor" => &["en", "ett", "et"],
+        "gre" | "grc" => &["o", "i", "to", "hoi", "hai", "ta", "he", "ho"],
+        "ara" => &["al"],
+        _ => &[],
+    }
+}
+
+/// Drop one leading article, unless that would leave nothing ("The" alone,
+/// or "A" as the whole title).
+pub fn strip_article<'a>(language: &str, normalised: &'a str) -> &'a str {
+    match normalised.split_once(' ') {
+        Some((first, rest)) if !rest.is_empty() && articles(language).contains(&first) => rest,
+        _ => normalised,
+    }
 }
 
 /// Original languages whose titles reach a Latin-script catalogue only as
@@ -742,18 +777,25 @@ pub fn disagreements(translations: &[Translation], rule: Rule, limit: usize) -> 
     out
 }
 
-/// Folded clusters that join titles the normalised rule keeps apart: the
-/// only records folding moves, listed for review.
-pub fn folding_merges(translations: &[Translation]) -> Vec<(String, BTreeMap<String, usize>)> {
+/// Clusters of `candidate` that join records `base` keeps apart: the only
+/// records a candidate rule moves, listed for review with the base rule's
+/// title forms.
+pub fn rule_merges(
+    translations: &[Translation],
+    base: Rule,
+    candidate: Rule,
+) -> Vec<(String, BTreeMap<String, usize>)> {
     // key -> normalised title -> (display form -> records)
     type Forms = BTreeMap<String, BTreeMap<String, usize>>;
     let mut groups: BTreeMap<String, Forms> = BTreeMap::new();
     for t in translations {
-        if let (Some(key), Some(title)) = (t.key(Rule::FoldedFullTitle), &t.original_title) {
+        if let (Some(key), Some(base_key), Some(title)) =
+            (t.key(candidate), t.key(base), &t.original_title)
+        {
             *groups
                 .entry(key.replace('\u{1f}', " | "))
                 .or_default()
-                .entry(normalise(title, false))
+                .entry(base_key)
                 .or_default()
                 .entry(display_title(title))
                 .or_default() += 1;
@@ -907,6 +949,36 @@ mod tests {
             .map(|w| w.records)
             .collect();
         assert_eq!(sizes, vec![2, 1, 1], "only romanised languages are folded");
+    }
+
+    #[test]
+    fn unmarked_leading_articles_are_dropped_per_language() {
+        assert_eq!(
+            strip_article("eng", "the murder on the links"),
+            "murder on the links"
+        );
+        assert_eq!(strip_article("eng", "a"), "a");
+        assert_eq!(strip_article("ger", "die verwandlung"), "verwandlung");
+        assert_eq!(
+            strip_article("eng", "die hard"),
+            "die hard",
+            "only the original language's articles"
+        );
+        assert_eq!(strip_article("fre", "l etranger"), "etranger");
+        assert_eq!(strip_article("jpn", "the ring"), "the ring");
+        let records = [
+            t("1", "a", "eng", "The Murder on the links", &[]),
+            t("2", "a", "eng", "\u{98}The \u{9c}Murder on the links", &[]),
+            t("3", "a", "eng", "Murder on the links", &[]),
+        ];
+        let sizes = |rule| {
+            cluster(&records, rule)
+                .iter()
+                .map(|w| w.records)
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(sizes(Rule::FoldedFullTitle), vec![2, 1]);
+        assert_eq!(sizes(Rule::CandidateFullTitle), vec![3]);
     }
 
     #[test]

@@ -174,10 +174,18 @@ roman numerals are kept so that sequels stay apart.
 | folded full title (candidate) | manual, romanised languages | 0.961 | 0.760 | 0.892 | 0.848 |
 
 Folding joins 230 clusters and changes nothing outside the 14 romanised
-languages. Every one is listed in
-[folding-review.md](bnf/folding-review.md) for review; *Vojna i mir* is
-no. 34. The rule is not published as the primary one until that review is
-done, so the precision sample under review does not move.
+languages.
+
+The candidate rule `candidate_full_title` adds one more step: a leading
+article of the original language is dropped when the catalogue did not mark
+it as non-sorting (*The Murder on the links* and *Murder on the links*, by
+the same author). It joins 60 more clusters and leaves every manual-link
+metric unchanged: none of the linked records differ only by such an article.
+
+All 290 merges of the candidate rule are listed in
+[candidate-review.md](bnf/candidate-review.md) for review; *Vojna i mir* is
+no. 36. The candidate rule does not replace the published one until that
+review is done, so the precision sample under review does not move.
 
 ## Phase 1 status
 
@@ -193,7 +201,7 @@ Not yet solved, in priority order (Phase 2):
 
 1. a **granularity field** beyond 454 `$h`: clusters whose 454 names a
    series or collected source without a part (selections);
-2. **romanisation folding**: measured (above); adoption waits on the
-   review of its 230 merges;
+2. **romanisation folding and unmarked articles**: measured (above);
+   adoption waits on the review of the 290 merges;
 3. **cross-catalogue joining** with the DNB from 1990, where uniform titles
    (24 % of candidates) give a second, independent view of the same works.
