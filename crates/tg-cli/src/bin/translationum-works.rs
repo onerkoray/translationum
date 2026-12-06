@@ -30,9 +30,10 @@ struct Args {
     /// Directory for per-author review listings (Markdown).
     #[arg(long, requires = "review_creators")]
     review_dir: Option<PathBuf>,
-    /// Write every cluster that romanisation folding creates (Markdown).
+    /// Write every cluster that the candidate rule (romanisation folding and
+    /// unmarked leading articles) creates beyond the published rule (Markdown).
     #[arg(long)]
-    folding_review: Option<PathBuf>,
+    candidate_review: Option<PathBuf>,
     /// How many of the largest splits and merges to list in the metrics.
     #[arg(long, default_value_t = 25)]
     disagreements: usize,
@@ -64,12 +65,17 @@ fn main() -> Result<()> {
                 .with_context(|| format!("write {}", path.display()))?;
         }
     }
-    if let Some(path) = &args.folding_review {
-        let merges = tg_works::folding_merges(&translations);
+    if let Some(path) = &args.candidate_review {
+        let merges = tg_works::rule_merges(
+            &translations,
+            tg_works::PRIMARY,
+            tg_works::Rule::CandidateFullTitle,
+        );
         let mut s = format!(
-            "# Romanisation folding: merged titles\n\n{} clusters join titles that the normalised rule keeps apart. \
-             A reviewer marks each **ok** (one original, several romanisations) or **wrong**.\n\n\
-             | # | Key (author \\| language \\| skeleton) | Catalogued titles (records) | Verdict |\n|---|---|---|---|\n",
+            "# Candidate rule: merged titles\n\n{} clusters join titles that the published rule keeps apart, \
+             by romanisation folding (non-Latin originals) or by dropping an unmarked leading article. \
+             A reviewer marks each **ok** (one original) or **wrong**.\n\n\
+             | # | Key (author \\| language \\| title key) | Catalogued titles (records) | Verdict |\n|---|---|---|---|\n",
             merges.len()
         );
         for (i, (key, titles)) in merges.iter().enumerate() {

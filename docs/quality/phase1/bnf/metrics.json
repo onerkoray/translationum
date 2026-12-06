@@ -14,6 +14,13 @@
     "clusterable": 304101
   },
   "works": {
+    "candidate_full_title": {
+      "works": 206885,
+      "clustered_records": 304094,
+      "works_with_several_records": 50250,
+      "works_with_several_target_languages": 1636,
+      "works_spanning_parts": 2578
+    },
     "exact_title": {
       "works": 212342,
       "clustered_records": 304112,
@@ -58,6 +65,63 @@
     }
   },
   "agreement": [
+    {
+      "subset": "all_links",
+      "rule": "candidate_full_title",
+      "records": 11408,
+      "predicted_pairs": 33102,
+      "reference_pairs": 48167,
+      "agreeing_pairs": 32794,
+      "precision": 0.9907,
+      "recall": 0.6808,
+      "f1": 0.807,
+      "singleton_reference_works": 1858,
+      "missed_pairs": {
+        "different_creator": 1274,
+        "different_original_language": 584,
+        "title_variant": 5055,
+        "reference_broader_than_original_title": 8460
+      },
+      "recall_same_level": 0.8259
+    },
+    {
+      "subset": "manual_links",
+      "rule": "candidate_full_title",
+      "records": 2596,
+      "predicted_pairs": 8022,
+      "reference_pairs": 10501,
+      "agreeing_pairs": 7832,
+      "precision": 0.9763,
+      "recall": 0.7458,
+      "f1": 0.8456,
+      "singleton_reference_works": 615,
+      "missed_pairs": {
+        "different_creator": 866,
+        "different_original_language": 252,
+        "title_variant": 75,
+        "reference_broader_than_original_title": 1476
+      },
+      "recall_same_level": 0.8678
+    },
+    {
+      "subset": "manual_links_romanised",
+      "rule": "candidate_full_title",
+      "records": 1159,
+      "predicted_pairs": 4670,
+      "reference_pairs": 5906,
+      "agreeing_pairs": 4486,
+      "precision": 0.9606,
+      "recall": 0.7596,
+      "f1": 0.8484,
+      "singleton_reference_works": 223,
+      "missed_pairs": {
+        "different_creator": 506,
+        "different_original_language": 25,
+        "title_variant": 11,
+        "reference_broader_than_original_title": 878
+      },
+      "recall_same_level": 0.8922
+    },
     {
       "subset": "all_links",
       "rule": "folded_full_title",

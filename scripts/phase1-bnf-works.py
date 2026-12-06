@@ -69,7 +69,7 @@ def main():
     review = args.work / "review"
     cmd = [bin_dir / "translationum-works", *sorted(obs.glob("*.jsonl")),
            "--works", args.work / "works.jsonl", "--metrics", docs / "metrics.json",
-           "--review-dir", review, "--folding-review", docs / "folding-review.md"]
+           "--review-dir", review, "--candidate-review", docs / "candidate-review.md"]
     for creator in REVIEW:
         cmd += ["--review-creator", creator]
     subprocess.run(cmd, check=True)
