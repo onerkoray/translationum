@@ -155,6 +155,30 @@ series either way; rank by distinct translators
 ([top-works-by-translators.csv](bnf/top-works-by-translators.csv)) for
 "most translated".
 
+## Romanisation folding (candidate rule)
+
+Titles of Russian, Greek, Japanese, Arabic and other non-Latin originals
+reach the BnF as romanisations under competing systems: *Vojna i mir*,
+*Voïna i mir* and *Voĭna i mir* are three clusters under the published
+rule. The candidate rule `folded_full_title` reduces such titles, for
+those original languages only, to a consonant skeleton: French, English
+and German digraphs (`tch`, `tsch`, `ch`, `sh`, `zh`, `kh`, `ts`) are mapped
+to their scholarly letters, vowels, `y`, `j`, `w` and soft signs are dropped,
+roman numerals are kept so that sequels stay apart.
+
+| rule | links | precision | recall | recall, same level | F1 |
+|---|---|---:|---:|---:|---:|
+| normalised full title (published) | manual | 0.976 | 0.725 | 0.863 | 0.832 |
+| folded full title (candidate) | manual | 0.976 | 0.746 | 0.868 | 0.846 |
+| normalised full title (published) | manual, romanised languages | 0.959 | 0.723 | 0.885 | 0.824 |
+| folded full title (candidate) | manual, romanised languages | 0.961 | 0.760 | 0.892 | 0.848 |
+
+Folding joins 230 clusters and changes nothing outside the 14 romanised
+languages. Every one is listed in
+[folding-review.md](bnf/folding-review.md) for review; *Vojna i mir* is
+no. 34. The rule is not published as the primary one until that review is
+done, so the precision sample under review does not move.
+
 ## Phase 1 status
 
 **Provisional go for BnF translations into French, with the rule as
@@ -169,7 +193,7 @@ Not yet solved, in priority order (Phase 2):
 
 1. a **granularity field** beyond 454 `$h`: clusters whose 454 names a
    series or collected source without a part (selections);
-2. **romanisation folding** for Cyrillic, Greek and Japanese titles,
-   evaluated on the manual links before adoption;
+2. **romanisation folding**: measured (above); adoption waits on the
+   review of its 230 merges;
 3. **cross-catalogue joining** with the DNB from 1990, where uniform titles
    (24 % of candidates) give a second, independent view of the same works.

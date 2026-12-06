@@ -21,6 +21,13 @@
       "works_with_several_target_languages": 1574,
       "works_spanning_parts": 2616
     },
+    "folded_full_title": {
+      "works": 206945,
+      "clustered_records": 304094,
+      "works_with_several_records": 50217,
+      "works_with_several_target_languages": 1637,
+      "works_spanning_parts": 2578
+    },
     "normalised_full_title": {
       "works": 207195,
       "clustered_records": 304101,
@@ -51,6 +58,63 @@
     }
   },
   "agreement": [
+    {
+      "subset": "all_links",
+      "rule": "folded_full_title",
+      "records": 11408,
+      "predicted_pairs": 33093,
+      "reference_pairs": 48167,
+      "agreeing_pairs": 32785,
+      "precision": 0.9907,
+      "recall": 0.6807,
+      "f1": 0.807,
+      "singleton_reference_works": 1858,
+      "missed_pairs": {
+        "different_creator": 1274,
+        "different_original_language": 584,
+        "title_variant": 5064,
+        "reference_broader_than_original_title": 8460
+      },
+      "recall_same_level": 0.8257
+    },
+    {
+      "subset": "manual_links",
+      "rule": "folded_full_title",
+      "records": 2596,
+      "predicted_pairs": 8022,
+      "reference_pairs": 10501,
+      "agreeing_pairs": 7832,
+      "precision": 0.9763,
+      "recall": 0.7458,
+      "f1": 0.8456,
+      "singleton_reference_works": 615,
+      "missed_pairs": {
+        "different_creator": 866,
+        "different_original_language": 252,
+        "title_variant": 75,
+        "reference_broader_than_original_title": 1476
+      },
+      "recall_same_level": 0.8678
+    },
+    {
+      "subset": "manual_links_romanised",
+      "rule": "folded_full_title",
+      "records": 1159,
+      "predicted_pairs": 4670,
+      "reference_pairs": 5906,
+      "agreeing_pairs": 4486,
+      "precision": 0.9606,
+      "recall": 0.7596,
+      "f1": 0.8484,
+      "singleton_reference_works": 223,
+      "missed_pairs": {
+        "different_creator": 506,
+        "different_original_language": 25,
+        "title_variant": 11,
+        "reference_broader_than_original_title": 878
+      },
+      "recall_same_level": 0.8922
+    },
     {
       "subset": "all_links",
       "rule": "exact_title",
@@ -88,6 +152,25 @@
         "reference_broader_than_original_title": 2404
       },
       "recall_same_level": 0.847
+    },
+    {
+      "subset": "manual_links_romanised",
+      "rule": "exact_title",
+      "records": 1159,
+      "predicted_pairs": 4225,
+      "reference_pairs": 5906,
+      "agreeing_pairs": 4138,
+      "precision": 0.9794,
+      "recall": 0.7006,
+      "f1": 0.8169,
+      "singleton_reference_works": 223,
+      "missed_pairs": {
+        "different_creator": 506,
+        "different_original_language": 25,
+        "title_variant": 25,
+        "reference_broader_than_original_title": 1212
+      },
+      "recall_same_level": 0.8816
     },
     {
       "subset": "all_links",
@@ -128,6 +211,25 @@
       "recall_same_level": 0.8632
     },
     {
+      "subset": "manual_links_romanised",
+      "rule": "normalised_full_title",
+      "records": 1159,
+      "predicted_pairs": 4451,
+      "reference_pairs": 5906,
+      "agreeing_pairs": 4269,
+      "precision": 0.9591,
+      "recall": 0.7228,
+      "f1": 0.8244,
+      "singleton_reference_works": 223,
+      "missed_pairs": {
+        "different_creator": 506,
+        "different_original_language": 25,
+        "title_variant": 25,
+        "reference_broader_than_original_title": 1081
+      },
+      "recall_same_level": 0.8848
+    },
+    {
       "subset": "all_links",
       "rule": "normalised_full_title_and_part",
       "records": 11408,
@@ -164,6 +266,25 @@
         "reference_broader_than_original_title": 1979
       },
       "recall_same_level": 0.8584
+    },
+    {
+      "subset": "manual_links_romanised",
+      "rule": "normalised_full_title_and_part",
+      "records": 1159,
+      "predicted_pairs": 4446,
+      "reference_pairs": 5906,
+      "agreeing_pairs": 4268,
+      "precision": 0.96,
+      "recall": 0.7227,
+      "f1": 0.8246,
+      "singleton_reference_works": 223,
+      "missed_pairs": {
+        "different_creator": 506,
+        "different_original_language": 25,
+        "title_variant": 25,
+        "reference_broader_than_original_title": 1082
+      },
+      "recall_same_level": 0.8847
     },
     {
       "subset": "all_links",
@@ -204,6 +325,25 @@
       "recall_same_level": 0.8635
     },
     {
+      "subset": "manual_links_romanised",
+      "rule": "normalised_title",
+      "records": 1159,
+      "predicted_pairs": 4451,
+      "reference_pairs": 5906,
+      "agreeing_pairs": 4269,
+      "precision": 0.9591,
+      "recall": 0.7228,
+      "f1": 0.8244,
+      "singleton_reference_works": 223,
+      "missed_pairs": {
+        "different_creator": 506,
+        "different_original_language": 25,
+        "title_variant": 25,
+        "reference_broader_than_original_title": 1081
+      },
+      "recall_same_level": 0.8848
+    },
+    {
       "subset": "all_links",
       "rule": "normalised_title_any_language",
       "records": 12086,
@@ -240,6 +380,25 @@
         "reference_broader_than_original_title": 1835
       },
       "recall_same_level": 0.8753
+    },
+    {
+      "subset": "manual_links_romanised",
+      "rule": "normalised_title_any_language",
+      "records": 1159,
+      "predicted_pairs": 4475,
+      "reference_pairs": 5906,
+      "agreeing_pairs": 4291,
+      "precision": 0.9589,
+      "recall": 0.7265,
+      "f1": 0.8267,
+      "singleton_reference_works": 223,
+      "missed_pairs": {
+        "different_creator": 506,
+        "different_original_language": 0,
+        "title_variant": 25,
+        "reference_broader_than_original_title": 1084
+      },
+      "recall_same_level": 0.8899
     }
   ],
   "disagreements": [
