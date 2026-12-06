@@ -20,4 +20,15 @@ jobs:
       - run: cargo +1.89.0 fmt --all -- --check
       - run: cargo +1.89.0 clippy --locked --workspace --all-targets -- -D warnings
       - run: cargo +1.89.0 test --locked --workspace
-      - run: node --test web/explorer.test.js
+      - run: node --test web/explorer.test.js web/flows.test.js
+      - name: Published bulk summaries regenerate from their reports
+        run: |
+          cargo +1.89.0 build --locked --release -p tg-cli --bins
+          ./target/release/translationum-summary --title "DNB title data, bulk export of 2026-10-13" \
+            --json /tmp/dnb.json --markdown /tmp/dnb.md docs/quality/bulk/dnb/packages/*.json
+          diff docs/quality/bulk/dnb/dnb-20261013-summary.json /tmp/dnb.json
+          diff docs/quality/bulk/dnb/dnb-20261013-summary.json web/data/dnb-20261013-summary.json
+          ./target/release/translationum-summary --title "BnF Bibliographie nationale française – Livres (cumulative file of 2026-01-14)" \
+            --json /tmp/bnf.json --markdown /tmp/bnf.md docs/quality/bulk/bnf/livres-2025/*.json
+          diff docs/quality/bulk/bnf/bnf-livres-2025-summary.json /tmp/bnf.json
+          diff docs/quality/bulk/bnf/bnf-livres-2025-summary.json web/data/bnf-livres-2025-summary.json

@@ -1,3 +1,4 @@
+use std::collections::BTreeMap;
 use std::io::BufRead;
 
 use anyhow::{Context, Result, anyhow, bail, ensure};
@@ -28,6 +29,19 @@ struct Mapping {
     role_code: String,
     translator: String,
     fixed_target_language: Option<FixedField>,
+    /// Subfield of the language field holding the target language.
+    target_language_subfield: Option<String>,
+    publication_year: Option<YearField>,
+}
+
+/// Where the first publication year is: a fixed control field (MARC21 008)
+/// or a positional subfield (UNIMARC 100 $a).
+#[derive(Debug, Deserialize)]
+struct YearField {
+    tag: String,
+    code: Option<String>,
+    start: usize,
+    end: usize,
 }
 
 #[derive(Debug, Deserialize)]
@@ -37,7 +51,7 @@ struct FixedField {
     end: usize,
 }
 
-#[derive(Debug, Default, Serialize)]
+#[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Coverage {
     pub records: u64,
     pub with_record_id: u64,
@@ -51,10 +65,153 @@ pub struct Coverage {
     pub with_translator_authority_id: u64,
 }
 
-#[derive(Debug, Default, Serialize)]
+#[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Profile {
     pub all_records: Coverage,
     pub translation_candidates: Coverage,
+    /// Distributions over records that name a usable original language
+    /// different from their target language.
+    #[serde(default)]
+    pub translations: Translations,
+}
+
+impl Profile {
+    /// Adds another profile (e.g. another package of the same dump).
+    pub fn merge(&mut self, other: &Profile) {
+        self.all_records.merge(&other.all_records);
+        self.translation_candidates
+            .merge(&other.translation_candidates);
+        self.translations.merge(&other.translations);
+    }
+}
+
+/// Language and time distributions of directly coded translations.
+///
+/// A record counts when its language field names a usable original
+/// language (MARC21 041 $h, UNIMARC 101 $c; first value) that differs from
+/// its target language (MARC21 008/35-37, else 041 $a; UNIMARC 101 $a).
+/// Years come from MARC21 008/07-10 or UNIMARC 100 $a/9-12 and are kept
+/// only when they are four digits between 1450 and 2100.
+#[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Translations {
+    pub records: u64,
+    pub without_target_language: u64,
+    pub without_year: u64,
+    pub with_intermediate_language: u64,
+    pub with_translator_role: u64,
+    pub with_translator_authority_id: u64,
+    pub by_original_language: BTreeMap<String, u64>,
+    pub by_target_language: BTreeMap<String, u64>,
+    /// `original>target`
+    pub by_pair: BTreeMap<String, u64>,
+    /// `original>intermediate>target`
+    pub by_relay: BTreeMap<String, u64>,
+    pub by_decade: BTreeMap<String, u64>,
+    /// decade → original language → records
+    pub by_decade_original: BTreeMap<String, BTreeMap<String, u64>>,
+    /// decade → `original>target` → records (only records with both)
+    #[serde(default)]
+    pub by_decade_pair: BTreeMap<String, BTreeMap<String, u64>>,
+    /// All bibliographic records with a usable year, by decade: the
+    /// denominator that separates a real trend from a cataloguing practice.
+    #[serde(default)]
+    pub catalogue_by_decade: BTreeMap<String, u64>,
+}
+
+fn add_counts(into: &mut BTreeMap<String, u64>, from: &BTreeMap<String, u64>) {
+    for (k, v) in from {
+        *into.entry(k.clone()).or_default() += v;
+    }
+}
+
+impl Translations {
+    pub fn merge(&mut self, o: &Translations) {
+        self.records += o.records;
+        self.without_target_language += o.without_target_language;
+        self.without_year += o.without_year;
+        self.with_intermediate_language += o.with_intermediate_language;
+        self.with_translator_role += o.with_translator_role;
+        self.with_translator_authority_id += o.with_translator_authority_id;
+        add_counts(&mut self.by_original_language, &o.by_original_language);
+        add_counts(&mut self.by_target_language, &o.by_target_language);
+        add_counts(&mut self.by_pair, &o.by_pair);
+        add_counts(&mut self.by_relay, &o.by_relay);
+        add_counts(&mut self.by_decade, &o.by_decade);
+        for (decade, langs) in &o.by_decade_original {
+            add_counts(
+                self.by_decade_original.entry(decade.clone()).or_default(),
+                langs,
+            );
+        }
+        add_counts(&mut self.catalogue_by_decade, &o.catalogue_by_decade);
+        for (decade, pairs) in &o.by_decade_pair {
+            add_counts(
+                self.by_decade_pair.entry(decade.clone()).or_default(),
+                pairs,
+            );
+        }
+    }
+
+    fn count(&mut self, record: &Record) {
+        if let Some(y) = record.year {
+            *self
+                .catalogue_by_decade
+                .entry(format!("{}0s", y / 10))
+                .or_default() += 1;
+        }
+        let Some(original) = record.original_language.as_deref() else {
+            return;
+        };
+        let target = record
+            .target_language
+            .as_deref()
+            .filter(|t| usable_language(t));
+        if target == Some(original) {
+            return;
+        }
+        self.records += 1;
+        *self
+            .by_original_language
+            .entry(original.to_owned())
+            .or_default() += 1;
+        match target {
+            Some(t) => {
+                *self.by_target_language.entry(t.to_owned()).or_default() += 1;
+                *self.by_pair.entry(format!("{original}>{t}")).or_default() += 1;
+                if let Some(via) = record.intermediate_language.as_deref() {
+                    *self
+                        .by_relay
+                        .entry(format!("{original}>{via}>{t}"))
+                        .or_default() += 1;
+                }
+            }
+            None => self.without_target_language += 1,
+        }
+        self.with_intermediate_language += u64::from(record.intermediate);
+        self.with_translator_role += u64::from(record.translator);
+        self.with_translator_authority_id += u64::from(record.translator_authority);
+        match record.year {
+            Some(y) => {
+                let decade = format!("{}0s", y / 10);
+                *self.by_decade.entry(decade.clone()).or_default() += 1;
+                if let Some(t) = target {
+                    *self
+                        .by_decade_pair
+                        .entry(decade.clone())
+                        .or_default()
+                        .entry(format!("{original}>{t}"))
+                        .or_default() += 1;
+                }
+                *self
+                    .by_decade_original
+                    .entry(decade)
+                    .or_default()
+                    .entry(original.to_owned())
+                    .or_default() += 1;
+            }
+            None => self.without_year += 1,
+        }
+    }
 }
 
 /// A directly encoded catalogue statement and its location within the record.
@@ -124,6 +281,12 @@ struct Record {
     translator: bool,
     authority: bool,
     translator_authority: bool,
+    original_language: Option<String>,
+    intermediate_language: Option<String>,
+    /// From the fixed field when present (it wins), else the language field.
+    target_language: Option<String>,
+    target_from_fixed: bool,
+    year: Option<u16>,
 }
 
 #[derive(Default)]
@@ -254,6 +417,39 @@ impl Record {
             self.intermediate |= field
                 .values(&mapping.intermediate_language)
                 .any(usable_language);
+            if self.original_language.is_none() {
+                self.original_language = field
+                    .values(&mapping.original_language)
+                    .find(|v| usable_language(v))
+                    .map(str::to_owned);
+            }
+            if self.intermediate_language.is_none() {
+                self.intermediate_language = field
+                    .values(&mapping.intermediate_language)
+                    .find(|v| usable_language(v))
+                    .map(str::to_owned);
+            }
+            if !self.target_from_fixed
+                && self.target_language.is_none()
+                && let Some(code) = &mapping.target_language_subfield
+            {
+                self.target_language = field
+                    .values(code)
+                    .find(|v| usable_language(v))
+                    .map(str::to_owned);
+            }
+        }
+        if let Some(year) = &mapping.publication_year
+            && year.code.is_some()
+            && field.tag == year.tag
+            && self.year.is_none()
+        {
+            let code = year.code.as_deref().unwrap_or_default();
+            self.year = field
+                .parts
+                .iter()
+                .filter(|(c, _)| c == code)
+                .find_map(|(_, v)| parse_year(v, year));
         }
         if mapping.title_tags.contains(&field.tag) {
             self.title |= field.values("a").any(|v| !v.is_empty());
@@ -280,7 +476,72 @@ impl Record {
     }
 }
 
+fn parse_year(value: &str, field: &YearField) -> Option<u16> {
+    let raw = value.get(field.start..field.end)?;
+    if raw.len() != 4 || !raw.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    raw.parse().ok().filter(|y| (1450..=2100).contains(y))
+}
+
+impl Record {
+    /// A control field (`001`, `008`, …) from either syntax.
+    fn control(&mut self, tag: &str, value: &str, mapping: &Mapping) -> Result<()> {
+        if tag == "001" {
+            let value = value.trim();
+            if !value.is_empty() {
+                ensure!(
+                    self.record_id.as_deref().is_none_or(|id| id == value),
+                    "conflicting 001 record identifiers"
+                );
+                self.record_id.get_or_insert_with(|| value.to_owned());
+            }
+            return Ok(());
+        }
+        if let Some(fixed) = &mapping.fixed_target_language
+            && fixed.tag == tag
+            && let Some(raw) = value.get(fixed.start..fixed.end)
+            && !raw.trim().is_empty()
+        {
+            if usable_language(raw) {
+                self.target_language = Some(raw.to_owned());
+                self.target_from_fixed = true;
+            }
+            self.evidence.push(Observation {
+                kind: ObservationKind::TargetLanguage,
+                value: raw.to_owned(),
+                tag: tag.to_owned(),
+                field_ordinal: self.fields,
+                subfield: None,
+                subfield_ordinal: None,
+                indicator: None,
+                fixed_range: Some([fixed.start, fixed.end]),
+            });
+        }
+        if let Some(year) = &mapping.publication_year
+            && year.code.is_none()
+            && year.tag == tag
+        {
+            self.year = parse_year(value, year);
+        }
+        Ok(())
+    }
+}
+
 impl Coverage {
+    pub fn merge(&mut self, o: &Coverage) {
+        self.records += o.records;
+        self.with_record_id += o.with_record_id;
+        self.marked_translation += o.marked_translation;
+        self.with_original_language_field += o.with_original_language_field;
+        self.with_usable_original_language += o.with_usable_original_language;
+        self.with_intermediate_language += o.with_intermediate_language;
+        self.with_uniform_title += o.with_uniform_title;
+        self.with_translator_role += o.with_translator_role;
+        self.with_name_authority_id += o.with_name_authority_id;
+        self.with_translator_authority_id += o.with_translator_authority_id;
+    }
+
     fn count(&mut self, record: &Record) {
         self.records += 1;
         self.with_record_id += u64::from(record.record_id.is_some());
@@ -295,6 +556,30 @@ impl Coverage {
     }
 }
 
+fn finish(
+    record: Record,
+    mapping: &Mapping,
+    result: &mut Profile,
+    evidence_sink: &mut Option<&mut EvidenceSink<'_>>,
+) -> Result<()> {
+    result.all_records.count(&record);
+    let translation_candidate = record.candidate();
+    if translation_candidate {
+        result.translation_candidates.count(&record);
+    }
+    result.translations.count(&record);
+    if let Some(sink) = evidence_sink {
+        sink(RecordEvidence {
+            record_ordinal: result.all_records.records,
+            record_id: record.record_id,
+            translation_candidate,
+            mapping_version: &mapping.version,
+            observations: record.evidence,
+        })?;
+    }
+    Ok(())
+}
+
 fn attr(element: &BytesStart<'_>, key: &str) -> Result<String> {
     for attribute in element.attributes() {
         let attribute = attribute?;
@@ -307,9 +592,206 @@ fn attr(element: &BytesStart<'_>, key: &str) -> Result<String> {
     Ok(String::new())
 }
 
+fn mapping(format: Format) -> Result<Mapping> {
+    Ok(serde_json::from_str(match format {
+        Format::Marc21 => include_str!("../mappings/marc21.json"),
+        Format::Unimarc => include_str!("../mappings/unimarc.json"),
+    })?)
+}
+
+/// Record syntax of an input.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Syntax {
+    /// MARCXML, MarcXchange or SRU XML.
+    Xml,
+    /// ISO 2709 binary records (`.mrc`), as in bulk dumps.
+    Iso2709,
+}
+
+impl Syntax {
+    /// Guesses the syntax from the first bytes of a decompressed input:
+    /// ISO 2709 starts with the five-digit record length.
+    pub fn sniff(head: &[u8]) -> Syntax {
+        let start = head
+            .iter()
+            .position(|b| !b.is_ascii_whitespace())
+            .unwrap_or(0);
+        if head.len() >= start + 5 && head[start..start + 5].iter().all(u8::is_ascii_digit) {
+            Syntax::Iso2709
+        } else {
+            Syntax::Xml
+        }
+    }
+}
+
+/// Profiles input in either syntax.
+pub fn profile_syntax(input: impl BufRead, format: Format, syntax: Syntax) -> Result<Profile> {
+    profile_limited(input, format, syntax, None)
+}
+
+/// Profiles at most `limit` bibliographic records (a reproducible prefix
+/// of a dump, e.g. to compare two exports of the same records).
+pub fn profile_limited(
+    input: impl BufRead,
+    format: Format,
+    syntax: Syntax,
+    limit: Option<u64>,
+) -> Result<Profile> {
+    match syntax {
+        Syntax::Xml => scan(input, format, None, limit),
+        Syntax::Iso2709 => scan_iso2709(input, format, None, limit),
+    }
+}
+
+/// Streams record evidence from input in either syntax.
+pub fn extract_syntax(
+    input: impl BufRead,
+    format: Format,
+    syntax: Syntax,
+    mut on_record: impl FnMut(RecordEvidence<'_>) -> Result<()>,
+) -> Result<Profile> {
+    match syntax {
+        Syntax::Xml => scan(input, format, Some(&mut on_record), None),
+        Syntax::Iso2709 => scan_iso2709(input, format, Some(&mut on_record), None),
+    }
+}
+
+const FIELD_TERMINATOR: u8 = 0x1e;
+const SUBFIELD_DELIMITER: u8 = 0x1f;
+const RECORD_TERMINATOR: u8 = 0x1d;
+
+/// Streams ISO 2709 records. Each record is read whole (its length is in
+/// the leader), its directory is validated against the record bounds, and
+/// fields feed the same observation logic as the XML reader. Leader/06
+/// `z`, `u`, `v`, `x` and `y` (authority and holdings) are skipped.
+fn scan_iso2709(
+    mut input: impl BufRead,
+    format: Format,
+    mut evidence_sink: Option<&mut EvidenceSink<'_>>,
+    limit: Option<u64>,
+) -> Result<Profile> {
+    let mapping = mapping(format)?;
+    let mut result = Profile::default();
+    let mut buf = Vec::with_capacity(1 << 16);
+    let mut offset: u64 = 0;
+    loop {
+        // Skip newlines some exporters put between records.
+        let head = input.fill_buf()?;
+        if head.is_empty() {
+            break;
+        }
+        if head[0] == b'\n' || head[0] == b'\r' {
+            input.consume(1);
+            offset += 1;
+            continue;
+        }
+        let mut len_bytes = [0u8; 5];
+        input
+            .read_exact(&mut len_bytes)
+            .with_context(|| format!("truncated record at byte {offset}"))?;
+        let len: usize = std::str::from_utf8(&len_bytes)
+            .ok()
+            .and_then(|s| s.parse().ok())
+            .filter(|&n| n >= 25)
+            .ok_or_else(|| anyhow!("invalid ISO 2709 record length at byte {offset}"))?;
+        buf.clear();
+        buf.extend_from_slice(&len_bytes);
+        buf.resize(len, 0);
+        input
+            .read_exact(&mut buf[5..])
+            .with_context(|| format!("truncated record at byte {offset}"))?;
+        parse_iso2709(&buf, &mapping, &mut result, &mut evidence_sink)
+            .with_context(|| format!("invalid ISO 2709 record at byte {offset}"))?;
+        offset += len as u64;
+        if limit.is_some_and(|l| result.all_records.records >= l) {
+            break;
+        }
+    }
+    ensure!(
+        result.all_records.records > 0,
+        "input contains no MARC bibliographic records"
+    );
+    Ok(result)
+}
+
+fn parse_iso2709(
+    rec: &[u8],
+    mapping: &Mapping,
+    result: &mut Profile,
+    evidence_sink: &mut Option<&mut EvidenceSink<'_>>,
+) -> Result<()> {
+    ensure!(
+        rec.last() == Some(&RECORD_TERMINATOR),
+        "missing record terminator"
+    );
+    let leader = &rec[..24];
+    if matches!(leader[6], b'z' | b'u' | b'v' | b'x' | b'y') {
+        return Ok(());
+    }
+    let base: usize = std::str::from_utf8(&leader[12..17])
+        .ok()
+        .and_then(|s| s.trim().parse().ok())
+        .filter(|&b| b > 24 && b <= rec.len())
+        .ok_or_else(|| anyhow!("invalid base address"))?;
+    let directory = &rec[24..base - 1];
+    ensure!(
+        directory.len().is_multiple_of(12),
+        "directory is not a multiple of 12 bytes"
+    );
+    let text = |bytes: &[u8]| String::from_utf8_lossy(bytes).into_owned();
+    let mut record = Record {
+        bibliographic_field_seen: true,
+        ..Default::default()
+    };
+    let collect = evidence_sink.is_some();
+    for entry in directory.chunks_exact(12) {
+        let tag = std::str::from_utf8(&entry[..3]).map_err(|_| anyhow!("non-ASCII tag"))?;
+        let flen: usize = std::str::from_utf8(&entry[3..7])
+            .ok()
+            .and_then(|s| s.parse().ok())
+            .ok_or_else(|| anyhow!("bad field length"))?;
+        let start: usize = std::str::from_utf8(&entry[7..12])
+            .ok()
+            .and_then(|s| s.parse().ok())
+            .ok_or_else(|| anyhow!("bad field start"))?;
+        let from = base + start;
+        let to = from + flen;
+        ensure!(
+            to <= rec.len() && flen > 0,
+            "field {tag} outside the record"
+        );
+        let mut data = &rec[from..to];
+        if data.last() == Some(&FIELD_TERMINATOR) {
+            data = &data[..data.len() - 1];
+        }
+        record.fields += 1;
+        if tag.starts_with("00") {
+            record.control(tag, &text(data), mapping)?;
+            continue;
+        }
+        if data.len() < 2 {
+            continue;
+        }
+        let mut field = Field {
+            tag: tag.to_owned(),
+            translated: data[0] == b'1',
+            ordinal: record.fields,
+            parts: Vec::new(),
+        };
+        for part in data[2..].split(|&b| b == SUBFIELD_DELIMITER).skip(1) {
+            if let Some((&code, value)) = part.split_first() {
+                field.parts.push(((code as char).to_string(), text(value)));
+            }
+        }
+        record.observe(field, mapping, collect);
+    }
+    finish(record, mapping, result, evidence_sink)
+}
+
 /// Profiles MARCXML or MarcXchange, including XML records embedded in SRU.
 pub fn profile(input: impl BufRead, format: Format) -> Result<Profile> {
-    scan(input, format, None)
+    scan(input, format, None, None)
 }
 
 /// Streams each record with its field evidence and returns aggregate coverage.
@@ -318,18 +800,16 @@ pub fn extract(
     format: Format,
     mut on_record: impl FnMut(RecordEvidence<'_>) -> Result<()>,
 ) -> Result<Profile> {
-    scan(input, format, Some(&mut on_record))
+    scan(input, format, Some(&mut on_record), None)
 }
 
 fn scan(
     input: impl BufRead,
     format: Format,
     mut evidence_sink: Option<&mut EvidenceSink<'_>>,
+    limit: Option<u64>,
 ) -> Result<Profile> {
-    let mapping: Mapping = serde_json::from_str(match format {
-        Format::Marc21 => include_str!("../mappings/marc21.json"),
-        Format::Unimarc => include_str!("../mappings/unimarc.json"),
-    })?;
+    let mapping = mapping(format)?;
     let mut reader = Reader::from_reader(input);
     reader.config_mut().expand_empty_elements = true;
     let mut buffer = Vec::new();
@@ -377,11 +857,14 @@ fn scan(
                                     record.fields += 1;
                                     let tag = attr(&element, "tag")?;
                                     if tag == "001"
-                                        || evidence_sink.is_some()
-                                            && mapping
-                                                .fixed_target_language
-                                                .as_ref()
-                                                .is_some_and(|fixed| fixed.tag == tag)
+                                        || mapping
+                                            .fixed_target_language
+                                            .as_ref()
+                                            .is_some_and(|f| f.tag == tag)
+                                        || mapping
+                                            .publication_year
+                                            .as_ref()
+                                            .is_some_and(|y| y.tag == tag)
                                     {
                                         capture = Some((depth, tag, String::new()));
                                     }
@@ -428,30 +911,7 @@ fn scan(
                     if let Some(field) = &mut field {
                         field.parts.push((code, value));
                     } else if let Some(record) = records.last_mut() {
-                        if code == "001" {
-                            let value = value.trim();
-                            if !value.is_empty() {
-                                ensure!(
-                                    record.record_id.as_deref().is_none_or(|id| id == value),
-                                    "conflicting 001 record identifiers"
-                                );
-                                record.record_id.get_or_insert_with(|| value.to_owned());
-                            }
-                        } else if let Some(fixed) = &mapping.fixed_target_language
-                            && let Some(raw) = value.get(fixed.start..fixed.end)
-                            && !raw.trim().is_empty()
-                        {
-                            record.evidence.push(Observation {
-                                kind: ObservationKind::TargetLanguage,
-                                value: raw.to_owned(),
-                                tag: code,
-                                field_ordinal: record.fields,
-                                subfield: None,
-                                subfield_ordinal: None,
-                                indicator: None,
-                                fixed_range: Some([fixed.start, fixed.end]),
-                            });
-                        }
+                        record.control(&code, &value, &mapping)?;
                     }
                 }
                 if let Some(record) = records.last_mut()
@@ -466,19 +926,9 @@ fn scan(
                     && record.bibliographic_field_seen
                     && !record.non_bibliographic
                 {
-                    result.all_records.count(&record);
-                    let translation_candidate = record.candidate();
-                    if translation_candidate {
-                        result.translation_candidates.count(&record);
-                    }
-                    if let Some(sink) = &mut evidence_sink {
-                        sink(RecordEvidence {
-                            record_ordinal: result.all_records.records,
-                            record_id: record.record_id,
-                            translation_candidate,
-                            mapping_version: &mapping.version,
-                            observations: record.evidence,
-                        })?;
+                    finish(record, &mapping, &mut result, &mut evidence_sink)?;
+                    if limit.is_some_and(|l| result.all_records.records >= l) {
+                        return Ok(result);
                     }
                 }
                 depth -= 1;
@@ -655,5 +1105,151 @@ mod tests {
         );
         assert!(profile(b"<nothing/>".as_slice(), Format::Marc21).is_err());
         assert!(profile(b"<!DOCTYPE record><record/>".as_slice(), Format::Marc21).is_err());
+    }
+
+    /// Builds an ISO 2709 record from `(tag, field data)` pairs; data fields
+    /// are given as `ind1 ind2 (0x1f code value)*`.
+    fn iso(record_type: u8, fields: &[(&str, Vec<u8>)]) -> Vec<u8> {
+        let mut directory = Vec::new();
+        let mut data = Vec::new();
+        for (tag, body) in fields {
+            let start = data.len();
+            data.extend_from_slice(body);
+            data.push(FIELD_TERMINATOR);
+            directory.extend_from_slice(format!("{tag}{:04}{start:05}", body.len() + 1).as_bytes());
+        }
+        directory.push(FIELD_TERMINATOR);
+        let base = 24 + directory.len();
+        let len = base + data.len() + 1;
+        let mut out = format!("{len:05}n{}a a22{base:05}   4500", record_type as char).into_bytes();
+        out.truncate(24);
+        out.extend_from_slice(&directory);
+        out.extend_from_slice(&data);
+        out.push(RECORD_TERMINATOR);
+        out
+    }
+
+    fn sub(ind1: u8, parts: &[(char, &str)]) -> Vec<u8> {
+        let mut v = vec![ind1, b' '];
+        for (c, val) in parts {
+            v.push(SUBFIELD_DELIMITER);
+            v.push(*c as u8);
+            v.extend_from_slice(val.as_bytes());
+        }
+        v
+    }
+
+    fn f008(year: &str, lang: &str) -> Vec<u8> {
+        format!("{:<35}{lang} d", format!("200101s{year}    gw")).into_bytes()
+    }
+
+    #[test]
+    fn iso2709_matches_the_xml_reader_and_builds_distributions() {
+        let mut dump = Vec::new();
+        dump.extend(iso(
+            b'a',
+            &[
+                ("001", b"1001".to_vec()),
+                ("008", f008("1987", "ger")),
+                ("041", sub(b'1', &[('a', "ger"), ('h', "tur")])),
+                (
+                    "700",
+                    sub(
+                        b'1',
+                        &[('a', "Translator, A."), ('0', "(DE-588)1"), ('4', "trl")],
+                    ),
+                ),
+            ],
+        ));
+        dump.push(b'\n'); // some exporters separate records
+        dump.extend(iso(
+            b'a',
+            &[
+                ("001", b"1002".to_vec()),
+                ("008", f008("2003", "ger")),
+                (
+                    "041",
+                    sub(b'1', &[('a', "ger"), ('h', "jpn"), ('k', "eng")]),
+                ),
+            ],
+        ));
+        // Same original and target language: not a translation.
+        dump.extend(iso(
+            b'a',
+            &[
+                ("001", b"1003".to_vec()),
+                ("008", f008("2003", "ger")),
+                ("041", sub(b'0', &[('h', "ger")])),
+            ],
+        ));
+        // Authority record: skipped entirely.
+        dump.extend(iso(b'z', &[("001", b"x".to_vec())]));
+        // Unknown year ("19uu").
+        dump.extend(iso(
+            b'a',
+            &[
+                ("001", b"1004".to_vec()),
+                ("008", f008("19uu", "ger")),
+                ("041", sub(b'1', &[('h', "fre")])),
+            ],
+        ));
+        assert_eq!(Syntax::sniff(&dump), Syntax::Iso2709);
+
+        let p = profile_syntax(dump.as_slice(), Format::Marc21, Syntax::Iso2709).expect("iso");
+        assert_eq!(p.all_records.records, 4);
+        assert_eq!(p.all_records.with_translator_authority_id, 1);
+        let t = &p.translations;
+        assert_eq!(t.records, 3);
+        // 008/35-37 supplies the target even where 041 $a is absent.
+        assert_eq!(t.by_target_language.get("ger"), Some(&3));
+        assert_eq!(t.without_target_language, 0);
+        assert_eq!(t.by_pair.get("tur>ger"), Some(&1));
+        assert_eq!(t.by_relay.get("jpn>eng>ger"), Some(&1));
+        assert_eq!(t.by_decade.get("1980s"), Some(&1));
+        assert_eq!(t.without_year, 1);
+        assert_eq!(t.by_decade_original["2000s"]["jpn"], 1);
+        assert_eq!(t.by_decade_pair["1980s"]["tur>ger"], 1);
+        // Denominator: every dated record, translation or not (1003 is not).
+        assert_eq!(t.catalogue_by_decade.get("2000s"), Some(&2));
+        assert_eq!(t.with_translator_authority_id, 1);
+
+        let mut ids = Vec::new();
+        extract_syntax(dump.as_slice(), Format::Marc21, Syntax::Iso2709, |r| {
+            ids.push(r.record_id.clone());
+            Ok(())
+        })
+        .expect("evidence");
+        assert_eq!(
+            ids,
+            [
+                Some("1001".into()),
+                Some("1002".into()),
+                Some("1003".into()),
+                Some("1004".into())
+            ]
+        );
+    }
+
+    #[test]
+    fn iso2709_rejects_corrupt_records() {
+        let good = iso(b'a', &[("001", b"1".to_vec())]);
+        let mut truncated = good.clone();
+        truncated.truncate(good.len() - 3);
+        assert!(profile_syntax(truncated.as_slice(), Format::Marc21, Syntax::Iso2709).is_err());
+        let mut bad_dir = good.clone();
+        bad_dir[27] = b'9'; // field length beyond the record
+        assert!(profile_syntax(bad_dir.as_slice(), Format::Marc21, Syntax::Iso2709).is_err());
+        assert_eq!(Syntax::sniff(b"  <collection>"), Syntax::Xml);
+    }
+
+    #[test]
+    fn unimarc_year_comes_from_100_a() {
+        let xml = br#"<collection><record type="Bibliographic">
+            <datafield tag="100"><subfield code="a">20010203d1956    m  y0frey50      ba</subfield></datafield>
+            <datafield tag="101" ind1="1"><subfield code="a">fre</subfield><subfield code="c">rus</subfield></datafield>
+        </record></collection>"#;
+        let p = profile(xml.as_slice(), Format::Unimarc).expect("unimarc");
+        assert_eq!(p.translations.by_pair.get("rus>fre"), Some(&1));
+        assert_eq!(p.translations.by_decade.get("1950s"), Some(&1));
     }
 }

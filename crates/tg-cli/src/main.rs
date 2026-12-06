@@ -7,12 +7,12 @@ use clap::{Parser, ValueEnum};
 use flate2::read::MultiGzDecoder;
 use serde::Serialize;
 use sha2::{Digest, Sha256};
-use tg_marc::{Format, Profile, RecordEvidence};
+use tg_marc::{Format, Profile, RecordEvidence, Syntax};
 
 #[derive(Debug, Parser)]
 #[command(
     version,
-    about = "Measure field coverage in a bibliographic MARC XML sample or dump"
+    about = "Measure field coverage and translation distributions in a MARC sample or bulk dump"
 )]
 struct Args {
     #[arg(value_enum, long)]
@@ -28,7 +28,17 @@ struct Args {
     /// Emit record evidence as JSON Lines, followed by the provenance manifest.
     #[arg(long)]
     observations: bool,
-    /// MARC XML or gzip-compressed MARC XML.
+    /// Fail unless the input's SHA-256 equals this (e.g. the publisher's
+    /// published checksum).
+    #[arg(long)]
+    expect_sha256: Option<String>,
+    /// Stop after this many bibliographic records (profile only; the
+    /// SHA-256 then covers only the bytes read and is not reported as the
+    /// file's checksum).
+    #[arg(long, conflicts_with_all = ["observations", "expect_sha256"])]
+    limit: Option<u64>,
+    /// MARC XML or ISO 2709 (`.mrc`), optionally gzip-compressed; `-` reads
+    /// standard input.
     input: PathBuf,
 }
 
@@ -45,6 +55,7 @@ struct Report<'a> {
     source_url: Option<&'a str>,
     retrieved_on: Option<&'a str>,
     format: Format,
+    syntax: Syntax,
     input_sha256: String,
     coverage: Profile,
 }
@@ -60,7 +71,7 @@ struct RecordLine<'a> {
 #[serde(tag = "type", rename_all = "snake_case")]
 enum ObservationLine<'a> {
     Record(RecordLine<'a>),
-    Manifest(Report<'a>),
+    Manifest(Box<Report<'a>>),
 }
 
 fn write_line(output: &mut impl Write, value: &impl Serialize) -> Result<()> {
@@ -84,9 +95,12 @@ impl<R: Read> Read for DigestReader<R> {
 
 fn main() -> Result<()> {
     let args = Args::parse();
-    let input =
-        File::open(&args.input).with_context(|| format!("open {}", args.input.display()))?;
-    let mut buffered = BufReader::new(input);
+    let raw: Box<dyn Read> = if args.input.as_os_str() == "-" {
+        Box::new(io::stdin().lock())
+    } else {
+        Box::new(File::open(&args.input).with_context(|| format!("open {}", args.input.display()))?)
+    };
+    let mut buffered = BufReader::with_capacity(1 << 20, raw);
     let gzip = buffered.fill_buf()?.starts_with(&[0x1f, 0x8b]);
     let mut input = DigestReader {
         inner: buffered,
@@ -97,13 +111,17 @@ fn main() -> Result<()> {
         InputFormat::Unimarc => Format::Unimarc,
     };
     let mut stdout = BufWriter::new(io::stdout().lock());
-    let mut xml: Box<dyn BufRead> = if gzip {
-        Box::new(BufReader::new(MultiGzDecoder::new(&mut input)))
+    let mut records: Box<dyn BufRead> = if gzip {
+        Box::new(BufReader::with_capacity(
+            1 << 20,
+            MultiGzDecoder::new(&mut input),
+        ))
     } else {
-        Box::new(BufReader::new(&mut input))
+        Box::new(BufReader::with_capacity(1 << 20, &mut input))
     };
+    let syntax = Syntax::sniff(records.fill_buf()?);
     let coverage = if args.observations {
-        tg_marc::extract(&mut xml, format, |evidence| {
+        tg_marc::extract_syntax(&mut records, format, syntax, |evidence| {
             write_line(
                 &mut stdout,
                 &ObservationLine::Record(RecordLine {
@@ -113,24 +131,38 @@ fn main() -> Result<()> {
             )
         })
     } else {
-        tg_marc::profile(&mut xml, format)
+        tg_marc::profile_limited(&mut records, format, syntax, args.limit)
     }?;
-    drop(xml);
+    drop(records);
+    let input_sha256 = if args.limit.is_some() {
+        "partial (--limit)".to_owned()
+    } else {
+        // Hash any trailing bytes the parser did not need (gzip padding).
+        io::copy(&mut input, &mut io::sink())?;
+        format!("{:x}", input.hash.finalize())
+    };
+    if let Some(expected) = &args.expect_sha256 {
+        anyhow::ensure!(
+            expected.eq_ignore_ascii_case(&input_sha256),
+            "input SHA-256 {input_sha256} does not match the expected {expected}"
+        );
+    }
     let report = Report {
         schema: if args.observations {
             "translationum.observations/1"
         } else {
-            "translationum.coverage/1"
+            "translationum.coverage/2"
         },
         source: &args.source,
         source_url: args.source_url.as_deref(),
         retrieved_on: args.retrieved_on.as_deref(),
         format,
-        input_sha256: format!("{:x}", input.hash.finalize()),
+        syntax,
+        input_sha256,
         coverage,
     };
     if args.observations {
-        write_line(&mut stdout, &ObservationLine::Manifest(report))?;
+        write_line(&mut stdout, &ObservationLine::Manifest(Box::new(report)))?;
     } else {
         serde_json::to_writer_pretty(&mut stdout, &report)?;
         writeln!(stdout)?;

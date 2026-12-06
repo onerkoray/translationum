@@ -27,5 +27,12 @@
     "3"
   ],
   "uniform_title_language": "m",
-  "authority_link_note": "2"
+  "authority_link_note": "2",
+  "publication_year": {
+    "tag": "100",
+    "code": "a",
+    "start": 9,
+    "end": 13
+  },
+  "target_language_subfield": "a"
 }

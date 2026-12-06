@@ -31,5 +31,11 @@
     "0",
     "1"
   ],
-  "uniform_title_language": "l"
+  "uniform_title_language": "l",
+  "publication_year": {
+    "tag": "008",
+    "start": 7,
+    "end": 11
+  },
+  "target_language_subfield": "a"
 }
