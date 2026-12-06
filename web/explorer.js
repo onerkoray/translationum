@@ -522,4 +522,4 @@ function setup() {
 }
 
 if (typeof document !== "undefined") setup();
-if (typeof module !== "undefined") module.exports = { validateReport, title, matches, sourceURL, reportStats, reviewItems, ledgerIdentity, readLedger };
+if (typeof module !== "undefined") module.exports = { validateReport, title, matches, recordMatches, sourceURL, reportStats, reviewItems, ledgerIdentity, readLedger };

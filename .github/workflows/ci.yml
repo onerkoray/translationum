@@ -21,3 +21,5 @@ jobs:
       - run: cargo +1.89.0 clippy --locked --workspace --all-targets -- -D warnings
       - run: cargo +1.89.0 test --locked --workspace
       - run: node --test web/explorer.test.js
+      - name: Replay catalogue locale cases
+        run: node web/locale-cases/check.mjs .
