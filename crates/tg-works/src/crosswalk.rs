@@ -1,12 +1,17 @@
 //! Join two catalogues' translations of the same work.
 //!
 //! The catalogues share no record identifiers, and their author authorities
-//! differ (BnF authority numbers, GND numbers). The bridge is the ISNI that
-//! each catalogue attaches to its author authority: the BnF in the name field
-//! itself (700 `$o`), the GND in the authority record (024 `$2 isni`). Two
-//! translations meet when their authors share an ISNI and their original
-//! language and candidate title key (romanisation folded, unmarked leading
-//! article dropped) agree.
+//! differ (BnF authority numbers, GND numbers). Each side's bridge maps its
+//! authority to a person key built the same way on both sides: the
+//! consonant skeleton of the surname, the first letter of the forename and
+//! the year of birth ("Tolstoj, Lev, 1828-1910" and "Tolstoï, Léon, 1828-1910"
+//! give `tlst|l|1828`). ISNI would be the better key, but the GND records one
+//! for few persons (75 165 of 6.7 million), so it serves as the check: where
+//! both sides know the ISNI of a joined author, the two must agree.
+//!
+//! Two translations meet when their person keys, original languages and
+//! candidate title keys (romanisation folded, unmarked leading article
+//! dropped) agree.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::io::BufRead;
@@ -19,18 +24,22 @@ use crate::{Rule, Translation, display_title};
 pub const SCHEMA: &str = "translationum.crosswalk/1";
 const RULE: Rule = Rule::CandidateFullTitle;
 
-/// Catalogue author authority → ISNI (16 characters).
+/// Catalogue author authority → person key, and the ISNI when known.
 #[derive(Debug, Default)]
-pub struct Bridge(HashMap<String, String>);
+pub struct Bridge(HashMap<String, (String, Option<String>)>);
 
 impl Bridge {
-    /// `authority<TAB>ISNI` per line.
+    /// `authority<TAB>person key[<TAB>ISNI]` per line.
     pub fn read(input: impl BufRead) -> Result<Self> {
         let mut map = HashMap::new();
         for (n, line) in input.lines().enumerate() {
             let line = line.with_context(|| format!("read bridge line {}", n + 1))?;
-            if let Some((id, isni)) = line.split_once('\t') {
-                map.insert(id.trim().to_owned(), isni.trim().to_owned());
+            let mut cols = line.split('\t').map(str::trim);
+            if let (Some(id), Some(person)) = (cols.next(), cols.next())
+                && !person.is_empty()
+            {
+                let isni = cols.next().filter(|v| v.len() == 16).map(str::to_owned);
+                map.insert(id.to_owned(), (person.to_owned(), isni));
             }
         }
         Ok(Self(map))
@@ -44,8 +53,12 @@ impl Bridge {
         self.0.is_empty()
     }
 
+    fn person(&self, creator: &str) -> Option<&str> {
+        self.0.get(creator).map(|(p, _)| p.as_str())
+    }
+
     fn isni(&self, creator: &str) -> Option<&str> {
-        self.0.get(creator).map(String::as_str)
+        self.0.get(creator).and_then(|(_, i)| i.as_deref())
     }
 }
 
@@ -60,9 +73,9 @@ pub struct Side<'a> {
 pub struct SideCoverage {
     pub translations: u64,
     pub with_creator_authority: u64,
-    pub with_isni: u64,
+    pub with_person_key: u64,
     pub with_title_key: u64,
-    /// ISNI and title key: the records that can join at all.
+    /// Person key and title key: the records that can join at all.
     pub joinable: u64,
     pub joined: u64,
 }
@@ -70,7 +83,9 @@ pub struct SideCoverage {
 #[derive(Debug, Serialize)]
 pub struct JoinedWork {
     pub schema: &'static str,
-    pub isni: String,
+    pub person: String,
+    /// ISNI per side, where the catalogue records one.
+    pub isni: BTreeMap<&'static str, BTreeSet<String>>,
     pub original_language: String,
     pub title_key: String,
     /// Catalogued original titles, per side.
@@ -89,12 +104,22 @@ pub struct Metrics {
     pub bridge_entries: BTreeMap<&'static str, usize>,
     pub works: BTreeMap<&'static str, usize>,
     pub joined_works: usize,
-    /// Authors (ISNI) with joinable translations on both sides.
+    /// Persons with joinable translations on both sides.
     pub shared_authors: usize,
+    /// Joined works whose authors have an ISNI on both sides: agreeing and
+    /// conflicting. A conflict is two people under one person key.
+    pub isni_check: IsniCheck,
     /// For shared authors and original languages: works of the smaller side
     /// that found their title on the other side.
     pub shared_author_title_agreement: Option<f64>,
     pub caveat: &'static str,
+}
+
+#[derive(Debug, Default, Serialize)]
+pub struct IsniCheck {
+    pub joined_works_with_isni_on_both_sides: usize,
+    pub agree: usize,
+    pub conflict: usize,
 }
 
 pub const CAVEAT: &str = "No common reference exists for the two catalogues, so the join is measured by \
@@ -102,7 +127,7 @@ coverage and agreement, not precision; the review sample is for human judgement.
 catalogues give the original title in different forms (a German uniform title on one side) do not join.";
 
 fn key(t: &Translation, bridge: &Bridge) -> Option<(String, String, String)> {
-    let isni = bridge.isni(t.creator.as_deref()?)?;
+    let isni = bridge.person(t.creator.as_deref()?)?;
     let raw = t.key(RULE)?;
     let mut parts = raw.split('\u{1f}');
     let _creator = parts.next()?;
@@ -120,10 +145,10 @@ pub fn join(a: &Side<'_>, b: &Side<'_>) -> (Vec<JoinedWork>, Metrics) {
         for t in side.translations {
             c.translations += 1;
             c.with_creator_authority += u64::from(t.creator.is_some());
-            c.with_isni += u64::from(
+            c.with_person_key += u64::from(
                 t.creator
                     .as_deref()
-                    .and_then(|x| side.bridge.isni(x))
+                    .and_then(|x| side.bridge.person(x))
                     .is_some(),
             );
             c.with_title_key += u64::from(t.key(RULE).is_some());
@@ -163,7 +188,8 @@ pub fn join(a: &Side<'_>, b: &Side<'_>) -> (Vec<JoinedWork>, Metrics) {
         .len();
 
     let mut joined = Vec::new();
-    for ((isni, language, title_key), g) in groups {
+    let mut isni_check = IsniCheck::default();
+    for ((isni_key, language, title_key), g) in groups {
         if g[0].is_empty() || g[1].is_empty() {
             continue;
         }
@@ -172,7 +198,17 @@ pub fn join(a: &Side<'_>, b: &Side<'_>) -> (Vec<JoinedWork>, Metrics) {
         let mut creators = BTreeMap::new();
         let mut sample_records = BTreeMap::new();
         let mut target_languages = BTreeMap::new();
-        for (side, members) in [a.name, b.name].into_iter().zip(&g) {
+        let mut isni = BTreeMap::new();
+        for ((side, bridge), members) in
+            [(a.name, a.bridge), (b.name, b.bridge)].into_iter().zip(&g)
+        {
+            isni.insert(
+                side,
+                members
+                    .iter()
+                    .filter_map(|t| bridge.isni(t.creator.as_deref()?).map(str::to_owned))
+                    .collect::<BTreeSet<_>>(),
+            );
             let mut forms: BTreeMap<String, usize> = BTreeMap::new();
             for t in members {
                 *forms
@@ -201,8 +237,17 @@ pub fn join(a: &Side<'_>, b: &Side<'_>) -> (Vec<JoinedWork>, Metrics) {
         for side in [a, b] {
             coverage.get_mut(side.name).expect("side").joined += records[side.name] as u64;
         }
+        if !isni[a.name].is_empty() && !isni[b.name].is_empty() {
+            isni_check.joined_works_with_isni_on_both_sides += 1;
+            if isni[a.name].is_disjoint(&isni[b.name]) {
+                isni_check.conflict += 1;
+            } else {
+                isni_check.agree += 1;
+            }
+        }
         joined.push(JoinedWork {
             schema: SCHEMA,
+            person: isni_key,
             isni,
             original_language: language,
             title_key,
@@ -227,6 +272,7 @@ pub fn join(a: &Side<'_>, b: &Side<'_>) -> (Vec<JoinedWork>, Metrics) {
         works,
         coverage,
         shared_authors,
+        isni_check,
         shared_author_title_agreement: (smaller > 0)
             .then(|| (agreeing as f64 / smaller as f64 * 10_000.0).round() / 10_000.0),
         caveat: CAVEAT,
@@ -274,14 +320,10 @@ mod tests {
                 "ger",
             ),
         ];
-        let bridge_a = Bridge(HashMap::from([(
-            "11926775".into(),
-            "0000000122424494".into(),
-        )]));
-        let bridge_b = Bridge(HashMap::from([(
-            "(DE-588)118623761".into(),
-            "0000000122424494".into(),
-        )]));
+        let bridge_a =
+            Bridge::read("11926775\ttlst|l|1828\t0000000122424494\n99\t\n".as_bytes()).unwrap();
+        let bridge_b = Bridge::read("(DE-588)118623761\ttlst|l|1828\n".as_bytes()).unwrap();
+        assert_eq!(bridge_a.len(), 1, "an empty person key is no bridge");
         let (joined, metrics) = join(
             &Side {
                 name: "bnf",
@@ -303,5 +345,7 @@ mod tests {
         assert_eq!(metrics.shared_authors, 1);
         // Tolstoy: BnF has 2 works, DNB 2; 1 joins.
         assert_eq!(metrics.shared_author_title_agreement, Some(0.5));
+        assert_eq!(metrics.isni_check.joined_works_with_isni_on_both_sides, 0);
+        assert_eq!(joined[0].isni["bnf"].len(), 1);
     }
 }

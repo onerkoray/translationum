@@ -12,20 +12,21 @@ use tg_works::crosswalk::{Bridge, Side, join};
 #[derive(Debug, Parser)]
 #[command(
     version,
-    about = "Join BnF and DNB translations of the same work through the authors' ISNI"
+    about = "Join BnF and DNB translations of the same work through a shared person key"
 )]
 struct Args {
     /// BnF observation exports (UNIMARC); `.gz` allowed.
     #[arg(long, required = true, num_args = 1..)]
     bnf: Vec<PathBuf>,
-    /// BnF author authority → ISNI, tab-separated.
+    /// BnF author authority → person key [→ ISNI], tab-separated.
     #[arg(long)]
     bnf_bridge: PathBuf,
     /// DNB observation exports (MARC 21); `.gz` allowed. The uniform title
     /// (240/130) stands in for the original title, as the DNB records it.
     #[arg(long, required = true, num_args = 1..)]
     dnb: Vec<PathBuf>,
-    /// GND person → ISNI, tab-separated, keyed like the records' `$0`, e.g. `(DE-588)118623761`.
+    /// GND person → person key [→ ISNI], tab-separated, keyed like the
+    /// records' `$0`, e.g. `(DE-588)118623761`.
     #[arg(long)]
     dnb_bridge: PathBuf,
     /// Write joined works as JSON Lines.
