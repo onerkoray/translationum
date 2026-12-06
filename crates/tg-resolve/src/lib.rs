@@ -318,10 +318,21 @@ pub fn review(mut input: impl BufRead) -> Result<Review> {
         line.clear();
     }
     if let Some(manifest) = manifest {
-        state.finish(manifest, format!("{:x}", hash.finalize()))
+        state.finish(manifest, hex(&hash.finalize()))
     } else {
         bail!("observation export has no final manifest")
     }
+}
+
+/// Lowercase hex of a digest.
+fn hex(bytes: &[u8]) -> String {
+    use std::fmt::Write;
+    bytes
+        .iter()
+        .fold(String::with_capacity(bytes.len() * 2), |mut out, b| {
+            let _ = write!(out, "{b:02x}");
+            out
+        })
 }
 
 #[cfg(test)]
