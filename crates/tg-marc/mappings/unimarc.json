@@ -1,5 +1,5 @@
 {
-  "version": "unimarc-xml/3",
+  "version": "unimarc-xml/4",
   "publication_title_tag": "200",
   "language_tag": "101",
   "original_language": "c",
@@ -34,5 +34,16 @@
     "start": 9,
     "end": 13
   },
-  "target_language_subfield": "a"
+  "target_language_subfield": "a",
+  "original_title": {
+    "tag": "454",
+    "title": "t",
+    "part": "h"
+  },
+  "creator_tags": [
+    "700",
+    "701",
+    "710",
+    "711"
+  ]
 }

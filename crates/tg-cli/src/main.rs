@@ -28,6 +28,10 @@ struct Args {
     /// Emit record evidence as JSON Lines, followed by the provenance manifest.
     #[arg(long)]
     observations: bool,
+    /// With --observations, emit only translation candidates (the manifest
+    /// still counts every record).
+    #[arg(long, requires = "observations")]
+    candidates_only: bool,
     /// Fail unless the input's SHA-256 equals this (e.g. the publisher's
     /// published checksum).
     #[arg(long)]
@@ -122,6 +126,9 @@ fn main() -> Result<()> {
     let syntax = Syntax::sniff(records.fill_buf()?);
     let coverage = if args.observations {
         tg_marc::extract_syntax(&mut records, format, syntax, |evidence| {
+            if args.candidates_only && !evidence.translation_candidate {
+                return Ok(());
+            }
             write_line(
                 &mut stdout,
                 &ObservationLine::Record(RecordLine {

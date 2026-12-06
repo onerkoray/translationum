@@ -1,0 +1,774 @@
+{
+  "schema": "translationum.work_metrics/1",
+  "primary_rule": "normalised_full_title",
+  "coverage": {
+    "translations": 474106,
+    "with_creator_authority": 434020,
+    "with_original_language": 451396,
+    "with_original_title": 327276,
+    "with_original_title_part": 17071,
+    "with_translator_authority": 275943,
+    "with_work_authority": 23826,
+    "with_several_work_authorities": 1173,
+    "with_automatic_work_link": 13038,
+    "clusterable": 304101
+  },
+  "works": {
+    "exact_title": {
+      "works": 212342,
+      "clustered_records": 304112,
+      "works_with_several_records": 48270,
+      "works_with_several_target_languages": 1574
+    },
+    "normalised_full_title": {
+      "works": 207195,
+      "clustered_records": 304101,
+      "works_with_several_records": 50176,
+      "works_with_several_target_languages": 1635
+    },
+    "normalised_title": {
+      "works": 205757,
+      "clustered_records": 304101,
+      "works_with_several_records": 50667,
+      "works_with_several_target_languages": 1644
+    },
+    "normalised_title_any_language": {
+      "works": 210887,
+      "clustered_records": 313514,
+      "works_with_several_records": 52758,
+      "works_with_several_target_languages": 1865
+    }
+  },
+  "agreement": [
+    {
+      "subset": "all_links",
+      "rule": "exact_title",
+      "records": 11408,
+      "predicted_pairs": 26964,
+      "reference_pairs": 48167,
+      "agreeing_pairs": 26800,
+      "precision": 0.9939,
+      "recall": 0.5564,
+      "f1": 0.7134,
+      "singleton_reference_works": 1858,
+      "missed_pairs": {
+        "different_creator": 1274,
+        "different_original_language": 584,
+        "title_variant": 9516,
+        "reference_broader_than_original_title": 9993
+      },
+      "recall_same_level": 0.702
+    },
+    {
+      "subset": "manual_links",
+      "rule": "exact_title",
+      "records": 2596,
+      "predicted_pairs": 6951,
+      "reference_pairs": 10501,
+      "agreeing_pairs": 6858,
+      "precision": 0.9866,
+      "recall": 0.6531,
+      "f1": 0.7859,
+      "singleton_reference_works": 615,
+      "missed_pairs": {
+        "different_creator": 866,
+        "different_original_language": 252,
+        "title_variant": 121,
+        "reference_broader_than_original_title": 2404
+      },
+      "recall_same_level": 0.847
+    },
+    {
+      "subset": "all_links",
+      "rule": "normalised_full_title",
+      "records": 11408,
+      "predicted_pairs": 32674,
+      "reference_pairs": 48167,
+      "agreeing_pairs": 32371,
+      "precision": 0.9907,
+      "recall": 0.6721,
+      "f1": 0.8009,
+      "singleton_reference_works": 1858,
+      "missed_pairs": {
+        "different_creator": 1274,
+        "different_original_language": 584,
+        "title_variant": 5232,
+        "reference_broader_than_original_title": 8706
+      },
+      "recall_same_level": 0.8203
+    },
+    {
+      "subset": "manual_links",
+      "rule": "normalised_full_title",
+      "records": 2596,
+      "predicted_pairs": 7803,
+      "reference_pairs": 10501,
+      "agreeing_pairs": 7615,
+      "precision": 0.9759,
+      "recall": 0.7252,
+      "f1": 0.8321,
+      "singleton_reference_works": 615,
+      "missed_pairs": {
+        "different_creator": 866,
+        "different_original_language": 252,
+        "title_variant": 89,
+        "reference_broader_than_original_title": 1679
+      },
+      "recall_same_level": 0.8632
+    },
+    {
+      "subset": "all_links",
+      "rule": "normalised_title",
+      "records": 11408,
+      "predicted_pairs": 35030,
+      "reference_pairs": 48167,
+      "agreeing_pairs": 34616,
+      "precision": 0.9882,
+      "recall": 0.7187,
+      "f1": 0.8322,
+      "singleton_reference_works": 1858,
+      "missed_pairs": {
+        "different_creator": 1274,
+        "different_original_language": 584,
+        "title_variant": 4355,
+        "reference_broader_than_original_title": 7338
+      },
+      "recall_same_level": 0.8478
+    },
+    {
+      "subset": "manual_links",
+      "rule": "normalised_title",
+      "records": 2596,
+      "predicted_pairs": 7918,
+      "reference_pairs": 10501,
+      "agreeing_pairs": 7641,
+      "precision": 0.965,
+      "recall": 0.7276,
+      "f1": 0.8297,
+      "singleton_reference_works": 615,
+      "missed_pairs": {
+        "different_creator": 866,
+        "different_original_language": 252,
+        "title_variant": 90,
+        "reference_broader_than_original_title": 1652
+      },
+      "recall_same_level": 0.8635
+    },
+    {
+      "subset": "all_links",
+      "rule": "normalised_title_any_language",
+      "records": 12086,
+      "predicted_pairs": 37875,
+      "reference_pairs": 51697,
+      "agreeing_pairs": 37422,
+      "precision": 0.988,
+      "recall": 0.7239,
+      "f1": 0.8356,
+      "singleton_reference_works": 1894,
+      "missed_pairs": {
+        "different_creator": 1547,
+        "different_original_language": 0,
+        "title_variant": 4885,
+        "reference_broader_than_original_title": 7843
+      },
+      "recall_same_level": 0.8533
+    },
+    {
+      "subset": "manual_links",
+      "rule": "normalised_title_any_language",
+      "records": 2678,
+      "predicted_pairs": 8379,
+      "reference_pairs": 11089,
+      "agreeing_pairs": 8100,
+      "precision": 0.9667,
+      "recall": 0.7305,
+      "f1": 0.8322,
+      "singleton_reference_works": 632,
+      "missed_pairs": {
+        "different_creator": 1047,
+        "different_original_language": 0,
+        "title_variant": 107,
+        "reference_broader_than_original_title": 1835
+      },
+      "recall_same_level": 0.8753
+    }
+  ],
+  "disagreements": [
+    {
+      "kind": "split",
+      "id": "17716689",
+      "records": 80,
+      "parts": {
+        "16698348 | jpn | attack on titan": 6,
+        "16698348 | jpn | shingeki no kyojin": 49,
+        "16698348 | jpn | shingeki no kyojin before the fall": 16,
+        "16698348 | jpn | shingeki no kyojin inside ko": 1,
+        "16698348 | jpn | shingeki no kyojin kuinaki sentaku": 2,
+        "16698348 | jpn | shingeki no kyojin kuinaki sentaku full color": 1,
+        "16698348 | jpn | shingeki no kyojin kuinaki sentaku full colour": 1,
+        "16698348 | jpn | shingeki no kyojin lost girls": 2,
+        "16698348 | jpn | shingeki no kyojin outside ko": 1,
+        "16975452 | jpn | shingeki no kyojin kuinaki sentaku": 1
+      }
+    },
+    {
+      "kind": "split",
+      "id": "11964135",
+      "records": 68,
+      "parts": {
+        "11892464 | eng | five are together again": 2,
+        "11892464 | eng | five fall into adventure": 3,
+        "11892464 | eng | five get into a fix": 5,
+        "11892464 | eng | five get into trouble": 3,
+        "11892464 | eng | five go adventuring again": 4,
+        "11892464 | eng | five go down to the sea": 6,
+        "11892464 | eng | five go off camp": 2,
+        "11892464 | eng | five go off in a caravan": 3,
+        "11892464 | eng | five go off to camp": 3,
+        "11892464 | eng | five go to billycock hill": 3,
+        "11892464 | eng | five go to smuggler s top": 3,
+        "11892464 | eng | five go to smugglers top": 1,
+        "11892464 | eng | five have a mystery to solve": 2,
+        "11892464 | eng | five have a wonderful time": 1,
+        "11892464 | eng | five on a hike together": 4,
+        "11892464 | eng | five on a secret trail": 2,
+        "11892464 | eng | five on a treasure island": 4,
+        "11892464 | eng | five on finniston farm": 3,
+        "11892464 | eng | five on kirrin island again": 5,
+        "11892464 | eng | five on treasure island": 3,
+        "11892464 | eng | five run away together": 6
+      }
+    },
+    {
+      "kind": "split",
+      "id": "12008435",
+      "records": 59,
+      "parts": {
+        "11052537 | grc | odyssea": 1,
+        "11907688 | eng | odyssey": 1,
+        "11907688 | grc | odussea": 1,
+        "11907688 | grc | odusseia": 1,
+        "11907688 | grc | odyssea": 44,
+        "11907688 | grc | odyssey": 1,
+        "11907688 | grc | tales from the odyssey": 2,
+        "11907688 | grc | οδυσσεια": 1,
+        "11913183 | grc | odyssea": 3,
+        "11924483 | grc | odyssea": 1,
+        "12039562 | grc | odyssea": 1,
+        "12309353 | grc | odyssea": 1,
+        "12597138 | grc | odyssea": 1
+      }
+    },
+    {
+      "kind": "split",
+      "id": "12160379",
+      "records": 55,
+      "parts": {
+        "11925554 | eng | ostrov pokladu": 1,
+        "11925554 | eng | treasure island": 54
+      }
+    },
+    {
+      "kind": "split",
+      "id": "14534985",
+      "records": 53,
+      "parts": {
+        "13556616 | jpn | meiji kenkaku romantan maki no ichi": 2,
+        "13556616 | jpn | ruroni kenshin": 41,
+        "13556616 | jpn | ruroni kenshin ultimate edition": 10
+      }
+    },
+    {
+      "kind": "split",
+      "id": "12011248",
+      "records": 48,
+      "parts": {
+        "11885918 | eng | alice in wonderland": 5,
+        "11885918 | eng | alice in wonderland adaptation": 1,
+        "11885918 | eng | alice in wonderland jigsaw book": 1,
+        "11885918 | eng | alice s adventures in wonderland": 39,
+        "11885918 | eng | alice s adventures under ground": 1,
+        "11885918 | eng | alice s aventures in wonderland": 1
+      }
+    },
+    {
+      "kind": "split",
+      "id": "13755412",
+      "records": 45,
+      "parts": {
+        "13520013 | eng | harry potter": 1,
+        "13520013 | eng | harry potter and the chamber of secrets": 7,
+        "13520013 | eng | harry potter and the chamber of secrets gryffondor": 1,
+        "13520013 | eng | harry potter and the chamber of secrets hufflepuff": 1,
+        "13520013 | eng | harry potter and the chamber of secrets ravenclaw": 1,
+        "13520013 | eng | harry potter and the chamber of secrets slytherin": 1,
+        "13520013 | eng | harry potter and the deathly hallows": 4,
+        "13520013 | eng | harry potter and the goblet of fire": 6,
+        "13520013 | eng | harry potter and the half blood prince": 5,
+        "13520013 | eng | harry potter and the order of the phoenix": 4,
+        "13520013 | eng | harry potter and the philosopher s stone": 9,
+        "13520013 | eng | harry potter and the prisoner of azkaban": 5
+      }
+    },
+    {
+      "kind": "split",
+      "id": "16555414",
+      "records": 44,
+      "parts": {
+        "14541201 | eng | call to arms": 1,
+        "14541201 | eng | certain doom": 1,
+        "14541201 | eng | no turning back": 1,
+        "14541201 | eng | walking dead": 24,
+        "14541201 | eng | walking dead all out war": 1,
+        "14541201 | eng | walking dead here s negan": 3,
+        "14541201 | eng | walking dead prestige": 11,
+        "14541201 | eng | walking dead rise of the governor": 1,
+        "14541201 | eng | whisperer war": 1
+      }
+    },
+    {
+      "kind": "split",
+      "id": "13510804",
+      "records": 42,
+      "parts": {
+        "11927291 | eng | adventure of tom sawyer": 1,
+        "11927291 | eng | adventures of tom sawyer": 38,
+        "11927291 | eng | aventures of tom sawyer": 1,
+        "11927291 | eng | tom sawyer detective": 2
+      }
+    },
+    {
+      "kind": "split",
+      "id": "11936214",
+      "records": 39,
+      "parts": {
+        "11899077 | eng | adventures of robinson crusoe": 1,
+        "11899077 | eng | life and adventures of robinson crusoe": 34,
+        "11899077 | eng | life and strange surprising adventures of robinson crusoe of york mariner": 1,
+        "11899077 | eng | life and strange surprizing adventures of robinson crusoe": 1,
+        "11899077 | eng | life and strange surprizing adventures of robinson crusoe of york mariner": 2
+      }
+    },
+    {
+      "kind": "split",
+      "id": "16602333",
+      "records": 35,
+      "parts": {
+        "14491258 | jpn | to love ru": 17,
+        "14491258 | jpn | to love ru darkness": 18
+      }
+    },
+    {
+      "kind": "split",
+      "id": "14519634",
+      "records": 34,
+      "parts": {
+        "11898829 | eng | garfield beefs up": 1,
+        "11898829 | eng | garfield bigger than life": 2,
+        "11898829 | eng | garfield by the pound": 1,
+        "11898829 | eng | garfield chews the fat": 1,
+        "11898829 | eng | garfield dishes it out": 1,
+        "11898829 | eng | garfield eats his heart out": 3,
+        "11898829 | eng | garfield fat cat": 4,
+        "11898829 | eng | garfield feeds the kitty": 1,
+        "11898829 | eng | garfield gains weight": 2,
+        "11898829 | eng | garfield goes to waist": 1,
+        "11898829 | eng | garfield hams it up": 1,
+        "11898829 | eng | garfield hits the big time": 1,
+        "11898829 | eng | garfield hogs the spotlight": 1,
+        "11898829 | eng | garfield keeps his chins up": 1,
+        "11898829 | eng | garfield life in the fat lane": 1,
+        "11898829 | eng | garfield makes it big": 1,
+        "11898829 | eng | garfield out to lunch": 1,
+        "11898829 | eng | garfield pulls his weight": 1,
+        "11898829 | eng | garfield rolls on": 1,
+        "11898829 | eng | garfield rounds out": 2,
+        "11898829 | eng | garfield sits around the house": 1,
+        "11898829 | eng | garfield swallows his pride": 1,
+        "11898829 | eng | garfield takes his licks": 1,
+        "11898829 | eng | garfield throws his weight around": 1,
+        "11898829 | eng | garfield tons of fun": 1,
+        "11898829 | eng | garfield treasury": 1
+      }
+    },
+    {
+      "kind": "split",
+      "id": "11937284",
+      "records": 32,
+      "parts": {
+        "11895774 | spa | don quijote de la mancha": 1,
+        "11895774 | spa | ingenioso don quijote de la mancha": 2,
+        "11895774 | spa | ingenioso hidalgo don quijote de la mancha": 28,
+        "11895774 | spa | novelas ejemplares": 1
+      }
+    },
+    {
+      "kind": "split",
+      "id": "12034945",
+      "records": 32,
+      "parts": {
+        "11894146 | eng | wuthering heights": 30,
+        "11894146 | ger | wuthering heights": 2
+      }
+    },
+    {
+      "kind": "split",
+      "id": "12351891",
+      "records": 32,
+      "parts": {
+        "11897592 | eng | last of the mohicans": 31,
+        "11897592 | eng | last of the mohicans a narrative of 1757": 1
+      }
+    },
+    {
+      "kind": "split",
+      "id": "12011602",
+      "records": 31,
+      "parts": {
+        "11887294 | lat | naturalis historia": 26,
+        "11887294 | lat | naturalis historia liber xxii xxiii et xxiv": 1,
+        "11887294 | lat | naturalis historia libri xxiii": 1,
+        "11887294 | lat | naturalis historia libri xxx": 1,
+        "11887294 | lat | naturalis historiae libri xx": 1,
+        "11887294 | lat | naturalis historial libri xx": 1
+      }
+    },
+    {
+      "kind": "split",
+      "id": "12008256",
+      "records": 30,
+      "parts": {
+        "11907688 | grc | ilias": 28,
+        "11907688 | lat | ilias": 1,
+        "11999452 | grc | ilias": 1
+      }
+    },
+    {
+      "kind": "split",
+      "id": "12312915",
+      "records": 29,
+      "parts": {
+        "11897366 | ita | avventure di pinocchio": 20,
+        "11897366 | ita | avventure di pinocchio storia di un buratino": 1,
+        "11897366 | ita | avventure di pinocchio storia di un burattino": 3,
+        "11897366 | ita | pinocchio": 4,
+        "11908408 | ita | pinocchio": 1
+      }
+    },
+    {
+      "kind": "split",
+      "id": "17865487",
+      "records": 28,
+      "parts": {
+        "13091505 | eng | beginning of the armadillas": 1,
+        "13091505 | eng | butterfly that stamped": 1,
+        "13091505 | eng | cat that walked by itself": 1,
+        "13091505 | eng | crab that played with the sea": 1,
+        "13091505 | eng | how the alphabet was made": 1,
+        "13091505 | eng | how the whale got his throat": 1,
+        "13091505 | eng | just so stories": 18,
+        "13091505 | eng | just so stories for children": 1,
+        "13091505 | eng | just so stories for little children": 3
+      }
+    },
+    {
+      "kind": "split",
+      "id": "11943795",
+      "records": 27,
+      "parts": {
+        "11920094 | eng | stories and poems": 1,
+        "11920094 | eng | tales": 3,
+        "11920094 | eng | tales of mystery and imagination": 22,
+        "11920094 | eng | tales of mystery and madness": 1
+      }
+    },
+    {
+      "kind": "split",
+      "id": "12008253",
+      "records": 26,
+      "parts": {
+        "11900233 | grc | bibliotheca historica": 24,
+        "11900233 | grc | bibliotheke istorike": 2
+      }
+    },
+    {
+      "kind": "split",
+      "id": "12009379",
+      "records": 25,
+      "parts": {
+        "11914476 | grc | ad se ipsum": 12,
+        "11914476 | grc | ad se ipsum libri xii": 10,
+        "11914476 | grc | in semet ipsum libri xii": 2,
+        "11914476 | lat | ad se ipsum libri xiii": 1
+      }
+    },
+    {
+      "kind": "split",
+      "id": "12033078",
+      "records": 24,
+      "parts": {
+        "11913795 | ita | ii principe": 1,
+        "11913795 | ita | principe": 22,
+        "11913795 | lat | principatibus": 1
+      }
+    },
+    {
+      "kind": "split",
+      "id": "12206891",
+      "records": 24,
+      "parts": {
+        "11887555 | grc | ad lucilium epistulae morales": 2,
+        "11887555 | lat | ad lucilium epistolae": 1,
+        "11887555 | lat | ad lucilium epistolae morales": 2,
+        "11887555 | lat | ad lucilium epistulae morales": 19
+      }
+    },
+    {
+      "kind": "split",
+      "id": "11952658",
+      "records": 23,
+      "parts": {
+        "11898585 | ger | divina commedia": 1,
+        "11898585 | ita | commedia": 1,
+        "11898585 | ita | divina comedia": 1,
+        "11898585 | ita | divina commedia": 20
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11898585 | ita | divina commedia",
+      "records": 23,
+      "parts": {
+        "11938778": 2,
+        "11944700": 1,
+        "11952658": 20
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11887296 | grc | enneades",
+      "records": 21,
+      "parts": {
+        "12009907": 12,
+        "16244381": 1,
+        "16244386": 1,
+        "17101917": 1,
+        "17704592": 1,
+        "17811894": 1,
+        "18012149": 1,
+        "18064774": 1,
+        "18069113": 1,
+        "18168394": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11920081 | grc | vitae parallelae",
+      "records": 18,
+      "parts": {
+        "12008377": 16,
+        "12351678": 1,
+        "13556842": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11926580 | eng | civil disobedience",
+      "records": 10,
+      "parts": {
+        "11972720": 1,
+        "17147721": 9
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11997587 | eng | heart of darkness",
+      "records": 8,
+      "parts": {
+        "11936152": 7,
+        "14651665": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11920094 | eng | gold bug",
+      "records": 6,
+      "parts": {
+        "12094257": 1,
+        "12144801": 5
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11886472 | lat | dialogi",
+      "records": 5,
+      "parts": {
+        "11948097": 3,
+        "12417159": 2
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "12146821 | grc | de bellis libri viii",
+      "records": 5,
+      "parts": {
+        "12244152": 4,
+        "12244157": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "12450498 | eng | close range",
+      "records": 5,
+      "parts": {
+        "15812952": 1,
+        "16948367": 4
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "12568691 | lat | metamorphoseon libri xi",
+      "records": 4,
+      "parts": {
+        "12010365": 3,
+        "12226265": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "16150974 | eng | hunger games",
+      "records": 4,
+      "parts": {
+        "16568591": 3,
+        "18016525": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11889282 | eng | forward the foundation",
+      "records": 3,
+      "parts": {
+        "18193663": 2,
+        "18193691": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11895774 | spa | novelas ejemplares",
+      "records": 3,
+      "parts": {
+        "11937284": 1,
+        "11942253": 2
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11907208 | eng | to have and have not",
+      "records": 3,
+      "parts": {
+        "12071660": 1,
+        "17705139": 2
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11909393 | ger | metaphysik der sitten",
+      "records": 3,
+      "parts": {
+        "12226551": 2,
+        "12226555": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11928969 | ger | gesammelte aufsatze zur religionssoziologie",
+      "records": 3,
+      "parts": {
+        "11942635": 2,
+        "12037216": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "13091337 | eng | city of glass",
+      "records": 3,
+      "parts": {
+        "13333947": 1,
+        "16975179": 2
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "14578643 | eng | eldest",
+      "records": 3,
+      "parts": {
+        "15510967": 1,
+        "15510970": 2
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11887296 | grc | enneades de l essence de l ame",
+      "records": 2,
+      "parts": {
+        "18169962": 1,
+        "18169967": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11891532 | lat | sermones super cantica canticorum",
+      "records": 2,
+      "parts": {
+        "11968256": 1,
+        "12008276": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11898585 | ita | commedia",
+      "records": 2,
+      "parts": {
+        "11938778": 1,
+        "11952658": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11908089 | ger | ideen zu einer reinen phanomenologie und phanomenologischen philosophie",
+      "records": 2,
+      "parts": {
+        "11955805": 1,
+        "11955806": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11911153 | chi | shanggu tianzhen lun",
+      "records": 2,
+      "parts": {
+        "13163333": 1,
+        "16201399": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11916188 | eng | house at pooh corner",
+      "records": 2,
+      "parts": {
+        "15103796": 1,
+        "15104012": 1
+      }
+    },
+    {
+      "kind": "merge",
+      "id": "11917608 | lat | de gravitatione",
+      "records": 2,
+      "parts": {
+        "12482871": 1,
+        "12482873": 1
+      }
+    }
+  ],
+  "caveat": "The reference is the catalogue's own work authority links (UNIMARC 500 $3). They cover a small, non-random share of translations and some were made by the catalogue's automatic matching, so agreement with them is a consistency check, not independent validation. The manual_links subset excludes links noted as automatic."
+}

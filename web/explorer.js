@@ -8,7 +8,8 @@ const labels = {
   uniform_title_language: "Tekbiçim başlık dili", work_authority_id: "Eser otorite başvurusu",
   authority_link_note: "Bağlantı notu", original_language: "Özgün dil",
   target_language: "Kayıt dili", translator_name_part: "Çevirmen adı",
-  translator_role: "Çevirmen rolü", name_authority_id: "Kişi otorite başvurusu"
+  translator_role: "Çevirmen rolü", name_authority_id: "Kişi otorite başvurusu",
+  creator_authority_id: "Yazar otorite başvurusu", original_title: "Özgün başlık", original_title_part: "Özgün başlık bölümü"
 };
 const languages = { fre: "Fransızca", fra: "Fransızca", ger: "Almanca", deu: "Almanca", tur: "Türkçe", eng: "İngilizce", spa: "İspanyolca" };
 const shaPattern = /^[0-9a-f]{64}$/i;

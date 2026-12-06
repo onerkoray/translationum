@@ -1,5 +1,5 @@
 {
-  "version": "marc21-xml/3",
+  "version": "marc21-xml/4",
   "publication_title_tag": "245",
   "language_tag": "041",
   "original_language": "h",
@@ -37,5 +37,15 @@
     "start": 7,
     "end": 11
   },
-  "target_language_subfield": "a"
+  "target_language_subfield": "a",
+  "original_title": {
+    "tag": "765",
+    "title": "t",
+    "part": "g"
+  },
+  "creator_tags": [
+    "100",
+    "110",
+    "111"
+  ]
 }

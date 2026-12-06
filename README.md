@@ -32,6 +32,21 @@ translations into French in the 1960s to 17.3 % in the 2020s. Every number
 links back to the checksummed file it came from; the
 [flows view](web/flows.html) charts them.
 
+## From records to works
+
+The Phase 1 [pilot](docs/quality/phase1/README.md) groups the BnF's 474 106
+translation records into works with one auditable rule: same author
+authority, same original language, same normalised original title (454 $t).
+64 % of records carry all three; they form 207 195 works. Against the BnF's
+own manually made work links the rule reaches 0.976 pairwise precision; most
+disagreements are granularity (the catalogue links a volume to its series,
+or a part to its own work), not matching errors.
+
+```sh
+translationum --format unimarc --source BnF --observations --candidates-only P174_0.mrc > p0.jsonl
+translationum-works p0.jsonl p1.jsonl … --works works.jsonl --metrics metrics.json
+```
+
 ## Profile a catalogue sample
 
 Use Rust 1.89 or later. Save a bibliographic export locally and pass its
