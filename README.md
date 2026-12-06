@@ -1,5 +1,7 @@
 # Translationum
 
+[![CI](https://github.com/onerkoray/translationum/actions/workflows/ci.yml/badge.svg)](https://github.com/onerkoray/translationum/actions/workflows/ci.yml)
+
 Translationum is a research project for tracing published translations across
 national-library catalogues. It aims to link works, editions, translators,
 and languages to the catalogue records that support each relationship.
