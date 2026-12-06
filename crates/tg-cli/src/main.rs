@@ -146,7 +146,7 @@ fn main() -> Result<()> {
     } else {
         // Hash any trailing bytes the parser did not need (gzip padding).
         io::copy(&mut input, &mut io::sink())?;
-        format!("{:x}", input.hash.finalize())
+        hex(&input.hash.finalize())
     };
     if let Some(expected) = &args.expect_sha256 {
         anyhow::ensure!(
@@ -176,4 +176,15 @@ fn main() -> Result<()> {
     }
     stdout.flush()?;
     Ok(())
+}
+
+/// Lowercase hex of a digest.
+fn hex(bytes: &[u8]) -> String {
+    use std::fmt::Write;
+    bytes
+        .iter()
+        .fold(String::with_capacity(bytes.len() * 2), |mut out, b| {
+            let _ = write!(out, "{b:02x}");
+            out
+        })
 }
