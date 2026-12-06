@@ -30,6 +30,9 @@ struct Args {
     /// Directory for per-author review listings (Markdown).
     #[arg(long, requires = "review_creators")]
     review_dir: Option<PathBuf>,
+    /// Write every cluster that romanisation folding creates (Markdown).
+    #[arg(long)]
+    folding_review: Option<PathBuf>,
     /// How many of the largest splits and merges to list in the metrics.
     #[arg(long, default_value_t = 25)]
     disagreements: usize,
@@ -60,6 +63,29 @@ fn main() -> Result<()> {
             fs::write(&path, review(creator, &works))
                 .with_context(|| format!("write {}", path.display()))?;
         }
+    }
+    if let Some(path) = &args.folding_review {
+        let merges = tg_works::folding_merges(&translations);
+        let mut s = format!(
+            "# Romanisation folding: merged titles\n\n{} clusters join titles that the normalised rule keeps apart. \
+             A reviewer marks each **ok** (one original, several romanisations) or **wrong**.\n\n\
+             | # | Key (author \\| language \\| skeleton) | Catalogued titles (records) | Verdict |\n|---|---|---|---|\n",
+            merges.len()
+        );
+        for (i, (key, titles)) in merges.iter().enumerate() {
+            let list = titles
+                .iter()
+                .map(|(t, n)| format!("{t} ({n})"))
+                .collect::<Vec<_>>()
+                .join("; ");
+            s.push_str(&format!(
+                "| {} | {} | {} | |\n",
+                i + 1,
+                cell(key),
+                cell(&list)
+            ));
+        }
+        fs::write(path, s).with_context(|| format!("write {}", path.display()))?;
     }
     let metrics = tg_works::metrics(&translations, args.disagreements);
     match &args.metrics {

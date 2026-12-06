@@ -41,9 +41,14 @@ pub enum Rule {
     /// original (UNIMARC 454 $h): volume 1 and volume 2 of a manga series
     /// become two clusters. The part level of the same works.
     NormalisedFullTitleAndPart,
+    /// As `NormalisedFullTitle`, but for originals in a non-Latin script the
+    /// romanised title is reduced to a consonant skeleton, so "Vojna i mir"
+    /// and "Voïna i mir" (two romanisation systems) agree.
+    FoldedFullTitle,
 }
 
-pub const RULES: [Rule; 5] = [
+pub const RULES: [Rule; 6] = [
+    Rule::FoldedFullTitle,
     Rule::ExactTitle,
     Rule::NormalisedFullTitle,
     Rule::NormalisedFullTitleAndPart,
@@ -173,6 +178,16 @@ impl Translation {
             }
             Rule::NormalisedTitle => (self.original_language.as_deref()?, normalise_title(title)),
             Rule::NormalisedTitleAnyLanguage => ("*", normalise_title(title)),
+            Rule::FoldedFullTitle => {
+                let language = self.original_language.as_deref()?;
+                let title = normalise(title, false);
+                let folded = if ROMANISED.contains(&language) {
+                    skeleton(&title)
+                } else {
+                    title
+                };
+                (language, folded)
+            }
             Rule::NormalisedFullTitleAndPart => {
                 let part = self.part().unwrap_or_default();
                 (
@@ -249,6 +264,62 @@ fn normalise(title: &str, main_title_only: bool) -> String {
         }
     }
     out
+}
+
+/// Original languages whose titles reach a Latin-script catalogue only as
+/// romanisations, under several competing systems.
+pub const ROMANISED: [&str; 14] = [
+    "rus", "ukr", "bel", "bul", "srp", "mac", "grc", "gre", "jpn", "ara", "per", "heb", "yid",
+    "geo",
+];
+
+/// Consonant skeleton of a normalised romanised title. Digraphs of the
+/// French, English and German traditions are mapped to the letter their
+/// scholarly counterpart folds to (`tch`, `tsch`, `ch` → `c`/`s` …); vowels,
+/// `y`, `j`, `w` and apostrophes are dropped; doubled letters collapse.
+pub fn skeleton(normalised: &str) -> String {
+    const DIGRAPHS: [(&str, &str); 14] = [
+        ("shch", "s"),
+        ("chtch", "s"),
+        ("sch", "s"),
+        ("tsch", "c"),
+        ("tch", "c"),
+        ("tsu", "c"),
+        ("ts", "c"),
+        ("zh", "z"),
+        ("kh", "h"),
+        ("ch", "s"),
+        ("sh", "s"),
+        ("ph", "f"),
+        ("th", "t"),
+        ("ck", "k"),
+    ];
+    normalised
+        .split(' ')
+        .map(|word| {
+            // "II" marks a sequel: numerals survive the skeleton.
+            if word.len() > 1 && word.chars().all(|c| "ivxlc".contains(c)) {
+                return word.to_owned();
+            }
+            let mut w = word.to_owned();
+            for (from, to) in DIGRAPHS {
+                w = w.replace(from, to);
+            }
+            let mut out = String::new();
+            // Spacing modifier letters (ʹ ʺ ʼ ʻ) mark soft signs and glottal stops.
+            for c in w
+                .chars()
+                .filter(|c| !"aeiouyjw".contains(*c) && !('\u{2b0}'..='\u{2ff}').contains(c))
+            {
+                if !out.ends_with(c) {
+                    out.push(c);
+                }
+            }
+            out
+        })
+        .filter(|w| !w.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 /// Normalise a volume or part designation: "Vol. 3", "Tome 3", "Band 3"
@@ -671,6 +742,38 @@ pub fn disagreements(translations: &[Translation], rule: Rule, limit: usize) -> 
     out
 }
 
+/// Folded clusters that join titles the normalised rule keeps apart: the
+/// only records folding moves, listed for review.
+pub fn folding_merges(translations: &[Translation]) -> Vec<(String, BTreeMap<String, usize>)> {
+    // key -> normalised title -> (display form -> records)
+    type Forms = BTreeMap<String, BTreeMap<String, usize>>;
+    let mut groups: BTreeMap<String, Forms> = BTreeMap::new();
+    for t in translations {
+        if let (Some(key), Some(title)) = (t.key(Rule::FoldedFullTitle), &t.original_title) {
+            *groups
+                .entry(key.replace('\u{1f}', " | "))
+                .or_default()
+                .entry(normalise(title, false))
+                .or_default()
+                .entry(display_title(title))
+                .or_default() += 1;
+        }
+    }
+    let mut out: Vec<_> = groups
+        .into_iter()
+        .filter(|(_, forms)| forms.len() > 1)
+        .map(|(key, forms)| {
+            let titles = forms.into_values().flatten().collect::<BTreeMap<_, _>>();
+            (key, titles)
+        })
+        .collect();
+    out.sort_by(|a, b| {
+        let n = |x: &BTreeMap<String, usize>| x.values().sum::<usize>();
+        n(&b.1).cmp(&n(&a.1)).then_with(|| a.0.cmp(&b.0))
+    });
+    out
+}
+
 #[derive(Debug, Serialize)]
 pub struct Metrics {
     pub schema: &'static str,
@@ -722,6 +825,17 @@ pub fn metrics(translations: &[Translation], disagreement_limit: usize) -> Metri
         agreement_rows.push(agreement(translations, rule, "manual_links", |t| {
             !t.automatic_link
         }));
+        agreement_rows.push(agreement(
+            translations,
+            rule,
+            "manual_links_romanised",
+            |t| {
+                !t.automatic_link
+                    && t.original_language
+                        .as_deref()
+                        .is_some_and(|l| ROMANISED.contains(&l))
+            },
+        ));
     }
     Metrics {
         schema: METRICS_SCHEMA,
@@ -768,6 +882,31 @@ mod tests {
         assert_eq!(normalise_part("Tome 03"), "3");
         assert_eq!(normalise_part("Part III"), "3");
         assert_eq!(normalise_part("Band 2 : Teil 1"), "2 teil 1");
+    }
+
+    #[test]
+    fn romanisation_systems_meet_in_the_skeleton() {
+        let fold = |t: &str| skeleton(&normalise(t, false));
+        assert_eq!(fold("Vojna i mir"), fold("Voïna i mir"));
+        assert_eq!(fold("Odyssea"), fold("Odusseia"));
+        assert_eq!(
+            fold("Prestuplenie i nakazanie"),
+            fold("Prestouplénié i nakazanié")
+        );
+        assert_eq!(fold("Brat'ja Karamazovy"), fold("Bratʹâ Karamazovy"));
+        assert_ne!(fold("Vojna i mir"), fold("Anna Karenina"));
+        assert_ne!(fold("Dungeon ni deai"), fold("Dungeon ni deai II"));
+        let records = [
+            t("1", "a", "rus", "Vojna i mir", &[]),
+            t("2", "a", "rus", "Voïna i mir", &[]),
+            t("3", "b", "ger", "Krieg", &[]),
+            t("4", "b", "ger", "Kreig", &[]),
+        ];
+        let sizes: Vec<_> = cluster(&records, Rule::FoldedFullTitle)
+            .iter()
+            .map(|w| w.records)
+            .collect();
+        assert_eq!(sizes, vec![2, 1, 1], "only romanised languages are folded");
     }
 
     #[test]
