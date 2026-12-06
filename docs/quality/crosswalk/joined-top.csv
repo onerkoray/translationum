@@ -1,0 +1,501 @@
+person_key,original_language,bnf_titles,dnb_titles,bnf_records,dnb_records
+stn|j|1775,eng,Pride and prejudice (23),Pride and Prejudice (4); Pride and prejudice (36),23,40
+skspr|w|1564,eng,Romeo and Juliet (19),Romeo and Juliet (22),19,22
+rl|g|1903,eng,Animal farm (18),Animal Farm (6); Animal farm (24),18,30
+stn|j|1775,eng,Sense and sensibility (18),Sense and Sensibility (2); Sense and sensibility (22),18,24
+msm|h|1977,jpn,Edens zero (32),Edens Zero (14); Edens zero (1),32,15
+mrx|k|1818,ger,Das Manifest der kommunistischen Partei (1); Manifest der Kommunistischen Partei (4); Manifest der kommunistischen Partei (9),Manifest der Kommunistischen Partei (50),14,50
+m|g|1963,jpn,Meitantei Conan (38),Meitantei Conan (14),38,14
+stn|j|1775,eng,Emma (14),Emma (24),14,24
+skspr|w|1564,eng,Hamlet (17),Hamlet (14),17,14
+dl|a|1859,eng,The Hound of the Baskervilles (1); The hound of the Baskervilles (15),The Hound of the Baskervilles (1); The hound of the Baskervilles (12),16,13
+rl|g|1903,eng,Nineteen eighty four (2); Nineteen eighty-four (9); Nineteen-eighty-four (1),Nineteen Eighty-Four (2); Nineteen eighty-four (36),12,38
+lct|l|1832,eng,Little women (30),Little women (12),30,12
+stn|j|1775,eng,Mansfield Park (9); Mansfield park (2),Mansfield Park (19),11,19
+msm|h|1977,jpn,Fairy Tail (83); Fairy Tail + (1); Fairy tail (1),Fairy Tail (10),85,10
+tks|r|1980,jpn,Yukoku no Moriarty (17),Yuukoku no Moriarty (8); Yūkoku no Moriāti (2),17,10
+s|h|1980,jpn,Imawa no Kuni no Alice (17),Imawa no Kuni no Alice (10),17,10
+lc|l|1827,eng,Ben Hur (6); Ben-Hur (4),Ben-Hur (16),10,16
+stn|j|1775,eng,Northanger Abbey (7); Northanger abbey (3),Northanger Abbey (16),10,16
+mn|t|1875,ger,Der Tod in Venedig (9); Der tod in Venedig (1),Der Tod in Venedig (16),10,16
+bm|l|1856,eng,The wonderful wizard of Oz (10),The wonderful wizard of Oz (15),10,15
+lgrlf|s|1858,swe,Nils Holgerssons underbara resa genom Sverige (14),Nils Holgerssons underbara resa genom Sverige (10),14,10
+skspr|w|1564,eng,A Midsummer night's dream (1); A midsummer night's dream (8); A midsummer-night's dream (1),A midsummer night's dream (10),10,10
+tmsdlmpds|g|1896,ita,Il Gattopardo (12); Il gattopardo (6),Il Gattopardo (1); Il gattopardo (8),18,9
+mrnk|g|1868,ger,Der Golem (9),Der Golem (17),9,17
+hrbrt|f|1920,eng,Dune (16),Dune (9),16,9
+skspr|w|1564,eng,Macbeth (11),Macbeth (9),11,9
+dl|a|1859,eng,A Study in scarlet (1); A study in Scarlet (1); A study in scarlet (9),A study in scarlet (1); The study in scarlet (8),11,9
+hrks|k|1986,jpn,Boku no hero Academia (11); Boku no hero academia (11),Boku no Hero Academia (8),22,8
+rk|h|1973,jpn,Arslân senki (21),Arslan Senki (8),21,8
+hmng|e|1899,eng,The Old man and the sea (7); The old man and the sea (11),The old man and the sea (8),18,8
+mn|t|1875,ger,Der Zauberberg (8),Der Zauberberg (18),8,18
+rt|j|1894,ger,Radetzkymarsch (8),Radetzkymarsch (16),8,16
+grs|g|1927,ger,Die Blechtrommel (8),Die Blechtrommel (15),8,15
+mntgmr|l|1874,eng,Anne of Green Gables (5); Anne of Green gables (1); Anne of green gables (2),Anne of Green Gables (13),8,13
+cnrd|j|1857,eng,Heart of darkness (7); The heart of darkness (1),Heart of Darkness (1); Heart of darkness (9),8,10
+td|m|1939,eng,The Handmaid's tale (2); The handmaid 's tale (1); The handmaid's tale (5),The Handmaid's Tale (1); The Handmaid's tale (1); The handmaid's tale (7),8,9
+kmc|k|1968,jpn,UQ Holder ! (9),UQ Holder! (8),9,8
+c|j|1882,eng,Ulysses (9),Ulysses (8),9,8
+mcbrtn|s|1943,eng,Guess how much I love you (8),Guess how much I love you (8),8,8
+rmrq|e|1898,ger,Im Westen nichts Neues (1); Im Westen nichts neues (6),Im Westen nichts Neues (33),7,33
+tbs|y|1984,jpn,Kuroshitsuji (27),Kuroshitsuji (7),27,7
+bmn|c|1974,ger,Die Schmetterlingsinsel (7),Die Schmetterlingsinsel (15),7,15
+lvcrft|h|1890,eng,At the mountains of madness (8),At the mountains of madness (7),8,7
+brnt|f|1849,eng,Little Lord Fauntleroy (3); Little lord Fauntleroy (5),Little Lord Fauntleroy (7),8,7
+l|h|1926,eng,To kill a mockingbird (8),To kill a mockingbird (7),8,7
+htz|m|1971,ger,Die Zwerge (7),Die Zwerge (8),7,8
+gr|k|1966,ger,Silber (6),Silber (22),6,22
+stn|j|1775,eng,Persuasion (6),Persuasion (19),6,19
+grhm|k|1859,eng,The Wind in the willows (1); The wind in the willows (13),The wind in the willows (6),14,6
+lrk|s|1958,ger,Das Gold der Maori (6),Das Gold der Maori (12),6,12
+hb|r|1952,eng,Ship of magic (11),Ship of magic (6),11,6
+msl|r|1880,ger,Die Verwirrungen des Zöglings Törless (6),Die Verwirrungen des Zöglings Törless (11),6,11
+dk|p|1928,eng,Do androids dream of electric sheep ? (10),Do androids dream of electric sheep? (6),10,6
+tgm|g|1964,jpn,Otouto no otto (6),Ototo no Otto (1); Otōto no otto (9),6,10
+bnsls|w|1880,ger,Die Biene Maja und ihre Abenteuer (6),Die Biene Maja und ihre Abenteuer (9),6,9
+hb|r|1952,eng,Ship of destiny (9),Ship of destiny (6),9,6
+hb|r|1952,eng,Mad ship (8),Mad ship (6),8,6
+sfr|d|1966,ger,Mieses Karma (6); Mieses karma (2),Mieses Karma (6),8,6
+br|j|1860,eng,Peter Pan (6),Peter Pan (8),6,8
+lnk|c|1963,ger,Die Rosenzüchterin (8),Die Rosenzüchterin (6),8,6
+dl|a|1859,eng,The Valley of Fear (1); The Valley of fear (1); The valley of fear (6),The valley of fear (6),8,6
+srms|l|1836,ger,Venus im Pelz (6),Venus im Pelz (8),6,8
+ns|d|1949,eng,Where the crawdads sing (6),Where the Crawdads Sing (1); Where the crawdads sing (7),6,8
+flt|k|1949,eng,A column of fire (7),A column of fire (6),7,6
+stnr|r|1861,ger,Die Geheimwissenschaft im Umriss (6); Die geheimwissenschaft im Umriss (1),Die Geheimwissenschaft im Umriss (5); Geheimwissenschaft im Umriss (1),7,6
+rl|l|1965,eng,Hothouse flower (7),Hothouse Flower (1); Hothouse flower (5),7,6
+htz|m|1971,ger,Der Krieg der Zwerge (7),Der Krieg der Zwerge (6),7,6
+dl|a|1859,eng,The Lost world (2); The lost world (5),The lost world (6),7,6
+ms|j|1969,eng,Night music (6),Night music (7),6,7
+ms|s|1986,eng,Throne of glass (6),Throne of glass (7),6,7
+clrk|m|1927,eng,"All by myself, alone (6)","All By Myself, Alone (1); All by myself, alone (5)",6,6
+zg|s|1881,ger,Der Kampf mit dem Dämon (6),Der Kampf mit dem Dämon (6),6,6
+mrf|j|1898,eng,The Power of your subconscious mind (2); The power of your subconscious mind (4),The power of your subconscious mind (6),6,6
+rl|l|1965,eng,The seven sisters (6),The seven sisters (6),6,6
+ms|j|1969,eng,The ship of brides (6),The ship of brides (6),6,6
+lnk|c|1963,ger,Die Täuschung (6),Die Täuschung (6),6,6
+ndrs|g|1990,ger,Darm mit Charme (5),Darm mit Charme (61),5,61
+sm|h|1986,jpn,Shingeki no kyojin (60),Shingeki no Kyojin (1); Shingeki no kyojin (3); Sungeki no kyojin (1),60,5
+hs|h|1877,ger,Der Steppenwolf (5),Der Steppenwolf (34),5,34
+msl|r|1880,ger,Der Mann ohne Eigenschaften (4); Der mann ohne Eigenschaften (1),Der Mann ohne Eigenschaften (25); Mann ohne Eigenschaften (2),5,27
+slnk|b|1944,ger,Der Vorleser (5),Der Vorleser (27),5,27
+snhr|k|1974,jpn,Witch watch (5),Witch Watch (26),5,26
+kplng|r|1865,eng,Jungle book (3); The Jungle book (9); The jungle book (14),The Jungle Book (1); The jungle book (4),26,5
+lnk|c|1963,ger,Die Betrogene (5),Die Betrogene (24),5,24
+ftzgrld|f|1896,eng,The Great Gatsby (9); The great Gatsby (14),The Great Gatsby (5),23,5
+m|g|1963,jpn,Yaiba (22),Yaiba (5),22,5
+frnt|e|1943,ita,L'amica geniale (5),L' amica geniale (18); L'amica geniale (1),5,19
+bnlc|j|1966,ger,Bretonische Verhältnisse (5),Bretonische Verhältnisse (19),5,19
+lrk|s|1958,ger,Der Ruf des Kiwis (5),Der Ruf des Kiwis (19),5,19
+kn|a|1980,jpn,Baraō no sōretsu (17),Bara Ou no Souretsu (3); Bara-ō no sōretsu (2),17,5
+hs|h|1877,ger,Das Glasperlenspiel (5),Das Glasperlenspiel (17),5,17
+fls|j|1949,eng,Belgravia (5),Belgravia (16),5,16
+flt|k|1949,eng,The pillars of the Earth (1); The pillars of the earth (15),The pillars of the earth (5),16,5
+kmr|m|1976,jpn,Vinland saga (14),Vinland Saga (5),14,5
+hb|r|1952,eng,Assassin's quest (13),Assassin's quest (5),13,5
+fld|h|1893,ger,Jeder stirbt für sich allein (5),Jeder stirbt für sich allein (13),5,13
+ld|o|1854,eng,The Picture of Dorian Gray (2); The picture of Dorian Gray (11),The Picture of Dorian Gray (2); The picture of Dorian Gray (3),13,5
+kmps|n|1988,ger,3096 Tage (5),3096 Tage (12),5,12
+lnk|c|1963,ger,Das Andere Kind (1); Das andere Kind (4),Das andere Kind (12),5,12
+gltr|d|1960,ger,Gut gegen Nordwind (5),Gut gegen Nordwind (12),5,12
+lnk|c|1963,ger,Das Haus der Schwestern (5),Das Haus der Schwestern (12),5,12
+ngr|e|1895,ger,In Stahlgewittern (5),In Stahlgewittern (12),5,12
+stzng|f|1957,ger,Der Schwarm (5),Der Schwarm (11),5,11
+lnk|c|1963,ger,Das Echo der Schuld (5),Das Echo der Schuld (2); Echo der Schuld (8),5,10
+ht|e|1827,eng,Steps to Christ (5),Steps to Christ (10),5,10
+rl|g|1903,eng,1984 (5),1984 (9),5,9
+brn|d|1964,eng,The Da Vinci code (9),The Da Vinci code (5),9,5
+blnsrd|o|1948,eng,Macroeconomics (9),Macroeconomics (5),9,5
+ms|j|1969,eng,Silver Bay (3); Silver bay (2),Silver Bay (9),5,9
+lms|t|1957,eng,To Green Angel Tower (2); To Green Angel tower (3); To Green angel tower (1); To green angel tower (3),To green angel tower (5),9,5
+mr|s|1973,eng,Twilight (9),Twilight (5),9,5
+mntgmr|l|1874,eng,Anne of Avonlea (5),Anne of Avonlea (8),5,8
+nfrt|e|1900,ger,Bauentwurfslehre (5),Bauentwurfslehre (8),5,8
+sndlr|r|1888,eng,The Big sleep (1); The big sleep (7),The Big Sleep (1); The big sleep (4),8,5
+zsk|m|1975,eng,The book thief (8),The book thief (5),8,5
+lnz|s|1926,ger,Deutschstunde (5),Deutschstunde (8),5,8
+sfr|m|1934,eng,The Guernsey literary and potato peel pie society (8),The Guernsey Literary and Potato Peel Pie Society (5),8,5
+rl|l|1965,eng,The storm sister (5),The storm sister (8),5,8
+cbn|h|1962,eng,The stranger (5),The stranger (8),5,8
+clrk|m|1927,eng,All dressed in white (5),All Dressed in White (1); All dressed in white (6),5,7
+lnk|c|1963,ger,Am Ende des Schweigens (5),Am Ende des Schweigens (7),5,7
+grg|e|1949,eng,A banquet of consequences (5),A banquet of consequences (7),5,7
+sndr|s|1976,eng,Batman (7),Batman (5),7,5
+rl|l|1965,eng,The butterfly room (5),The Butterfly Room (1); The butterfly room (6),5,7
+c|j|1882,eng,Dubliners (7),Dubliners (5),7,5
+smn|w|1926,ger,Edelsteine und Schmucksteine (5),Edelsteine und Schmucksteine (7),5,7
+tls|a|1964,eng,A gentleman in Moscow (5),A Gentleman in Moscow (1); A gentleman in Moscow (6),5,7
+hkns|p|1972,eng,The girl on the train (5),The girl on the train (7),5,7
+kng|s|1947,eng,It (7),It (5),7,5
+cps|a|1961,ger,Léon und Louise (5),Leon und Louise (1); Léon und Louise (6),5,7
+rbrc|n|1950,eng,The obsession (5),The Obsession (1); The obsession (6),5,7
+mnkl|h|1948,swe,Svenska gummistövlar (5),Svenska gummistövlar (7),5,7
+hthd|c|1969,eng,The Underground railroad (3); The underground railroad (2),The Underground Railroad (1); The underground railroad (1); Underground railroad (5),5,7
+br|m|1864,ger,Wirtschaft und Gesellschaft (5),Wirtschaft und Gesellschaft (7),5,7
+clrk|m|1927,eng,As time goes by (5),As TIme Goes By (1); As time goes by (5),5,6
+hb|r|1952,eng,Assassin's apprentice (6),Assassin's Apprentice (1); Assassin's apprentice (4),6,5
+lkbrg|c|1974,swe,En bur av guld (5),En bur av guld (6),5,6
+lkr|a|1944,eng,The Color purple (3); The color purple (3),The Color Purple (1); The color purple (4),6,5
+bsnr|g|1813,ger,Dantons Tod (4); Dantons tod (1),Dantons Tod (6),5,6
+ln|d|1942,eng,Earthly remains (5),Earthly remains (6),5,6
+spr|a|1905,ger,Erinnerungen (5),Erinnerungen (6),5,6
+cbn|h|1962,eng,Fool me once (6),Fool Me Once (1); Fool me once (4),6,5
+ms|j|1969,eng,The girl you left behind (5),The girl you left behind (6),5,6
+bldn|j|1924,eng,If Beale Street could talk (2); If Beale street could talk (4),If Beale Street Could Talk (1); If Beale Street could talk (4),6,5
+mrtn|k|1976,eng,The lake house (5),The Lake House (1); The lake house (5),5,6
+rbrc|n|1950,eng,The liar (5),The Liar (1); The liar (5),5,6
+rl|l|1965,eng,The light behind the window (6),The light behind the window (5),6,5
+skspr|w|1564,eng,The Merchant of Venice (1); The merchant of Venice (5),The merchant of Venice (5),6,5
+knsgrd|k|1968,nor,Min kamp (6),Min Kamp (5),6,5
+bkmn|f|1981,swe,Min mormor hälsar och säger förlåt (5),Min mormor hälsar och säger förlåt (6),5,6
+kng|s|1947,eng,Pet sematary (5),Pet sematary (6),5,6
+tl|e|1948,eng,The power of now (5),The power of now (6),5,6
+cbn|h|1962,eng,Run away (5),Run Away (1); Run away (5),5,6
+cbn|h|1962,eng,Six years (6),Six years (5),6,5
+skspr|w|1564,eng,Sonnets (6),Sonnets (5),6,5
+skspr|w|1564,eng,The tempest (5),The tempest (6),5,6
+grn|g|1904,eng,The Third man (2); The third man (3),The Third Man (1); The third man (5),5,6
+ms|j|1969,eng,After you (5),After you (5),5,5
+kng|s|1947,eng,The bazaar of bad dreams (5),Bazaar of bad dreams (3); The Bazaar of Bad Dreams (1); The bazaar of bad dreams (1),5,5
+srvc|e|1964,eng,The book of mirrors (5),The Book of Mirrors (1); The book of mirrors (4),5,5
+cbn|h|1962,eng,Don't let go (5),Don't let go (5),5,5
+hmng|e|1899,eng,For whom the bell tolls (5),For whom the bell tolls (5),5,5
+rsng|h|1887,ger,Gespräche mit Hitler (5),Gespräche mit Hitler (5),5,5
+bldn|j|1924,eng,Go tell it on the mountain (5),Go tell it on the mountain (5),5,5
+clrk|m|1927,eng,I've got my eyes on you (5),I've Got My Eyes On You (1); I've got my eyes on you (4),5,5
+lnk|e|1946,ger,Die Klavierspielerin (5),Die Klavierspielerin (5),5,5
+ms|j|1969,eng,The last letter from your lover (5),The last letter from your lover (5),5,5
+lkbrg|c|1974,swe,Lejontämjaren (5),Lejontämjaren (5),5,5
+strn|l|1713,eng,"The Life and opinions of Tristram Shandy, gentleman (1); The life and opinions of Tristram Shandy, gentleman (4)","The life and opinions of Tristram Shandy, gentleman (5)",5,5
+tlnt|g|1987,eng,My absolute darling (5),My Absolute Darling (1); My absolute darling (4),5,5
+hsp|k|1965,eng,Quidditch through the ages (5),Quidditch through the ages (5),5,5
+flt|k|1949,eng,The third twin (5),The third twin (5),5,5
+flt|k|1949,eng,Whiteout (5),Whiteout (5),5,5
+clrk|m|1927,eng,You don't own me (5),You Don't Own Me (1); You don't own me (4),5,5
+ls|b|1984,ger,Vom Ende der Einsamkeit (4),Vom Ende der Einsamkeit (35),4,35
+rng|s|1959,ger,Die Wahrheit und andere Lügen (4),Die Wahrheit und andere Lügen (32),4,32
+slnk|b|1944,ger,Olga (4),Olga (26),4,26
+vnhv|o|1900,fre,Pensées quotidiennes (26),PENSÉES QUOTIDIENNES (1); Pensées Quotidiennes (3),26,4
+hs|h|1877,ger,Narziss und Goldmund (4),Narziss und Goldmund (21),4,21
+dkns|c|1812,eng,A Christmas Carol (1); A Christmas carol (17); Christmas carol (2),A Christmas Carol (3); A Christmas carol (1),20,4
+bmn|c|1974,ger,Der Mondscheingarten (4),Der Mondscheingarten (19),4,19
+lnk|c|1963,ger,Die Suche (4),Die Suche (18),4,18
+srst|a|1890,eng,Murder on the links (14); The Murder on the links (1); The murder on the links (1),The murder on the links (4),16,4
+cbs|a|1950,ger,Glanzvolle Zeiten (4),Glanzvolle Zeiten (13),4,13
+rt|j|1894,ger,Der Kapuzinergruft (1); Die Kapuzinergruft (3),Die Kapuzinergruft (13),4,13
+hrs|r|1957,eng,Munich (4),Munich (13),4,13
+kfk|f|1883,ger,Die Verwandlung (13),Die Verwandlung (4),13,4
+hrzg|w|1942,ger,Vom Gehen im Eis (3); Vom gehen im Eis (1),Vom Gehen im Eis (13),4,13
+dl|a|1859,eng,Adventures of Sherlock Holmes (1); The Adventures of Sherlock Holmes (2); The adventures of Sherlock Holmes (9),The adventures of Sherlock Holmes (4),12,4
+dbln|a|1878,ger,"Berlin Alexanderplatz (2); Berlin, Alexanderplatz (2)",Berlin Alexanderplatz (12),4,12
+lnk|c|1963,ger,Die Entscheidung (4),Die Entscheidung (12),4,12
+lrk|s|1958,ger,Im Schatten des Kauribaums (4),Im Schatten des Kauribaums (12),4,12
+lrk|s|1958,ger,Das Lied der Maori (4),Das Lied der Maori (12),4,12
+crl|e|1929,eng,The very hungry caterpillar (12),The very hungry caterpillar (4),12,4
+lnk|c|1963,ger,Der Beobachter (4),Der Beobachter (11),4,11
+pln|c|1983,eng,Eragon (4),Eragon (11),4,11
+lnk|c|1963,ger,Im Tal des Fuchses (4),Im Tal des Fuchses (11),4,11
+mlr|a|1923,ger,Die Revolte des Körpers (4),Die Revolte des Körpers (11),4,11
+grbr|a|1968,ger,Todesfrist (4),Todesfrist (11),4,11
+ms|h|1843,eng,The Turn of the screw (3); The turn of the screw (8),The turn of the screw (4),11,4
+hrs|r|1957,eng,Conclave (4),Conclave (10),4,10
+hs|h|1877,ger,Gertrud (4),Gertrud (10),4,10
+svlr|t|1962,eng,Girl with a pearl earring (10),Girl with a pearl earring (4),10,4
+mnzr|h|1965,ger,Honigtot (4),Honigtot (10),4,10
+stn|j|1775,eng,Lady Susan (10),Lady Susan (4),10,4
+sgl|e|1937,eng,Love story (10),Love story (4),10,4
+srst|a|1890,eng,Parker Pyne investigates (10),Parker Pyne investigates (4),10,4
+rzfn|c|1964,spa,La sombra del viento (10),La sombra del viento (4),10,4
+lvcrft|h|1890,eng,The call of Cthulhu (4),The Call of Cthulhu (1); The call of Cthulhu (8),4,9
+ms|j|1969,eng,The horse dancer (4),The horse dancer (9),4,9
+clns|s|1962,eng,The Hunger games (3); The hunger games (1),The hunger games (9),4,9
+hs|h|1877,ger,Knulp (4),Knulp (9),4,9
+rl|l|1965,eng,The pearl sister (4),The Pearl Sister (1); The pearl sister (8),4,9
+lf|v|1882,eng,A Room of one:':s own (1); A room of one's own (8),A Room of One's Own (2); A Room of One’s Own (2),9,4
+rl|l|1965,eng,The shadow sister (4),The shadow sister (9),4,9
+nsb|j|1960,nor,Tørst (4),Tørst (9),4,9
+grsm|j|1955,eng,The whistler (4),The Whistler (1); The whistler (8),4,9
+m|k|1842,ger,Winnetou (4),Winnetou (9),4,9
+sfr|d|1966,ger,28 Tage lang (4),28 Tage lang (8),4,8
+lnr|m|1958,ger,April in Paris (4),April in Paris (8),4,8
+lnd|m|1975,nor,Bienes historie (4),Bienes historie (8),4,8
+lnk|c|1963,ger,Der fremde Gast (8),Der fremde Gast (4),8,4
+mrtn|g|1948,eng,A game of thrones (8),A game of thrones (4),8,4
+rsr|j|1940,eng,Kane and Abel (8),Kane and Abel (4),8,4
+gldng|w|1911,eng,Lord of the Flies (4); Lord of the flies (4),Lord of the Flies (2); Lord of the flies (2),8,4
+s|h|1980,jpn,Imawa no michi no Alice (8),Imawa no Michi no Alice (4),8,4
+mn|k|1906,ger,Mephisto (4),Mephisto (8),4,8
+br|j|1860,eng,Peter and Wendy (4),Peter and Wendy (8),4,8
+hghsmt|p|1921,eng,The Talented Mr Ripley (1); The talented Mr Ripley (2); The talented Mr. Ripley (5),The Talented Mr. Ripley (1); The talented Mr. Ripley (3),8,4
+sprks|n|1965,eng,Two by two (4),Two By Two (1); Two by two (7),4,8
+hs|h|1877,ger,Unterm Rad (4),Unterm Rad (8),4,8
+mrtn|k|1976,eng,The clockmaker's daughter (4),The Clockmaker's Daughter (1); The clockmaker's daughter (6),4,7
+rbrc|n|1950,eng,Come Sundown (2); Come sundown (2),Come Sundown (1); Come sundown (6),4,7
+kng|s|1947,eng,The dark tower (7),The dark tower (4),7,4
+ms|j|1969,eng,The giver of stars (4),The Giver of Stars (1); The giver of stars (6),4,7
+pz|m|1920,eng,The Godfather (5); The godfather (2),The godfather (4),7,4
+lkbrg|c|1974,swe,Häxan (4),Häxan (7),4,7
+brn|d|1964,eng,Inferno (7),Inferno (4),7,4
+br|h|1957,ger,"Kleiner Eisbär, wohin fährst du ? (4)","Kleiner Eisbär, wohin fährst du? (7)",4,7
+lcr|j|1931,eng,A legacy of spies (4),A legacy of spies (7),4,7
+ms|j|1969,eng,Me before you (7),Me before you (4),7,4
+mr|s|1973,eng,New moon (7),New Moon (1); New moon (3),7,4
+hsk|j|1883,cze,Osudy dobrého vojáka Švejka za Světové války (1); Osudy dobrého vojáka Švejka za světové války (3),Osudy dobrého vojáka Švejka za světové valky (6); Osudy dobrého vojáka Švejka za světové války (1),4,7
+dl|a|1859,eng,The Sign of the four (2); The sign of the Four (1); The sign of the four (1),The sign of the four (7),4,7
+ms|j|1969,eng,Still me (4),Still me (7),4,7
+frnt|e|1943,ita,Storia della bambina perduta (4),Storia della bambina perduta (7),4,7
+frnt|e|1943,ita,Storia di chi fugge e di chi resta (4),Storia di chi fugge e di chi resta (7),4,7
+flr|c|1967,eng,Swimming lessons (4),Swimming Lessons (1); Swimming lessons (6),4,7
+rm|j|1859,eng,Three men in a boat (7),Three Men in a Boat (1); Three men in a boat (3),7,4
+c|r|1962,eng,The unlikely pilgrimage of Harold Fry (7),The Unlikely Pilgrimage of Harold Fry (2); The unlikely pilgrimage of Harold Fry (2),7,4
+mlnsk|s|1977,eng,Upside-down magic (4),Upside down magic (2); Upside-Down Magic (1); Upside-down magic (4),4,7
+srs|f|1964,ger,Verbrechen (4),Verbrechen (7),4,7
+ln|d|1942,eng,The waters of eternal youth (4),The Waters of Eternal Youth (1); The waters of eternal youth (6),4,7
+frm|e|1900,eng,The Art of loving (2); The art of loving (4),The art of loving (4),6,4
+td|a|1989,eng,Before (6),Before (4),6,4
+crnl|p|1956,eng,Chaos (4),Chaos (6),4,6
+flt|k|1949,eng,Code to zero (4),Code to zero (6),4,6
+ptz|m|1963,ger,Die Dienstagsfrauen (4),Die Dienstagsfrauen (6),4,6
+hrbrt|f|1920,eng,Dune messiah (6),Dune Messiah (4),6,4
+mnk|n|1958,eng,Economics (6),Economics (4),6,4
+kng|s|1947,eng,End of watch (4),End of Watch (1); End of watch (5),4,6
+clrk|m|1927,eng,Every breath you take (4),Every Breath You Take (1); Every breath you take (5),4,6
+strnbrg|e|1979,ger,Fünf am Meer (4),Fünf am Meer (6),4,6
+grsm|j|1955,eng,The guardians (4),The Guardians (1); The guardians (5),4,6
+grn|a|1945,ger,Die hohe Kunst des Älterwerdens (2); Die hohe kunst des Älterwerdens (2),Die hohe Kunst des Älterwerdens (6),4,6
+sfr|d|1966,ger,Jesus liebt mich (4),Jesus liebt mich (6),4,6
+hrf|k|1943,eng,Our souls at night (4),Our Souls at Night (1); Our souls at night (5),4,6
+mltn|j|1608,eng,Paradise lost (4),Paradise Lost (1); Paradise lost (5),4,6
+rzfn|c|1964,spa,El prisionero del cielo (6),El prisionero del cielo (4),6,4
+grsm|j|1955,eng,The rooster bar (4),The Rooster Bar (6),4,6
+clrk|m|1927,eng,The Sleeping Beauty killer (1); The sleeping beauty killer (3),The Sleeping Beauty Killer (1); The sleeping beauty killer (5),4,6
+krtsz|i|1929,hun,Sorstalanság (4),Sorstalanság (6),4,6
+mrnt|e|1912,ita,La Storia (5); La storia (1),La Storia (2); La storia (2),6,4
+lnk|c|1963,ger,Sturmzeit (4),Sturmzeit (6),4,6
+kr|j|1923,eng,When Hitler stole Pink Rabbit (1); When Hitler stole pink rabbit (3),When Hitler stole pink rabbit (6),4,6
+bn|j|1971,eng,All the broken places (4),All the broken places (5),4,5
+plt|s|1932,eng,The Bell jar (3); The bell jar (2),The Bell Jar (1); The bell jar (3),5,4
+cbn|h|1962,eng,The boy from the woods (4),The boy from the woods (5),4,5
+sprngr|n|1948,eng,The case of the missing marquess (5),The case of the missing Marquess (3); The case of the missing marquess (1),5,4
+clrk|m|1927,eng,The Cinderella murder (5),The Cinderella Murder (1); The Cinderella murder (3),5,4
+glbrt|e|1969,eng,City of girls (4),City of Girls (1); City of girls (4),4,5
+lpn|s|1960,eng,The couple next door (5),The couple next door (4),5,4
+ms|s|1986,eng,Crown of midnight (4),Crown of midnight (5),4,5
+zrn|u|1916,ger,Dunkler Frühling (5),Dunkler Frühling (4),5,4
+lfntn|j|1621,fre,Fables (4),Fables (5),4,5
+ms|e|1963,eng,Fifty shades darker (5),Fifty Shades Darker (1); Fifty shades darker (3),5,4
+mrtn|k|1976,eng,The forgotten garden (5),The forgotten garden (4),5,4
+hn|h|1941,ger,Freunde (4),Freunde (5),4,5
+vslr|n|1972,ger,Der Himmel über Darjeeling (4),Der Himmel über Darjeeling (5),4,5
+flt|k|1949,eng,Hornet flight (5),Hornet flight (4),5,4
+mrt|l|1966,eng,The husband's secret (5),The husband's secret (4),5,4
+stn|v|1959,swe,I fel sällskap (5),I fel sällskap (4),5,4
+stn|v|1959,swe,I maktens skugga (4),I maktens skugga (5),4,5
+stn|v|1959,swe,I sanningens namn (5),I sanningens namn (4),5,4
+hkns|p|1972,eng,Into the water (4),Into the Water (1); Into the water (4),4,5
+hvr|c|1979,eng,It ends with us (4),It Ends With Us (1); It ends with us (4),4,5
+flt|k|1949,eng,Jackdaws (5),Jackdaws (4),5,4
+snsn|p|1968,eng,The kind worth killing (4),The Kind Worth Killing (1); The kind worth killing (4),4,5
+clrk|m|1927,eng,Kiss the girls and make them cry (4),Kiss The Girls And Make Them Cry (1); Kiss the girls and make them cry (4),4,5
+snk|m|1973,jpn,Kanojo to kanojo no neko (4),Kanojo to kanojo no neko (5),4,5
+lrnc|d|1885,eng,Lady Chatterley's lover (3); Lady Chatterley:':s lover (2),Lady Chatterley's Lover (1); Lady Chatterley's lover (3),5,4
+ltrs|m|1949,eng,The last hours (4),The Last Hours (1); The last hours (4),4,5
+crnl|b|1944,eng,The last kingdom (5),The last kingdom (4),5,4
+lnk|c|1963,ger,Die letzte Spur (4),Die letzte Spur (5),4,5
+hb|r|1952,eng,The liveship traders (5),The liveship traders (4),5,4
+prtz|l|1882,ger,Der Meister des Jüngsten Tages (2); Der Meister des jüngsten Tages (2),Der Meister des jüngsten Tages (5),4,5
+rl|l|1965,eng,The murders at Fleat House (4),The Murders at Fleat House (1); The murders at Fleat House (4),4,5
+dmr|d|1907,eng,My Cousin Rachel (1); My cousin Rachel (4),My Cousin Rachel (1); My cousin Rachel (3),5,4
+mrt|l|1966,eng,Nine perfect strangers (4),Nine Perfect Strangers (1); Nine perfect strangers (4),4,5
+nsn|s|1972,swe,Offermossen (4),Offermossen (5),4,5
+rl|l|1965,eng,The olive tree (4),The olive tree (5),4,5
+kng|s|1947,eng,The outsider (4),The Outsider (1); The outsider (4),4,5
+clrk|m|1927,eng,Piece of my heart (4),Piece of my Heart (1); Piece of my heart (4),4,5
+cl|d|1983,eng,Ragdoll (4),Ragdoll (5),4,5
+lndbrg|s|1974,swe,Den röda adressboken (5),Den röda Adressboken (1); Den röda adressboken (3),5,4
+grsm|j|1955,eng,Rogue lawyer (4),Rogue Lawyer (1); Rogue lawyer (4),4,5
+lvcrft|h|1890,eng,The shadow over Innsmouth (4),Shadow Over Innsmouth (1); The shadow over Innsmouth (4),4,5
+hr|h|1912,ger,Sieben Jahre in Tibet (5),Sieben Jahre in Tibet (4),5,4
+grcsnz|e|1972,spa,El silencio de la ciudad blanca (4),El silencio de la ciudad blanca (5),4,5
+brdg|l|1975,eng,Six of crows (4),Six of  crows (2); Six of crows (3),4,5
+lnk|c|1963,ger,Die Stunde der Erben (4),Die Stunde der Erben (5),4,5
+lnk|c|1963,ger,Die Sünde der Engel (4),Die Sünde der Engel (5),4,5
+td|m|1939,eng,The testaments (4),The Testaments (1); The testaments (4),4,5
+lkbrg|c|1974,swe,Vingar av silver (4),Vingar av silver (5),4,5
+sgr|k|1954,eng,When we were orphans (5),When We Were Orphans (2); When we were orphans (2),5,4
+lnk|c|1963,ger,Wilde Lupinen (4),Wilde Lupinen (5),4,5
+bnt|s|1966,eng,The Windsor knot (4),The Windsor Knot (1); The Windsor knot (4),4,5
+krmn|d|1948,eng,The zookeeper's wife (5),The Zookeeper's Wife (1); The zookeeper's wife (3),5,4
+btn|m|1936,eng,Agatha Raisin and the day the floods came (4),Agatha Raisin and the Day the Floods Came (1); Agatha Raisin and the day the floods came (3),4,4
+btn|m|1936,eng,Agatha Raisin and the haunted house (4),Agatha Raisin and the Haunted House (1); Agatha Raisin and the haunted house (3),4,4
+bvr|a|1946,eng,Ardennes 1944 (4),Ardennes 1944 (4),4,4
+mrt|l|1966,eng,Big little lies (4),Big little lies (4),4,4
+mcdnld|r|1915,eng,Black money (4),Black Money (1); Black money (3),4,4
+mr|s|1973,eng,Breaking dawn (4),Breaking Dawn (1); Breaking dawn (3),4,4
+bl|t|1948,eng,Budding prospects (4),Budding prospects (4),4,4
+sprngr|n|1948,eng,The case of the bizarre bouquets (4),The case of the bizarre bouquets (4),4,4
+mr|s|1973,eng,The chemist (4),The chemist (4),4,4
+ml|p|1939,eng,The Corsican caper (4),The Corsican caper (4),4,4
+bstr|j|1876,eng,Daddy-Long-Legs (4),Daddy-Long-Legs (4),4,4
+crnl|p|1956,eng,Depraved heart (4),Depraved heart (4),4,4
+grcn|t|1953,eng,Die again (4),Die again (4),4,4
+sbrn|m|1949,eng,Dinosaurs before dark (4),Dinosaurs before dark (4),4,4
+bm|b|1961,eng,Dreams from my father (4),Dreams from my father (4),4,4
+hrbrt|b|1947,eng,Dune : house Harkonnen (2); Dune house Harkonnen (2),Dune - House Harkonnen (4),4,4
+lkr|w|1967,eng,Emma in the night (4),Emma in the night (4),4,4
+sndlr|r|1888,eng,Farewell my lovely (3); Farewell my lovely ! (1),"Farewell, My Lovely (1); Farewell, my lovely (3)",4,4
+ms|e|1963,eng,Fifty shades freed (4),Fifty Shades Freed (1); Fifty shades freed (3),4,4
+ms|j|1969,eng,Foreign fruit (4),Foreign fruit (4),4,4
+sl|m|1797,eng,Frankenstein (4),Frankenstein (4),4,4
+sntzlr|a|1862,ger,Fräulein Else (4),Fräulein Else (4),4,4
+flt|k|1949,eng,The hammer of Eden (4),The hammer of Eden (4),4,4
+rbrc|n|1950,eng,Hideaway (4),Hideaway (4),4,4
+smt|d|1896,eng,I capture the castle (4),I capture the castle (4),4,4
+brn|p|1988,eng,Iron gold (4),Iron gold (4),4,4
+qn|j|1970,eng,It's in his kiss (4),It's In His Kiss (1); It's in his kiss (3),4,4
+dlrlsn|j|1950,dan,Journal 64 (4),Journal 64 (4),4,4
+sbrn|m|1949,eng,The knight at dawn (4),The knight at dawn (4),4,4
+ndst|s|1882,nor,Kristin Lavransdatter (4),Kristin Lavransdatter (4),4,4
+ltn|e|1803,eng,The Last days of Pompeii (3); The last days of Pompeii (1),The last days of Pompeii (4),4,4
+rdn|r|1964,eng,The lightning thief (4),The lightning thief (4),4,4
+cbn|h|1962,eng,The match (4),The Match (1); The match (3),4,4
+grs|g|1927,ger,Mein Jahrhundert (4),Mein Jahrhundert (4),4,4
+rsd|s|1947,eng,Midnight's children (4),Midnight's Children (3); Midnight's children (1),4,4
+mr|s|1973,eng,Midnight sun (4),Midnight sun (4),4,4
+ms|e|1963,eng,Mister (3); The mister (1),The Mister (1); The mister (3),4,4
+ns|p|1971,eng,A monster calls (4),A monster calls (4),4,4
+lh|j|1958,eng,The nazi and the psychiatrist (4),The Nazi and the psychiatrist (4),4,4
+hthd|c|1969,eng,The nickel boys (4),Die Nickel Boys (1); The Nickel boys (3),4,4
+sndrsn|b|1975,eng,Oathbringer (4),Oathbringer (4),4,4
+gldblm|g|1964,eng,On Division (4),On division (4),4,4
+cln|e|1972,eng,Ready player one (4),Ready player one (4),4,4
+rbrc|n|1950,eng,The reef (4),The reef (4),4,4
+ld|o|1854,eng,The Selfish giant (1); The selfish giant (3),The selfish giant (4),4,4
+mr|g|1981,eng,The Sherlockian (4),The Sherlockian (4),4,4
+bl|d|1981,eng,A simple favor (4),A Simple Favor (1); A simple favor (3),4,4
+kng|s|1947,eng,Sleeping beauties (4),Sleeping Beauties (1); Sleeping beauties (3),4,4
+nsb|j|1960,nor,Sorgenfri (4),Sorgenfri (4),4,4
+rbtm|m|1960,eng,The suspect (4),The suspect (4),4,4
+mrn|l|1974,ita,La tentazione di essere felici (4),La tentazione di essere felici (4),4,4
+pln|c|1983,eng,To sleep in a sea of stars (4),To Sleep In A Sea Of Stars (1); To sleep in a sea of stars (3),4,4
+bnc|m|1881,eng,The velveteen rabbit (4),The Velveteen rabbit (1); The velveteen Rabbit (1); The velveteen rabbit (2),4,4
+grms|m|1931,eng,Vertigo 42 (4),Vertigo 42 (4),4,4
+brk|s|1947,eng,Vienna (4),Vienna (4),4,4
+hfmn|c|1960,ger,Die weiße Massai (4),Die weiße Massai (4),4,4
+r|r|1977,eng,The woman in cabin 10 (4),The Woman in Cabin 10 (1); The woman in cabin 10 (3),4,4
+mrcr|p|1944,ger,Nachtzug nach Lissabon (3),Nachtzug nach Lissabon (52),3,52
+krkmn|r|1978,eng,The Walking dead (2); The walking dead (26); Walking dead (14),The walking dead (3),42,3
+crm|c|1915,ger,"Götter, Gräber und Gelehrte (3)","Götter, Gräber und Gelehrte (33); Götter, Gräber, und Gelehrte (2)",3,35
+grg|n|1973,ger,Das Lavendelzimmer (3),Das Lavendelzimmer (33),3,33
+hn|c|1973,ger,Der Buchspazierer (3),Der Buchspazierer (32),3,32
+kcr|v|1962,ger,Der nasse Fisch (3),Der nasse Fisch (32),3,32
+sntxpr|a|1900,fre,Le Petit Prince (3); Le Petit prince (10); Le petit prince (16),Le Petit Prince (3),29,3
+vrms|t|1967,ger,Er ist wieder da (3),Er ist wieder da (24),3,24
+lk|m|1973,ger,Was man von hier aus sehen kann (3),Was man von hier aus sehen kann (24),3,24
+bnlc|j|1966,ger,Bretonische Brandung (3),Bretonische Brandung (23),3,23
+lnghm|b|1956,eng,Fables (23),Fables (3),23,3
+lcs|c|1972,ger,Dein perfektes Jahr (3),Dein perfektes Jahr (21),3,21
+kcr|v|1962,ger,Der stumme Tod (3),Der stumme Tod (21),3,21
+mhl|j|1973,ger,"Zwei für mich, einer für dich (3)","Zwei für mich, einer für dich (20)",3,20
+clh|p|1947,por,O alquimista (19),O Alquimista (2); O alquimista (1),19,3
+slnk|b|1944,ger,Die Frau auf der Treppe (3),Die Frau auf der Treppe (19),3,19
+slnk|b|1944,ger,Die Enkelin (3),Die Enkelin (16),3,16
+cbs|a|1950,ger,Das Erbe der Tuchvilla (3),Das Erbe der Tuchvilla (16),3,16
+lrk|s|1958,ger,Eine Hoffnung am Ende der Welt (3),Eine Hoffnung am Ende der Welt (16),3,16
+bs|w|1832,ger,Max und Moritz (3),Max und Moritz (16),3,16
+bsmn|i|1926,ger,Malina (3),Malina (15),3,15
+mrtn|g|1948,eng,A storm of swords (15),A storm of swords (3),15,3
+brgmn|e|1972,ger,Der Trick (2); Der trick (1),Der Trick (15),3,15
+rtr|c|1897,ger,Eine Frau erlebt die Polarnacht (3),Eine Frau erlebt die Polarnacht (14),3,14
+bs|r|1936,eng,Jonathan Livingston Seagull (4); Jonathan Livingston seagull (10),Jonathan Livingston Seagull (3),14,3
+rmrq|e|1898,ger,Zeit zu leben und Zeit zu sterben (3),Zeit zu leben und Zeit zu sterben (14),3,14
+mlr|h|1953,ger,Der Fuchs war damals schon der Jäger (3),Der Fuchs war damals schon der Jäger (13),3,13
+hfnr|s|1907,ger,Geschichte eines Deutschen (3),Geschichte eines Deutschen (13),3,13
+kcr|v|1962,ger,Goldstein (3),Goldstein (13),3,13
+lnk|c|1963,ger,Ohne Schuld (3),Ohne Schuld (13),3,13
+lrk|s|1958,ger,Die Zeit der Feuerblüten (3),Die Zeit der Feuerblüten (13),3,13
+hn|c|1973,ger,Der Geschichtenbäcker (3),Der Geschichtenbäcker (12),3,12
+hlmn|f|1901,eng,Reunion (12),Reunion (3),12,3
+cbs|a|1950,ger,Rückkehr in die Tuchvilla (3),Rückkehr in die Tuchvilla (12),3,12
+lsr|r|1878,ger,Der Spaziergang (3),Der Spaziergang (12),3,12
+rmrq|e|1898,ger,Arc de triomphe (3),Arc de Triomphe (11),3,11
+mlr|h|1953,ger,Atemschaukel (3),Atemschaukel (11),3,11
+rdfld|j|1950,eng,The Celestine prophecy (3); The celestine prophecy (8),The Celestine prophecy (1); The celestine prophecy (2),11,3
+gbldn|d|1952,eng,The fiery cross (11),The fiery cross (3),11,3
+lsr|r|1878,ger,Der Gehülfe (3),Der Gehülfe (11),3,11
+slghtr|k|1971,eng,The kept woman (3),The Kept Woman (2); The kept woman (9),3,11
+srst|a|1890,eng,A Pocket full of rye (3); A pocket full of rye (8),A pocket full of rye (3),11,3
+gdmr|h|1900,ger,Wahrheit und Methode (3),Wahrheit und Methode (11),3,11
+rlng|j|1965,eng,Harry Potter and the philosopher's stone (10),Harry Potter and the Philosopher's Stone (1); Harry Potter and the philosopher's stone (2),10,3
+bsnr|g|1813,ger,Lenz (10),Lenz (3),10,3
+c|u|1932,ita,Il Nome della rosa (5); Il nome della rosa (5),IL NOME DELLA ROSA (1); Il nome della rosa (2),10,3
+zg|s|1881,ger,Schachnovelle (10),Schachnovelle (3),10,3
+ptz|m|1963,ger,Sieben Tage ohne (3),Sieben Tage ohne (10),3,10
+lcr|j|1931,eng,"Tinker tailor soldier spy (1); Tinker, tailor, soldier, spy (9)","Tinker, tailor, soldier, spy (3)",10,3
+lrk|s|1958,ger,Die Tränen der Maori-Göttin (3),Die Tränen der Maori-Göttin (10),3,10
+slghtr|k|1971,eng,Unseen (3),Unseen (10),3,10
+skspr|w|1564,eng,As you like it (8); As you like it ! (1),As you like it (3),9,3
+bkmn|f|1981,swe,Britt-Marie var här (3),Britt-Marie var här (9),3,9
+msl|r|1880,ger,Drei Frauen (3),Drei Frauen (9),3,9
+ng|c|1875,ger,"Erinnerungen, Traüme, Gedanken (1); Erinnerungen, Träume, Gedanken (2)","Erinnerungen, Träume, Gedanken (9)",3,9
+bnt|m|1966,ger,Der Federmann (3),Der Federmann (9),3,9
+hlsmn|p|1976,ger,Hümmeln im Herzen (3),Hummeln im Herzen (9),3,9
+spksk|a|1948,pol,Krew Elfòw (1); Krew elfow (1); Krew elfòw (6); Krew elfów (1),Krew elfów (3),9,3
+cnrd|j|1857,eng,Lord Jim (3),Lord Jim (9),3,9
+rl|l|1965,eng,The moon sister (3),The Moon Sister (1); The moon sister (8),3,9
+c|r|1962,eng,The music shop (3),The music shop (9),3,9
+slghtr|k|1971,eng,Pieces of her (3),Pieces of her (9),3,9
+brmfld|l|1896,eng,The Rains came (4); The rains came (5),The rains came (3),9,3
+ptr|b|1866,eng,Tale of Tom Kitten (1); The tale of Tom Kitten (8),The tale of Tom Kitten (3),9,3
+frnkl|v|1905,ger,Der Unbewusste Gott (1); Der unbewusste Gott (2),Der unbewusste Gott (9),3,9
+lcr|j|1931,eng,Agent running in the field (3),Agent Running in the Field (1); Agent running in the field (7),3,8
+ftzk|s|1971,ger,Der Augensammler (3),Der Augensammler (8),3,8
+hrbrt|f|1920,eng,Children of Dune (1); The Children of Dune (2); The children of Dune (5),Children of Dune (2); Children of dune (1),8,3
+mrtn|g|1948,eng,A dance with dragons (8),A dance with dragons (3),8,3
+clh|p|1947,por,O diario de um mago (8),O Diario De Um Mago (1); O diario de um mago (2),8,3
+cps|a|1961,ger,"Der Fälscher, die Spionin und der Bombenbauer (3)","Der Fälscher, die Spionin und der Bombenbauer (8)",3,8
+hlsmn|p|1976,ger,"Glück ist, wenn man trotzdem liebt (3)","Glück ist, wenn man trotzdem liebt (8)",3,8
+hrbrt|f|1920,eng,God Emperor of Dune (1); God emperor of Dune (7),God Emperor of Dune (1); God emperor of Dune (2),8,3
+hthd|c|1969,eng,Harlem shuffle (3),Harlem Shuffle (1); Harlem shuffle (7),3,8
+cl|c|1966,eng,How to train your dragon (8),How to train your dragon (3),8,3
+lrk|s|1958,ger,Die Insel der tausend Quellen (3),Die Insel der tausend Quellen (8),3,8
+knght|e|1897,eng,"Lassie come home (2); Lassie come-home (2); Lassie, come home (3); Lassie, come-home (1)",Lassie come home (3),8,3
+rbrc|n|1950,eng,Legacy (3),Legacy (8),3,8
+mnk|n|1958,eng,Macroeconomics (8),Macroeconomics (3),8,3
+klst|h|1777,ger,Michael Kohlhaas (3),Michael Kohlhaas (8),3,8
+spr|c|1998,ita,My dilemma is you (8),My dilemma is you (2); My dilemma is you! (1),8,3
+spksk|a|1948,pol,Pani Jeziora (1); Pani jeziora (7),Pani jeziora (3),8,3
+grsm|j|1955,eng,The reckoning (3),The Reckoning (1); The reckoning (7),3,8
+hb|r|1952,eng,Royal assassin (8),Royal assassin (3),8,3
+tls|w|1860,eng,The science of getting rich (8),The Science of Getting Rich (1); The science of getting rich (2),8,3
+brc|a|1958,ita,Seta (8),Seta (3),8,3
+slnk|b|1944,ger,Sommerlügen (3),Sommerlügen (8),3,8
+bnhfr|d|1906,ger,Widerstand und Ergebung (3),Widerstand und Ergebung (8),3,8
+sprks|n|1965,eng,The wish (3),The Wish (1); The wish (7),3,8
+gltr|d|1960,ger,Alle sieben Wellen (3),Alle sieben Wellen (7),3,7
+nsn|j|1961,swe,Analfabeten som kunde räkna (7),Analfabeten som kunde räkna (3),7,3
+hfnr|s|1907,ger,Anmerkungen zu Hitler (3),Anmerkungen zu Hitler (7),3,7
+grs|g|1927,ger,Beim Häuten der Zwiebel (3),Beim Häuten der Zwiebel (7),3,7
+sr|t|1938,ger,Der BLV Pflanzenführer für unterwegs (3),Der BLV Pflanzenführer für unterwegs (2); Der BLV-Pflanzenführer für unterwegs (5),3,7
+spksk|a|1948,pol,Chrzest ognia (7),Chrzest ognia (3),7,3
+spksk|a|1948,pol,Czas pogardy (7),Czas pogardy (3),7,3
+hs|e|1897,ger,Einweihung (3),Einweihung (7),3,7
+dsnr|j|1972,eng,The fever code (3),The fever code (7),3,7
+cbn|h|1962,eng,Found (7),Found (3),7,3
+bldn|j|1924,eng,Giovanni's room (3),Giovanni's Room (1); Giovanni's room (6),3,7
+kng|s|1947,eng,The girl who loved Tom Gordon (7),The Girl Who Loved Tom Gordon (1); The girl who loved Tom Gordon (2),7,3
+lkbrg|c|1974,swe,Gökungen (3),Gökungen (7),3,7
+drn|w|1969,ger,Kalte Stille (3),Kalte Stille (7),3,7
+grdm|j|1928,eng,Old filth (3),Old Filth (7),3,7
+cgnt|p|1978,ita,Le otto montagne (3),Le otto montagne (7),3,7
+mlnr|f|1878,hun,A Pál utcai fiúk (1); A Pál-utcai fiúk (2),A Pál-utcai fiúk (7),3,7
+lsr|r|1878,ger,Der Räuber (3),Der Räuber (7),3,7
+grtz|a|1972,eng,Refugee (3),Refugee (7),3,7
+sprks|n|1965,eng,See me (3),See Me (1); See me (6),3,7
+frnt|e|1943,ita,Storia del nuovo cognome (3),Storia del nuovo cognome (7),3,7
+gmbrs|e|1909,eng,The Story of art (1); The story of art (6),The story of art (3),7,3
+cbs|a|1950,ger,Stürmische Zeiten (3),Stürmische Zeiten (7),3,7
+plmn|p|1946,eng,The subtle knife (7),The subtle knife (3),7,3
+ln|d|1942,eng,The temptation of forgiveness (3),Temptation of forgiveness (1); The Temptation of Forgiveness (1); The temptation of forgiveness (5),3,7
+ln|d|1942,eng,Trace elements (3),Trace Elements (1); Trace elements (6),3,7

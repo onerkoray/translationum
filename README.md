@@ -49,6 +49,14 @@ translationum --format unimarc --source BnF --observations --candidates-only P17
 translationum-works p0.jsonl p1.jsonl … --works works.jsonl --metrics metrics.json
 ```
 
+## Across catalogues
+
+The [BnF × DNB join](docs/quality/crosswalk/README.md) finds 13 046 works in
+both catalogues by a person key (surname skeleton, initial, birth year) and
+the original title, from the full DNB dump (40.1 million records, CC0). The
+two catalogues share no identifiers; where both know the author's ISNI, it
+agrees in 96.7 % of joined works.
+
 ## Profile a catalogue sample
 
 Use Rust 1.89 or later. Save a bibliographic export locally and pass its
