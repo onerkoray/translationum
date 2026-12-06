@@ -178,8 +178,10 @@ languages.
 
 The candidate rule `candidate_full_title` adds one more step: a leading
 article of the original language is dropped when the catalogue did not mark
-it as non-sorting (*The Murder on the links* and *Murder on the links*, by
-the same author). It joins 60 more clusters and leaves every manual-link
+it as non-sorting (*O meu pé de laranja lima* and *Meu pé de laranja lima*,
+by the same author). Many rows of the list look identical because the
+catalogue marked the article in some records only; the display drops that
+mark. It joins 60 more clusters and leaves every manual-link
 metric unchanged: none of the linked records differ only by such an article.
 
 All 290 merges of the candidate rule are listed in

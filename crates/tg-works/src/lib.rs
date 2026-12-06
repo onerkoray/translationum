@@ -46,8 +46,8 @@ pub enum Rule {
     /// and "Voïna i mir" (two romanisation systems) agree.
     FoldedFullTitle,
     /// `FoldedFullTitle`, plus a leading article of the original language
-    /// dropped when the catalogue did not mark it as non-sorting ("The
-    /// Murder on the links" and "Murder on the links" agree).
+    /// dropped when the catalogue did not mark it as non-sorting ("O meu pé
+    /// de laranja lima" and "Meu pé de laranja lima" agree).
     CandidateFullTitle,
 }
 
