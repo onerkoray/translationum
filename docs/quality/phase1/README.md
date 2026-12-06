@@ -191,13 +191,16 @@ review is done, so the precision sample under review does not move.
 
 ## Phase 1 status
 
-**Provisional go for BnF translations into French, with the rule as
-published.** The rule is auditable and, on the only reference available,
-agrees at precision 0.98 and same-level recall 0.86; its errors come from
-what 454 names, not from matching. The roadmap's exit criterion (≥ 95 %
-precision on an independently reviewed sample) is **not yet met**: it needs
-a human verdict on [precision-sample.md](bnf/precision-sample.md) and on the
-author listings.
+**Provisional go for BnF translations into French, using the published rule
+at work level.** Part-level results remain available for volume questions.
+The manual-link reference gives precision 0.98 and same-level recall 0.86.
+The AI-assisted [catalogue pre-review](bnf/precision-sample.md) supports 59
+of 60 work groups and 52 of 60 at part level. The roadmap's ≥ 95 % exit
+criterion still requires human adjudication of the sample and author listings.
+
+The [candidate rule review](bnf/candidate-review.md) identifies five
+distinct-work collisions and six cases needing additional evidence. The
+published work rule stays in use.
 
 Not yet solved, in priority order (Phase 2):
 

@@ -1,0 +1,39 @@
+{
+  "schema": "translationum.crosswalk_metrics/1",
+  "rule": "candidate_full_title",
+  "coverage": {
+    "bnf": {
+      "translations": 474106,
+      "with_creator_authority": 434020,
+      "with_person_key": 264974,
+      "with_title_key": 304094,
+      "joinable": 186306,
+      "joined": 28654
+    },
+    "dnb": {
+      "translations": 1009208,
+      "with_creator_authority": 726447,
+      "with_person_key": 510402,
+      "with_title_key": 199399,
+      "joinable": 140170,
+      "joined": 29027
+    }
+  },
+  "bridge_entries": {
+    "bnf": 320866,
+    "dnb": 3392044
+  },
+  "works": {
+    "bnf": 118540,
+    "dnb": 88504
+  },
+  "joined_works": 13046,
+  "shared_authors": 9781,
+  "isni_check": {
+    "joined_works_with_isni_on_both_sides": 3725,
+    "agree": 3601,
+    "conflict": 124
+  },
+  "shared_author_title_agreement": 0.4743,
+  "caveat": "No common reference exists for the two catalogues, so the join is measured by coverage and agreement, not precision; the review sample is for human judgement. Works whose two catalogues give the original title in different forms (a German uniform title on one side) do not join."
+}

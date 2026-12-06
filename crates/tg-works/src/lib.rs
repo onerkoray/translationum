@@ -13,6 +13,8 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::io::BufRead;
 
+pub mod crosswalk;
+
 use anyhow::{Context, Result, bail};
 use serde::{Deserialize, Serialize};
 use tg_marc::{Observation, ObservationKind, usable_language};
