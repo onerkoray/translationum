@@ -32,3 +32,35 @@ jobs:
             --json /tmp/bnf.json --markdown /tmp/bnf.md docs/quality/bulk/bnf/livres-2025/*.json
           diff docs/quality/bulk/bnf/bnf-livres-2025-summary.json /tmp/bnf.json
           diff docs/quality/bulk/bnf/bnf-livres-2025-summary.json web/data/bnf-livres-2025-summary.json
+
+  claims:
+    name: Documented numbers match the data
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: onerkoray/claimtrace
+          ref: 47ce4c04792c39d02032602b83b5294726d92ff3
+          path: .claimtrace-tool
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - name: Build ClaimTrace
+        working-directory: .claimtrace-tool
+        run: npm ci --ignore-scripts --no-audit --no-fund && npm run build
+      - name: Check README and findings against the metrics they quote
+        run: |
+          mkdir -p .claimtrace
+          node .claimtrace-tool/dist/src/cli.js --manifest claimtrace.json \
+            --out-json .claimtrace/report.json --out-html .claimtrace/report.html
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: claimtrace-report
+          path: .claimtrace/
+          if-no-files-found: ignore

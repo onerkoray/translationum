@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "locale": "en-US",
+  "thousands": " ",
+  "decimal": ".",
+  "sources": {
+    "dnb": { "kind": "json", "path": "docs/quality/bulk/dnb/dnb-20261013-summary.json" },
+    "bnf": { "kind": "json", "path": "docs/quality/bulk/bnf/bnf-livres-2025-summary.json" },
+    "phase1": { "kind": "json", "path": "docs/quality/phase1/bnf/metrics.json" },
+    "crosswalk": { "kind": "json", "path": "docs/quality/crosswalk/metrics.json" }
+  },
+  "claims": [
+    { "id": "readme.dnb-records", "document": "README.md", "source": "dnb", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/coverage/all_records/records" } },
+    { "id": "readme.bnf-records", "document": "README.md", "source": "bnf", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/coverage/all_records/records" } },
+    { "id": "readme.dnb-translations", "document": "README.md", "source": "dnb", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/coverage/translations/records" } },
+    { "id": "readme.dnb-translation-share", "document": "README.md", "type": "number",
+      "compute": { "op": "percent", "args": [
+        { "source": "dnb", "selector": { "kind": "pointer", "pointer": "/coverage/translations/records" } },
+        { "source": "dnb", "selector": { "kind": "pointer", "pointer": "/coverage/all_records/records" } } ] },
+      "rule": { "kind": "formatted_number", "fractionDigits": 1 } },
+    { "id": "readme.bnf-translations", "document": "README.md", "source": "bnf", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/coverage/translations/records" } },
+    { "id": "readme.bnf-translation-share", "document": "README.md", "type": "number",
+      "compute": { "op": "percent", "args": [
+        { "source": "bnf", "selector": { "kind": "pointer", "pointer": "/coverage/translations/records" } },
+        { "source": "bnf", "selector": { "kind": "pointer", "pointer": "/coverage/all_records/records" } } ] },
+      "rule": { "kind": "formatted_number", "fractionDigits": 1 } },
+    { "id": "readme.phase1-translations", "document": "README.md", "source": "phase1", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/coverage/translations" } },
+    { "id": "readme.phase1-clusterable-share", "document": "README.md", "type": "number",
+      "compute": { "op": "percent", "args": [
+        { "source": "phase1", "selector": { "kind": "pointer", "pointer": "/coverage/clusterable" } },
+        { "source": "phase1", "selector": { "kind": "pointer", "pointer": "/coverage/translations" } } ] },
+      "rule": { "kind": "formatted_number", "fractionDigits": 0 } },
+    { "id": "readme.phase1-works", "document": "README.md", "source": "phase1", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/works/normalised_full_title/works" } },
+    { "id": "readme.phase1-precision", "document": "README.md", "source": "phase1", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/agreement/10/precision" },
+      "rule": { "kind": "formatted_number", "fractionDigits": 3 } },
+    { "id": "readme.crosswalk-groups", "document": "README.md", "source": "crosswalk", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/joined_works" } },
+    { "id": "readme.crosswalk-isni-agreement", "document": "README.md", "type": "number",
+      "compute": { "op": "percent", "args": [
+        { "source": "crosswalk", "selector": { "kind": "pointer", "pointer": "/isni_check/agree" } },
+        { "source": "crosswalk", "selector": { "kind": "pointer", "pointer": "/isni_check/joined_works_with_isni_on_both_sides" } } ] },
+      "rule": { "kind": "formatted_number", "fractionDigits": 1 } },
+    { "id": "crosswalk.groups", "document": "docs/quality/crosswalk/README.md", "source": "crosswalk", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/joined_works" } },
+    { "id": "crosswalk.bnf-joined", "document": "docs/quality/crosswalk/README.md", "source": "crosswalk", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/coverage/bnf/joined" } },
+    { "id": "crosswalk.dnb-joined", "document": "docs/quality/crosswalk/README.md", "source": "crosswalk", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/coverage/dnb/joined" } }
+  ]
+}
