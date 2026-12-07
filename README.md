@@ -23,8 +23,8 @@ of two national catalogues, not a sample:
 
 | | DNB, all title data | BnF, national bibliography of books |
 |---|---:|---:|
-| records | 40 100 473 | 2 780 793 |
-| coded translations | 794 927 (2.0 %) | 433 736 (15.6 %) |
+| records | <!-- claim:readme.dnb-records -->40 100 473<!-- /claim --> | <!-- claim:readme.bnf-records -->2 780 793<!-- /claim --> |
+| coded translations | <!-- claim:readme.dnb-translations -->794 927<!-- /claim --> (<!-- claim:readme.dnb-translation-share -->2.0<!-- /claim --> %) | <!-- claim:readme.bnf-translations -->433 736<!-- /claim --> (<!-- claim:readme.bnf-translation-share -->15.6<!-- /claim --> %) |
 | translator authority ID on a translation | 28.1 % | 57.7 % |
 | uniform title on a translation candidate | 24.4 % | 5.0 % |
 
@@ -32,15 +32,17 @@ The BnF codes translations and translators; the DNB codes uniform titles and
 almost no translations before 1990. Japanese rose from 0.2 % of coded
 translations into French in the 1960s to 17.3 % in the 2020s. Every number
 links back to the checksummed file it came from; the
-[flows view](web/flows.html) charts them.
+[flows view](web/flows.html) charts them. The figures quoted on this page
+and in the crosswalk findings are bound to the metrics files they come from
+([claimtrace.json](claimtrace.json)), and CI fails if one drifts.
 
 ## From records to works
 
-The Phase 1 [pilot](docs/quality/phase1/README.md) groups the BnF's 474 106
+The Phase 1 [pilot](docs/quality/phase1/README.md) groups the BnF's <!-- claim:readme.phase1-translations -->474 106<!-- /claim -->
 translation records into works with one auditable rule: same author
-authority, same original language, same normalised original title (454 $t).
-64 % of records carry all three; they form 207 195 works. Against the BnF's
-own manually made work links the rule reaches 0.976 pairwise precision; most
+authority, same original language, same normalised original title
+(454 $t). <!-- claim:readme.phase1-clusterable-share -->64<!-- /claim --> % of records carry all three; they form <!-- claim:readme.phase1-works -->207 195<!-- /claim --> works. Against the BnF's
+own manually made work links the rule reaches <!-- claim:readme.phase1-precision -->0.976<!-- /claim --> pairwise precision; most
 disagreements are granularity (the catalogue links a volume to its series,
 or a part to its own work), not matching errors.
 
@@ -51,10 +53,10 @@ translationum-works p0.jsonl p1.jsonl … --works works.jsonl --metrics metrics.
 
 ## Across catalogues
 
-The [BnF × DNB join](docs/quality/crosswalk/README.md) produces 13 046
+The [BnF × DNB join](docs/quality/crosswalk/README.md) produces <!-- claim:readme.crosswalk-groups -->13 046<!-- /claim -->
 candidate work groups using a person key (surname skeleton, initial, birth year)
 and the original title. It uses the full DNB dump (40.1 million records, CC0).
-Where both catalogues record an author's ISNI, it agrees in 96.7 % of groups.
+Where both catalogues record an author's ISNI, it agrees in <!-- claim:readme.crosswalk-isni-agreement -->96.7<!-- /claim --> % of groups.
 The [catalogue review](docs/quality/crosswalk/crosswalk-sample.md) records
 the evidence for the 60 sampled groups.
 

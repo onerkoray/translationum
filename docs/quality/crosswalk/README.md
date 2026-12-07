@@ -1,6 +1,6 @@
 # BnF × DNB: candidate work groups in two catalogues
 
-**13 046 candidate work groups** include 28 654 BnF and 29 027 DNB
+**<!-- claim:crosswalk.groups -->13 046<!-- /claim --> candidate work groups** include <!-- claim:crosswalk.bnf-joined -->28 654<!-- /claim --> BnF and <!-- claim:crosswalk.dnb-joined -->29 027<!-- /claim --> DNB
 translation records join. The two catalogues share no record or authority
 identifiers, so the join runs through a person key and the original title.
 Where both catalogues know the author's ISNI, it agrees in 3 601 of 3 725
