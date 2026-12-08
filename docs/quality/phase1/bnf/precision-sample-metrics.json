@@ -15,6 +15,24 @@
   },
   "phase1_exit_criterion": {
     "minimum_precision_percent": 95,
-    "independent_human_adjudication": "pending"
+    "independent_human_adjudication": "partial"
+  },
+  "owner_adjudication": {
+    "date": "2026-12-08",
+    "clusters": [
+      1,
+      2,
+      11,
+      16,
+      22,
+      24,
+      31,
+      41,
+      45,
+      47
+    ],
+    "adjudicated_clusters": 10,
+    "agrees_with_pre_review": 10,
+    "remaining_clusters": 50
   }
 }
