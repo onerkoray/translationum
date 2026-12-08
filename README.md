@@ -47,8 +47,8 @@ disagreements are granularity (the catalogue links a volume to its series,
 or a part to its own work), not matching errors.
 
 The AI-assisted [catalogue pre-review](docs/quality/phase1/bnf/precision-sample.md) supports
-<!-- claim:readme.phase1-pre-review-work -->98.3<!-- /claim --> % of sampled clusters at work level and
-<!-- claim:readme.phase1-pre-review-part -->86.7<!-- /claim --> % at part level.
+work-level matches in <!-- claim:readme.phase1-pre-review-work -->98.3<!-- /claim --> % of sampled clusters
+and part-level matches in <!-- claim:readme.phase1-pre-review-part -->86.7<!-- /claim --> %.
 Independent human adjudication for the Phase 1 exit criterion is pending.
 
 ```sh
