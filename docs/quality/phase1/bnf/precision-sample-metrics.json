@@ -24,5 +24,13 @@
     "agrees_with_pre_review": 60,
     "remaining_clusters": 0,
     "blind": false
-  }
+  },
+  "author_listings": {
+    "date": "2026-12-09",
+    "works": 225,
+    "split": 0,
+    "merge": 56,
+    "owner_affirmed": true
+  },
+  "phase1_closed": true
 }

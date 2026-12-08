@@ -65,7 +65,7 @@ or a part to its own work), not matching errors.
 The AI-assisted [catalogue pre-review](docs/quality/phase1/bnf/precision-sample.md) supports
 work-level matches in <!-- claim:readme.phase1-pre-review-work -->98.3<!-- /claim --> % of sampled clusters
 and part-level matches in <!-- claim:readme.phase1-pre-review-part -->86.7<!-- /claim --> %.
-The project owner has adjudicated all 60 sampled clusters, in agreement with the pre-review, so the sample meets the ≥ 95 % exit criterion. The author listings still await review.
+The project owner has adjudicated all 60 sampled clusters, in agreement with the pre-review, so the sample meets the ≥ 95 % exit criterion. The owner also reviewed the seven author listings: no row joins two works, and 56 rows repeat a work under another spelling. Phase 1 is closed.
 
 ```sh
 translationum --format unimarc --source BnF --observations --candidates-only P174_0.mrc > p0.jsonl

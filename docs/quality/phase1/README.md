@@ -192,7 +192,7 @@ review is done, so the precision sample under review does not move.
 
 ## Phase 1 status
 
-**Provisional go for BnF translations into French, using the published rule
+**Go for BnF translations into French, using the published rule
 at work level.** Part-level results remain available for volume questions.
 The manual-link reference gives precision 0.98 and same-level recall 0.86.
 The AI-assisted [catalogue pre-review](bnf/precision-sample.md) supports
@@ -201,14 +201,14 @@ and 52 of 60 at part level (<!-- claim:phase1.pre-review-part -->86.7<!-- /claim
 The owner adjudicated all 60 sampled clusters (8 December 2026), all as
 pre-reviewed: the sample meets the roadmap's ≥ 95 % exit criterion at work
 level. The adjudication was informed by the pre-review, not blind. Human
-review of the author listings is still pending before Phase 1 closes.
+review of the author listings followed on 9 December 2026: **Phase 1 is closed.**
 
 The [candidate rule pre-review](bnf/candidate-review.md) records provisional
 verdicts for all 290 proposed merges, with BnF evidence for distinct works
 and unresolved cases. Human adjudication is pending. The published work
 rule stays in use.
 
-### Author listings (pre-review)
+### Author listings
 
 An AI-assisted pre-review of the seven [author listings](bnf/authors/)
 (225 works) read the BnF records behind every row. It found **no row that
@@ -218,8 +218,8 @@ variants (*Vojna i mir* / *Voïna i mir*), typing slips (*Anna Karina*),
 fuller or older title forms (*The tragedy of Hamlet*), English titles
 catalogued as originals, and original-language codes catalogued wrongly. Shakespeare
 alone accounts for 29. These lower recall, not precision, and are what the
-candidate folding rule and uniform titles are meant to fix. Owner decisions
-are pending.
+candidate folding rule and uniform titles are meant to fix. The owner
+affirmed all verdicts on 9 December 2026.
 
 Not yet solved, in priority order (Phase 2):
 
