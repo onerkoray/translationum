@@ -38,6 +38,8 @@
       "rule": { "kind": "formatted_number", "fractionDigits": 0 } },
     { "id": "readme.phase1-works", "document": "README.md", "source": "phase1", "type": "number",
       "selector": { "kind": "pointer", "pointer": "/works/normalised_full_title/works" } },
+    { "id": "readme.explorer-works", "document": "README.md", "source": "phase1", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/works/normalised_full_title/works" } },
     { "id": "readme.phase1-precision", "document": "README.md", "source": "phase1", "type": "number",
       "selector": { "kind": "pointer", "pointer": "/agreement/10/precision" },
       "rule": { "kind": "formatted_number", "fractionDigits": 3 } },

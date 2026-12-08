@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translationum · who translated what</title>
+<meta name="description" content="Search 207,195 works translated and published in France, grouped from 304,101 records of the BnF national bibliography, each linked to its catalogue record.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#">Translationum</a>
+  <p class="lede">Who translated what. <span id="scale">207,195 works</span> published in French translation, grouped from the national bibliography of the Bibliothèque nationale de France. Every line links to the catalogue record it comes from.</p>
+  <form id="search" role="search">
+    <label for="q" class="sr">Search authors and titles</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Author or title: Pamuk, Kafka, Der Prozess, Le procès">
+  </form>
+</header>
+<main id="view" aria-live="polite"></main>
+<footer>
+  <p><strong>Scope.</strong> Phase 1 pilot: translations catalogued by the BnF (<a href="https://www.bnf.fr/fr/conditions-de-reutilisations-des-donnees-de-la-bnf">Licence Ouverte</a>, 2025 cumulative book files), grouped by author authority, original language and normalised original title. Records without an original title or author authority are not grouped and not shown. A reviewed sample of 60 groups found 59 correct at work level. <a href="https://github.com/onerkoray/translationum/blob/main/docs/quality/phase1/README.md">Method and limits</a>.</p>
+  <p>A successor in spirit to UNESCO's <em>Index Translationum</em>, built only from open national-library catalogues. Code: <a href="https://github.com/onerkoray/translationum">Apache-2.0</a>. Derived data: CC BY 4.0, <a href="https://github.com/onerkoray/translationum/blob/main/DATA-LICENSE.md">attribution</a>. Nothing is tracked on this page.</p>
+</footer>
+<script src="app.js" type="module"></script>
+</body>
+</html>

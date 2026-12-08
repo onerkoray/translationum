@@ -6,6 +6,22 @@ Translationum is a research project for tracing published translations across
 national-library catalogues. It aims to link works, editions, translators,
 and languages to the catalogue records that support each relationship.
 
+The model is the *Index Translationum*, the register of published translations
+that the League of Nations' International Institute of Intellectual
+Co-operation began in 1932. UNESCO took it over after 1946 and computerised it
+in 1979. Translationum asks what such a register looks like when it is rebuilt
+from open national-library catalogues, with every statement traceable to the
+record it came from.
+
+**Search it:** the [public explorer](https://korayoner.dev/translationum/) holds
+the Phase 1 pilot: <!-- claim:readme.explorer-works -->207 195<!-- /claim --> works in French translation from the BnF national
+bibliography, with translator, year and publisher for each edition and a link
+to its catalogue record. It is a static site built by
+[`scripts/site-data.py`](scripts/site-data.py) from the pinned dumps; the same
+inputs rebuild it byte for byte. The same records are in
+[`datasets/phase1-bnf-translations.csv.gz`](datasets/README.md), one row per
+catalogue record.
+
 **Status** · Research preview. The Rust CLI measures field
 coverage in bibliographic MARC21 XML and BnF UNIMARC MarcXchange files. It
 accepts SRU XML responses and gzip-compressed files. A work review command now
