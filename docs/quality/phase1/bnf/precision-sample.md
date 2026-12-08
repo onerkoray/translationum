@@ -6,7 +6,7 @@
 
 ## Owner decisions to date
 
-The project owner affirmed both verdicts for clusters 1 and 2 during the review, and on 8 December 2026 for the eight clusters the pre-review flagged. The other 50 clusters keep their AI-assisted verdicts and have not yet been adjudicated by a person.
+The project owner affirmed both verdicts for clusters 1 and 2 during the review, and on 8 December 2026 for the other 58: first the eight clusters the pre-review flagged, then the remaining 50. Every sampled cluster now has the owner's verdict. The owner saw the AI-assisted pre-review and the MARC evidence; the adjudication is a person's decision, not a blind second review.
 
 | Cluster | Work | Part |
 |---|---|---|
@@ -20,6 +20,13 @@ The project owner affirmed both verdicts for clusters 1 and 2 during the review,
 | 41. *My Little Pony* | `ok` | `wrong: 1` |
 | 45. *Isekai de slow life wo: ganbou* | `ok` | `wrong: 5` |
 | 47. *All das Vergangene* | `ok` | `wrong: 1` |
+
+| The other 50 clusters (3–10, 12–15, 17–21, 23, 25–30, 32–40, 42–44, 46, 48–60) | `ok` | `ok` |
+
+Of those 50, ten carry different French titles and were checked record by
+record against MARC 200, 300, 454 and 461: retitled editions (12, 20, 56),
+separate translations of one original (6, 54), and editions that contain the
+complete target work alongside other works (5, 10, 27, 40, 53).
 
 Cluster 24 was the one judgement call: the English book is a posthumous
 collection of an unfinished novel and separate stories, and the owner kept

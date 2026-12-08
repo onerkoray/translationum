@@ -15,24 +15,14 @@
   },
   "phase1_exit_criterion": {
     "minimum_precision_percent": 95,
-    "independent_human_adjudication": "partial"
+    "independent_human_adjudication": "owner_adjudicated",
+    "sample_meets_criterion": true
   },
   "owner_adjudication": {
     "date": "2026-12-08",
-    "clusters": [
-      1,
-      2,
-      11,
-      16,
-      22,
-      24,
-      31,
-      41,
-      45,
-      47
-    ],
-    "adjudicated_clusters": 10,
-    "agrees_with_pre_review": 10,
-    "remaining_clusters": 50
+    "adjudicated_clusters": 60,
+    "agrees_with_pre_review": 60,
+    "remaining_clusters": 0,
+    "blind": false
   }
 }
