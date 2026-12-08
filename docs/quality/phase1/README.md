@@ -198,8 +198,10 @@ The manual-link reference gives precision 0.98 and same-level recall 0.86.
 The AI-assisted [catalogue pre-review](bnf/precision-sample.md) supports
 59 of 60 clusters at work level (<!-- claim:phase1.pre-review-work -->98.3<!-- /claim --> %)
 and 52 of 60 at part level (<!-- claim:phase1.pre-review-part -->86.7<!-- /claim --> %).
-Independent human adjudication of the sample and author listings remains
-pending for the roadmap's ≥ 95 % exit criterion.
+The owner has adjudicated the eight flagged clusters and clusters 1 and 2
+(8 December 2026), all as pre-reviewed. Human adjudication of the remaining
+50 clusters and the author listings is still pending for the roadmap's
+≥ 95 % exit criterion.
 
 The [candidate rule pre-review](bnf/candidate-review.md) records provisional
 verdicts for all 290 proposed merges, with BnF evidence for distinct works

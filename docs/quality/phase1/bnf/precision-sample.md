@@ -6,12 +6,26 @@
 
 ## Owner decisions to date
 
-The project owner affirmed both verdicts for clusters 1 and 2 during the review.
+The project owner affirmed both verdicts for clusters 1 and 2 during the review, and on 8 December 2026 for the eight clusters the pre-review flagged. The other 50 clusters keep their AI-assisted verdicts and have not yet been adjudicated by a person.
 
 | Cluster | Work | Part |
 |---|---|---|
 | 1. *Europe’s Last Summer* | `ok` | `ok` |
 | 2. *My Summer with George* | `ok` | `ok` |
+| 11. *It's just a dream: right?!* | `ok` | `wrong: 2` |
+| 16. *Mouichido, nandodemo* | `ok` | `wrong: 1` |
+| 22. *The Complete Western Stories of Elmore Leonard* | `ok` | `wrong: 1` |
+| 24. *The People and Uncollected Stories* | `wrong: 1` | `wrong: 1` |
+| 31. *Shitsurakuen* | `ok` | `wrong: 5` |
+| 41. *My Little Pony* | `ok` | `wrong: 1` |
+| 45. *Isekai de slow life wo: ganbou* | `ok` | `wrong: 5` |
+| 47. *All das Vergangene* | `ok` | `wrong: 1` |
+
+Cluster 24 was the one judgement call: the English book is a posthumous
+collection of an unfinished novel and separate stories, and the owner kept
+the novel and the stories as different original works. Reading them as parts
+of one publication would raise work-level precision to 60/60; either way it
+stays above the 95 % criterion.
 
 ## 1. Europe's last summer : who started the Great war in 1914 ? (eng, author 12741102, 2 records)
 

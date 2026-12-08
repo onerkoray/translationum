@@ -16,7 +16,7 @@ The [edition-link audit](docs/quality/edition-audit/README.md) measured 90.1% ta
 
 **Cross-catalogue join has run.** It produced 13 046 candidate groups using a person key and the original title. The ISNI agrees in 96.7 % of groups with an identifier on both sides. An AI-assisted catalogue pre-review supports the work match in all 60 sampled groups. The DNB's original title coverage limits the join to eligible titles. [Findings](docs/quality/crosswalk/README.md)
 
-**Phase 1 pilot has run** ([findings](docs/quality/phase1/README.md)): 474 106 BnF translation records grouped into 207 195 works by author authority + original language + normalised 454 $t; 0.976 precision and 0.863 same-level recall against the BnF's manual work links. The ≥ 95 % exit criterion waits on human review of the published sample.
+**Phase 1 pilot has run** ([findings](docs/quality/phase1/README.md)): 474 106 BnF translation records grouped into 207 195 works by author authority + original language + normalised 454 $t; 0.976 precision and 0.863 same-level recall against the BnF's manual work links. The ≥ 95 % exit criterion waits on human review of the published sample: the owner has adjudicated the 8 flagged clusters and 2 others; 50 remain.
 
 **Phase 0 bulk profiles are done** ([findings](docs/quality/bulk/README.md)): all 40.1 million DNB title records (dump of 2026-10-13) and the 2.78 million records of the BnF national bibliography of books (file of 2026-01-14), each traced to a SHA-256. Decision: BnF go from 1970; DNB go from 1990 as the Phase 2 source. Independent editorial validation remains open.
 
