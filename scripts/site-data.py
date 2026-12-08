@@ -57,14 +57,14 @@ for f in sorted(glob.glob(os.path.join(args.dumps, '*.UTF8'))):
                 for c, x in subs(v):
                     if c == 'c' and not r['pub']: r['pub'] = x
                     if c == 'd' and not r['year']: r['year'] = year(x)
-            elif t in ('700', '701', '702'):
+            elif t in ('700', '701', '702', '710', '711'):
                 s = dict(); roles = []
                 for c, x in subs(v):
                     if c == '4': roles.append(x)
                     elif c not in s: s[c] = x
                 name = ', '.join(p for p in (s.get('a'), s.get('b')) if p)
                 person = {'name': name, 'id': s.get('3')}
-                if t in ('700', '701') and not roles or '070' in roles: r['authors'].append(person)
+                if t in ('700', '701', '710', '711') and not roles or '070' in roles: r['authors'].append(person)
                 if '730' in roles: r['translators'].append(person)
         recs[rid] = r; n += 1
     print(f, n, file=sys.stderr, flush=True)
@@ -165,6 +165,59 @@ for cid in sorted(creators):
                          ' | '.join(ids_), ' | '.join(p[1:] if p.startswith('~') else (persons.get(p) or '') for p in tr), lang or ''])
 with open(args.csv, 'wb') as raw, gzip.GzipFile(filename='', fileobj=raw, mode='wb', compresslevel=9, mtime=0) as gz:
     gz.write(buf.getvalue().encode('utf8'))
+# ---- aggregates for the home, translator and language pages ----
+os.makedirs(f'{OUT}/t'); os.makedirs(f'{OUT}/l')
+years = collections.Counter()
+lang_years = collections.defaultdict(collections.Counter)
+lang_works = collections.defaultdict(list)       # code -> [records, translators, cid, i]
+lang_authors = collections.defaultdict(collections.Counter)
+tr_items = collections.defaultdict(list)          # tid -> [cid, i, years...]
+tr_records = collections.Counter()
+top_works = []
+author_records = collections.Counter()
+for cid, works in creators.items():
+    for i, w in enumerate(works):
+        n = len(w['r']); author_records[cid] += n
+        lang_authors[w['l']][cid] += n
+        lang_works[w['l']].append((n, w['n'], cid, i))
+        top_works.append((w['n'], n, cid, i))
+        per_tr = collections.defaultdict(list)
+        for row in w['r']:
+            y = row[2]
+            if y and 1900 <= y <= 2026:
+                years[y] += 1; lang_years[w['l']][y] += 1
+            for t in row[5]:
+                if not t.startswith('~'):
+                    per_tr[t].append(y or 0); tr_records[t] += 1
+        for t, ys in per_tr.items():
+            tr_items[t].append([cid, i, sorted(ys)])
+def wref(cid, i):
+    w = buckets[shard(cid)][cid]['works'][i]
+    return [cid, i, w['t'], buckets[shard(cid)][cid]['name'], w['l'], len(w['r']), w['n']]
+top_works.sort(key=lambda x: (-x[0], -x[1], x[2], x[3]))
+home = {
+    'years': sorted(years.items()),
+    'languages': [[code, sum(1 for _ in lang_works[code]), sum(c for c in lang_authors[code].values())]
+                  for code, _ in stats['languages'].most_common(30)],
+    'works': [wref(c, i) for _, _, c, i in top_works[:40]],
+    'translators': [[t, persons.get(t), n, len(tr_items[t])] for t, n in sorted(tr_records.items(), key=lambda x: (-x[1], x[0]))[:40]],
+    'authors': [[c, buckets[shard(c)][c]['name'], n] for c, n in sorted(author_records.items(), key=lambda x: (-x[1], x[0]))[:40]],
+}
+dump_gz(f'{OUT}/home.json.gz', home)
+tbuckets = collections.defaultdict(dict)
+for t in sorted(tr_items):
+    items = sorted(tr_items[t], key=lambda x: (min(x[2]) or 9999, x[0], x[1]))
+    tbuckets[shard(t)][t] = {'name': persons.get(t), 'items': [[c, i, ys] + wref(c, i)[2:5] for c, i, ys in items]}
+for b, content in tbuckets.items():
+    dump_gz(f'{OUT}/t/{b:03d}.json.gz', content)
+for code in sorted(lang_works):
+    ws = sorted(lang_works[code], key=lambda x: (-x[0], -x[1], x[2], x[3]))[:60]
+    dump_gz(f'{OUT}/l/{code}.json.gz', {
+        'years': sorted(lang_years[code].items()),
+        'works': [wref(c, i) for _, _, c, i in ws],
+        'authors': [[c, buckets[shard(c)][c]['name'], n] for c, n in sorted(lang_authors[code].items(), key=lambda x: (-x[1], x[0]))[:40]],
+        'count': len(lang_works[code]),
+    })
 stats['languages'] = dict(stats['languages'].most_common())
 json.dump({'shards': SHARDS, **stats}, open(f'{OUT}/meta.json', 'w'), ensure_ascii=False, indent=1)
 print({k: v for k, v in stats.items() if k != 'languages'}, len(index), len(persons))
