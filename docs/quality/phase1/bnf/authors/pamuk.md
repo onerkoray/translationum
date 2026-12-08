@@ -2,7 +2,7 @@
 
 Rule: `NormalisedFullTitle`. 18 works from 31 translation records. A reviewer marks each row **ok**, **split** (two works merged) or **merge with #n** (one work split).
 
-> AI-assisted pre-review, 8 December 2026, from the BnF records of every row (MARC 101, 200, 300, 454). The verdict column holds the pre-review; owner decisions are pending.
+> AI-assisted pre-review, 8 December 2026, from the BnF records of every row (MARC 101, 200, 300, 454). The project owner affirmed every verdict on 9 December 2026.
 
 | # | Original title | Lang. | Records | Target languages | Translators | Parts | Work links (500 $3) | Verdict |
 |---|---|---|---|---|---|---|---|---|
