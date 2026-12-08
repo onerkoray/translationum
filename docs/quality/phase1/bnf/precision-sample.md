@@ -4,6 +4,15 @@
 
 > Catalogue pre-review, 6 December 2026. AI-assisted verdicts use the live BnF MARC records for all 159 entries. They are available for human adjudication. At work level a record may contain additional works alongside the complete target work; a translated section and an omnibus have different scope at part level. For mixed parts the largest set of records for a single part is retained.
 
+## Owner decisions to date
+
+The project owner affirmed both verdicts for clusters 1 and 2 during the review.
+
+| Cluster | Work | Part |
+|---|---|---|
+| 1. *Europe’s Last Summer* | `ok` | `ok` |
+| 2. *My Summer with George* | `ok` | `ok` |
+
 ## 1. Europe's last summer : who started the Great war in 1914 ? (eng, author 12741102, 2 records)
 
 | Record | Catalogued original title | Volume or part (454 $h) | French title | Target |
@@ -709,3 +718,26 @@ Verdict, part: ok
 - **12.** All six editions of *Throne of glass* are volume 1 in the BnF 461 field, despite changes in the French titles and series names.
 - **24.** The source label is the title of a posthumous collection. *Le peuple élu* translates the unfinished novel, while *Pluie de printemps* translates short stories. Retain the two as separate originals. [Bernard Malamud Papers, University of Texas](https://research.hrc.utexas.edu/fasearch/findingAid.cfm?eadid=00217)
 - **47.** *Porteurs d’eau* is the first part. The newer BnF record includes all three parts of *Ces temps-là*. [BnF record FRBNF47600337](https://catalogue.bnf.fr/ark:/12148/cb47600337n)
+
+## Targeted catalogue recheck
+
+The eight clusters flagged in the preliminary review contain 25 records. An
+AI-assisted recheck retrieved all 25 from the BnF catalogue and compared the
+original title and part (`454 $t`, `454 $h`), the translation title (`200`),
+and the set and volume (`461`). For the two clusters without an original
+part number, publication descriptions identified the contents.
+
+| Cluster | Work | Part | Evidence |
+|---|---|---|---|
+| 11. *It's just a dream: right?!* | `ok` | `wrong: 2` | The original and translated records both identify three distinct volumes. [1](https://catalogue.bnf.fr/ark:/12148/cb47432365n), [2](https://catalogue.bnf.fr/ark:/12148/cb47474427p), [3](https://catalogue.bnf.fr/ark:/12148/cb475911836). |
+| 16. *Mouichido, nandodemo* | `ok` | `wrong: 1` | Both entries are for *Une nouvelle chance*. The original and translated parts are numbered 1 and 2. [1](https://catalogue.bnf.fr/ark:/12148/cb45320240w), [2](https://catalogue.bnf.fr/ark:/12148/cb45388471w). |
+| 22. *The Complete Western Stories of Elmore Leonard* | `ok` | `wrong: 1` | *Médecine apache* is part I and *L'homme au bras de fer* is part III of the same collection. [I](https://catalogue.bnf.fr/ark:/12148/cb41216649m), [III](https://catalogue.bnf.fr/ark:/12148/cb42091843b). |
+| 24. *The People and Uncollected Stories* | `wrong: 1` | `wrong: 1` | The English edition assembles Malamud's unfinished novel and short stories. The French records share the English collection title, while *Le peuple élu* translates the novel and *Pluie de printemps* contains short stories. [Novel](https://catalogue.bnf.fr/ark:/12148/cb355143049), [stories](https://catalogue.bnf.fr/ark:/12148/cb35514270t), [Strasbourg catalogue](https://www.mediatheques.strasbourg.eu/doc/IGUANA_2/89519/pluie-de-printemps-nouvelles-bernard-malamud), [Library of Congress finding aid](https://tile.loc.gov/storage-services/service/gdc/gdcfindingaidpdfs/ms005011/ms005011.pdf#page=5). |
+| 31. *Shitsurakuen* | `ok` | `wrong: 5` | Original and translated volume fields distinguish the six numbered parts. [1](https://catalogue.bnf.fr/ark:/12148/cb42718260h), [2](https://catalogue.bnf.fr/ark:/12148/cb42718267x), [3](https://catalogue.bnf.fr/ark:/12148/cb42718272h), [4](https://catalogue.bnf.fr/ark:/12148/cb42779082r), [5](https://catalogue.bnf.fr/ark:/12148/cb42788353z), [6](https://catalogue.bnf.fr/ark:/12148/cb43545024s). |
+| 41. *My Little Pony* | `ok` | `wrong: 1` | The English source volumes are 1 and 3. The French set numbers are 1 and 4, so the original part numbers preserve the distinction across editions. [Original vol. 1](https://catalogue.bnf.fr/ark:/12148/cb44231546x), [original vol. 3](https://catalogue.bnf.fr/ark:/12148/cb44231582s). |
+| 45. *Isekai de slow life wo: ganbou* | `ok` | `wrong: 5` | The six sampled records correspond to distinct source volumes. [1](https://catalogue.bnf.fr/ark:/12148/cb473531589), [2](https://catalogue.bnf.fr/ark:/12148/cb47353785v), [4](https://catalogue.bnf.fr/ark:/12148/cb47401616d), [5](https://catalogue.bnf.fr/ark:/12148/cb475699811), [6](https://catalogue.bnf.fr/ark:/12148/cb47630892s), [7](https://catalogue.bnf.fr/ark:/12148/cb48585148k). |
+| 47. *All das Vergangene* | `ok` | `wrong: 1` | *Porteurs d’eau* covers the first part. The Calmann-Lévy edition of *Ces temps-là* contains all three parts. [First part](https://catalogue.bnf.fr/ark:/12148/cb345798118), [collected edition](https://catalogue.bnf.fr/ark:/12148/cb47600337n), [publisher](https://www.calmann-levy.fr/livre/ces-temps-la-oeuvres-autobiographiques-9782702189672/). |
+
+The AI-assisted sample results are 59/60 at work level (98.3%) and 52/60
+at part level (86.7%). The Phase 1 exit criterion still requires independent
+human adjudication of the sample and author listings.
