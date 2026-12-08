@@ -1,11 +1,39 @@
 # Candidate rule: merged titles
 
-290 clusters join titles that the published rule keeps apart, by romanisation folding (non-Latin originals) or by dropping an unmarked leading article. A reviewer marks each **ok** (one original) or **wrong**.
+**Review status: AI-assisted pre-review for human adjudication.**
+Human decisions are pending.
+
+The candidate joins 290 clusters through romanisation folding or removal
+of an unmarked leading article. This review checks original-work identity.
+Different volumes or excerpts may share the same original work. A separately
+created adaptation can have its own work identity.
+
+| Provisional verdict | Clusters | Meaning |
+|---|---:|---|
+| `ok` | 270 | The available evidence supports one original work. |
+| `wrong` | 12 | The cluster contains records for distinct works. |
+| `unresolved` | 8 | Source edition, adaptation, or selection needs adjudication. |
+
+The review recovered 1,571 associated records for the 290 rows from the
+[BnF 2025 book snapshot](../../bulk/bnf/livres-2025/). All 28 source files
+matched their recorded SHA-256 digests, and the recovered groups reproduced
+the original table. The [BnF catalogue](https://catalogue.bnf.fr/) supplemented
+the snapshot with live records and work authorities. The review compares the
+published title and credits (200), original title and part (454), series
+and position (461), contents and notes where available, and the catalogue's
+work links (500). The original-title column retains the display from the
+candidate run. For example, rows 253 and 260 each show one printed title
+because removing the article's non-sorting markers makes different keys
+look identical. Their catalogue records reveal the collision.
+
+The [published work rule](../README.md#rule) stays in use. The distinct
+[precision sample](precision-sample.md) and the Phase 1 exit criterion remain
+pending independent human adjudication.
 
 | # | Key (author \| language \| title key) | Catalogued titles (records) | Verdict |
 |---|---|---|---|
 | 1 | 13556616 \| jpn \| rn knsn | Rurouni Kenshin (6); Rurōni Kenshin (45) | ok |
-| 2 | 11907688 \| grc \| ds | Odussea (1); Odusseia (1); Odyssea (44); The Odyssey (1) | ok |
+| 2 | 11907688 \| grc \| ds | Odussea (1); Odusseia (1); Odyssea (44); The Odyssey (1) | wrong |
 | 3 | 14620304 \| jpn \| knk n gs | Konjiki no gash !! (3); Konjiki no gāsshu (30) | ok |
 | 4 | 16699300 \| jpn \| s n nm | Sousei no onmyouji (8); Sōsei no onmyōji (25) | ok |
 | 5 | 16626900 \| jpn \| tr mc n ndx | Toaru majutsu no index (14); Toaru majyutsu no index (16) | ok |
@@ -16,7 +44,7 @@
 | 10 | 15061663 \| jpn \| k k hms | Kyo, koi wo hajimemasu (6); Kyou koi wo hajimemasu (16) | ok |
 | 11 | 15559206 \| jpn \| kn s sgtr | Kanojo wa uso o aishisugiteru (7); Kanojo wa uso wo aishisugiteru (15) | ok |
 | 12 | 15784337 \| jpn \| mn tnt ngm nr | Majin tantei nougami neuro (1); Majin tantei nōgami neuro (21) | ok |
-| 13 | 15791633 \| jpn \| szm hrh n c | Suzumiya Haruhi no yuutsu (9); Suzumiya Haruhi no yūtsu (12) | ok |
+| 13 | 15791633 \| jpn \| szm hrh n c | Suzumiya Haruhi no yuutsu (9); Suzumiya Haruhi no yūtsu (12) | wrong |
 | 14 | 17067120 \| jpn \| bkts bnk g dkn | Bokutachi wa benkyou ga dekinai (20); Bokutachi wa benkyou ga deknai (1) | ok |
 | 15 | 11920081 \| grc \| vt prl | Vita parallelae (1); Vitae parallelae (19) | ok |
 | 16 | 17030018 \| jpn \| cm sn cms ds | Comi-san wa comyushou desu (2); Comi-san wa, comyusho desu (15); Comi-san wa, comyushou desu (3) | ok |
@@ -51,7 +79,7 @@
 | 45 | 11891261 \| fre \| mont saint michel | Le Mont Saint-Michel (4); Le Mont-Saint-Michel (4) | unresolved |
 | 46 | 11900477 \| rus \| brt krmzv | Brat'ia Karamazovy (2); Brat'â Karamazovy (5); Bratʹâ Karamazovy (1) | ok |
 | 47 | 11907378 \| grc \| hstr | Historiae (7); Historiai (1) | ok |
-| 48 | 11913283 \| eng \| sea wolf | The Sea wolf (3); The Sea-wolf (1); The sea wolf (3); The sea-wolf (1) | ok |
+| 48 | 11913283 \| eng \| sea wolf | The Sea wolf (3); The Sea-wolf (1); The sea wolf (3); The sea-wolf (1) | unresolved |
 | 49 | 11918148 \| per \| rb t | Roba ̀īyāt (1); Roba´iyyāt (1); Robā īyāt (4); Robā' īyāt (1); Robā:':īyāt (1) | unresolved |
 | 50 | 12523809 \| jpn \| hrkn ms | Harukana machi-e (7); Harukana machie (1) | ok |
 | 51 | 15848299 \| jpn \| k n nkmr sn | Kyo no Nekomura-san (5); Kyou no Nekomura-san (2); Kyō no Nekomura-san (1) | ok |
@@ -76,7 +104,7 @@
 | 70 | 15756059 \| jpn \| k hr sk d sf n nt | JK Haru wa isekai de shoufu ni natta (4); JK Haru wa isekai de shôfu ni natta (2) | ok |
 | 71 | 16720065 \| jpn \| kr n kn n lc crcs t sk gm | Joker no kuni no Alice : circus to usotsuki game (3); Koker no kuni no Alice : circus to usotsuki game (3) | ok |
 | 72 | 11889086 \| grc \| lstrt | Lysistrata (4); Lysistrátī (1) | ok |
-| 73 | 11905286 \| rus \| mrtv ds | Mertvye douchi (2); Mërtvye duši (3) | ok |
+| 73 | 11905286 \| rus \| mrtv ds | Mertvye douchi (2); Mërtvye duši (3) | wrong |
 | 74 | 11908249 \| jpn \| r | Riôjû (1); Ryoju (1); Ryôjû (3) | ok |
 | 75 | 11919336 \| rus \| tn tpk | Tayojny toupik (1); Taëǰnyj tupik (4) | ok |
 | 76 | 12007375 \| rus \| pkv dm | Pikovaia dama (1); Pikovaja dama (1); Pikovaâ dama (3) | ok |
@@ -96,7 +124,7 @@
 | 90 | 11912439 \| rus \| gsdrstv rvlc | Gosoudarstvo i revoloutsiia (1); Gosudarstvo i Revolûcia (3) | ok |
 | 91 | 11914217 \| rus \| sm vrmn | Choum vremeni (2); Šum vremeni (2) | ok |
 | 92 | 11918148 \| per \| rbt | Al-Rubāʿiyyāẗ (1); Robâïât (2); Robāʿiyāt (1) | unresolved |
-| 93 | 11920019 \| grc \| lcbds | Alcibiades (2); Alcibiades I (2) | unresolved |
+| 93 | 11920019 \| grc \| lcbds | Alcibiades (2); Alcibiades I (2) | ok |
 | 94 | 11920019 \| grc \| ls | Laches (1); Lusis (2); Lysis (1) | wrong |
 | 95 | 11928596 \| rus \| vrn rsln | Vernyi Ruslan (2); Vernyĭ Rouslan (2) | ok |
 | 96 | 11997811 \| rus \| mrf | Morfij (2); Morphij (2) | ok |
@@ -117,14 +145,14 @@
 | 111 | 11900477 \| rus \| bl nc | Belye noc̆i (2); Belye notchi (1) | ok |
 | 112 | 11900477 \| rus \| dvnk | Dvojnik (2); Dvoïnik (1) | ok |
 | 113 | 11900477 \| rus \| krtk | Krotkaâ (1); Krotkaïa (2) | ok |
-| 114 | 11905286 \| rus \| ns | Die Nase (1); Nos (2) | ok |
+| 114 | 11905286 \| rus \| ns | Die Nase (1); Nos (2) | wrong |
 | 115 | 11905412 \| rus \| dcnk | Datchniki (1); Dačniki (2) | ok |
 | 116 | 11905412 \| rus \| mt | Mat' (1); Matʹ (2) | ok |
 | 117 | 11908154 \| nor \| dukkehjem | Et Dukkehjem (2); Et dukkehjem (1) | ok |
 | 118 | 11912573 \| rus \| gr nsg vrmn | Geroj našego vremeni (1); Geroï nachego vremeni (1); Geroǐ nachego vremeni (1) | ok |
 | 119 | 11916285 \| jpn \| kmn n khk | Kamen no kokuhaku (2); Kamon no Kokuhaku (1) | ok |
 | 120 | 11918546 \| gre \| fns | I Phonissa (1); ′Ē fonissa (2) | ok |
-| 121 | 11920094 \| eng \| narrative of arthur gordon pym of nantucket | The Narrative of Arthur Gordon Pym of Nantucket (1); The narrative of Arthur Gordon Pym of Nantucket (2) | ok |
+| 121 | 11920094 \| eng \| narrative of arthur gordon pym of nantucket | The Narrative of Arthur Gordon Pym of Nantucket (1); The narrative of Arthur Gordon Pym of Nantucket (2) | wrong |
 | 122 | 11921765 \| gre \| ps n | 'Ē papissa Iōnna (2); I papissa Ioanna (1) | ok |
 | 123 | 11921944 \| ger \| moderne denkmalkultus | Der Moderne Denkmalkultus (2); Der moderne Denkmalkultus (1) | ok |
 | 124 | 11924469 \| rus \| m zn v hrst | Moia jizn' vo Khriste (1); Moya jyzne vo Hriste (1); Moâ žizn′ vo Hriste (1) | ok |
@@ -132,7 +160,7 @@
 | 126 | 11925151 \| grc \| trsn | Trachiniae (2); Trachiniai (1) | ok |
 | 127 | 11929586 \| rus \| nvdn | Navodnenie (1); Navodniénié (1); Navodnénié (1) | ok |
 | 128 | 11929698 \| rus \| svtl bds | Svetloe boudouchtchee (2); Svetloe buduŝee (1) | ok |
-| 129 | 11992003 \| grc \| pt | Puthia (1); Pythia (2) | unresolved |
+| 129 | 11992003 \| grc \| pt | Puthia (1); Pythia (2) | ok |
 | 130 | 11997811 \| rus \| dvld | Dâvolâda (1); Dʹâvoliada (2) | ok |
 | 131 | 11997811 \| rus \| sbc srdc | Sobatch'e serdtse (1); Sobač'e serdce (2) | ok |
 | 132 | 11997811 \| rus \| trl n rmn | Teatral'nyj roman (2); Teatral'nyĭ roman (1) | ok |
@@ -157,10 +185,10 @@
 | 151 | 11891122 \| rus \| ktk ltv | Kotik Letaev (1); Kotikʺ Letaevʺ (1) | ok |
 | 152 | 11894428 \| ger \| erzahlungen der chassidim | Die Erzählungen der Chassidim (2) | ok |
 | 153 | 11896857 \| rus \| tn | Ten (1); Tenʹ (1) | ok |
-| 154 | 11900477 \| rus \| sl stpnckv g btl | Selo Stepančikovo i ego obitateli (1); Seló Stepantchikovo i ego obitateli (1) | ok |
+| 154 | 11900477 \| rus \| sl stpnckv g btl | Selo Stepančikovo i ego obitateli (1); Seló Stepantchikovo i ego obitateli (1) | unresolved |
 | 155 | 11901572 \| rus \| tmnst ndrmd | Tumannosti Andromedy (1); Tumannostʹ Andromedy (1) | ok |
 | 156 | 11904022 \| per \| l mn | Leili-o Majnûn (1); Leilo-o Majnûn (1) | ok |
-| 157 | 11904478 \| ara \| km l sdt | Kīmyāʾ al-saʿādaẗ (1); Kīmīyāʾ al-saʿādaẗ (1) | ok |
+| 157 | 11904478 \| ara \| km l sdt | Kīmyāʾ al-saʿādaẗ (1); Kīmīyāʾ al-saʿādaẗ (1) | unresolved |
 | 158 | 11905412 \| rus \| spvd | Ispoved' (1); Ispovedʹ (1) | ok |
 | 159 | 11907188 \| rus \| tp vlst crk svk str t 1917 d nsh dn | Outopiia ou vlasti : otcherki sovetskoĭ istorii ot 1917 do nachikh dneĭ (1); Utopiâ u vlasti : očerki sovetskoj istorii ot 1917 do naših dnej (1) | ok |
 | 160 | 11908188 \| rus \| dvndct stl v | Dvenadcat′ stul′ev (1); Dvenadtsat' stoul'ev (1) | ok |
@@ -229,7 +257,7 @@
 | 223 | 13330058 \| rus \| plc | Palatch (1); Palač (1) | ok |
 | 224 | 13332494 \| jpn \| skr n hn skr | Sakura no hana sakukoro (1); Sakura no hanano sakukoro (1) | ok |
 | 225 | 13498856 \| rus \| pvst str | Povest o sestre (1); Povestʹ o sestre (1) | ok |
-| 226 | 13548085 \| jpn \| kr skr tst n zn | Ikara chikara toshite no zen (1); Ikira chikara toshite no zen (1) | ok |
+| 226 | 13548085 \| jpn \| kr skr tst n zn | Ikara chikara toshite no zen (1); Ikira chikara toshite no zen (1) | unresolved |
 | 227 | 13760608 \| bul \| dlc t tld | Daletch ot Toledo (1); Daleč ot Toledo (1) | ok |
 | 228 | 13760608 \| bul \| ptkn skv | Petoknijie Isaakova (1); Petoknijié Isaakovo (1) | ok |
 | 229 | 13760608 \| bul \| sbgm sngh | Sbogom Changhaï (1); Sbogom Shanghai (1) | ok |
@@ -256,14 +284,14 @@
 | 250 | 18043080 \| jpn \| pngkng tbl tns mnstr | Pingkong : table tenis monster (1); Pingkong : table tennis monster (1) | ok |
 | 251 | 18074590 \| jpn \| mkb n k | Mokuyōbi ni wa kokoa o (1); Mokuyōbi ni wa kokoa wo (1) | ok |
 | 252 | 11888761 \| eng \| shield of time | The shield of time (1) | ok |
-| 253 | 11906961 \| ger \| war der hirbel | Das war der Hirbel (1) | ok |
+| 253 | 11906961 \| ger \| war der hirbel | Das war der Hirbel (1) | wrong |
 | 254 | 11914260 \| eng \| dictionary of imaginary places | The dictionary of imaginary places (1) | ok |
 | 255 | 11923975 \| dut \| christusontmoeting als sacrament van de godsontmoeting | De Christusontmoeting als sacrament van de Godsontmoeting (1) | ok |
 | 256 | 11926766 \| ger \| jugend in deutschland | Eine Jugend in Deutschland (1) | ok |
 | 257 | 11990650 \| eng \| state of denmark | A State of Denmark (1) | ok |
 | 258 | 12052334 \| eng \| silver swan | The silver swan (1) | ok |
 | 259 | 12093851 \| eng \| tantric path of purification | The tantric path of purification (1) | ok |
-| 260 | 12115199 \| dan \| som hodder | En som Hodder (1) | ok |
+| 260 | 12115199 \| dan \| som hodder | En som Hodder (1) | wrong |
 | 261 | 12116993 \| ara \| ft l mbn f dhkr ml mn sr l dn | Al-fath al-mubîn fî dhikr jumla min asrâr al-dîn (1) | ok |
 | 262 | 12164232 \| eng \| history of the arab peoples | A history of the Arab peoples (1) | ok |
 | 263 | 12232350 \| dut \| beeldentaal van de dierenriem | De beeldentaal van de dierenriem (1) | ok |
@@ -295,16 +323,81 @@
 | 289 | 17798135 \| eng \| body clock guide using traditional chinese medecine for prevention and healthcare | The body clock guide : using traditional Chinese medecine for prevention and healthcare (1) | ok |
 | 290 | 18088649 \| ita \| miei stupidi intenti | I miei stupidi intenti (1) | ok |
 
-## Distinct originals and unresolved rows
+## Incorrect matches
 
-- **62.** Natsume Sōseki's *Meian* and *Mon* are separate novels. [National Diet Library](https://www.ndl.go.jp/portrait/e/datas/307/)
-- **94.** Plato's *Laches* and *Lysis* are separate dialogues. [Bibliotheca Palatina](https://digi.ub.uni-heidelberg.de/de/bpd/beschreibungen/bav_pal_gr_175.html)
-- **166.** Seichō Matsumoto's *Kao* (The Face) and *Koe* (The Voice) are separately listed stories. [CiNii Books](https://ci.nii.ac.jp/ncid/BC04885203?l=ja)
-- **167.** Yukio Mishima's *Kinjiki* (Forbidden Colors) and *Kinkakuji* (The Temple of the Golden Pavilion) are different novels. [Japanese Embassy library list](https://www.be.emb-japan.go.jp/document/160427_library_books_list.pdf#page=4)
-- **240.** Ryō Takagi's *Prince Game* and *King Game* are separate stories in the same series. [Tonkam publication list](https://www.manga-news.com/index.php/actus/2010/05/19/Nouveaux-yaoi-chez-Tonkam)
-- **24.** Several Lucien Bély books are catalogued under similar Mont-Saint-Michel titles. Compare the source editions.
-- **45.** Jean-Paul Benoît has several guides and books on Mont-Saint-Michel. Compare the source editions.
-- **49.** The *Rubāʿiyyāt* title can cover different selections. Compare the original contents.
-- **92.** The *Rubāʿiyyāt* title can cover different selections. Compare the original contents.
-- **93.** The bare title *Alcibiades* needs an authority or contents check against *Alcibiades I* and *II*.
-- **129.** Check the source title and translation scope for *Puthia* and *Pythia*.
+| # | Finding | BnF evidence |
+|---|---|---|
+| 2 | Robin Lister's English retelling is itself the source of a French edition. The cluster joins that relay translation to translations of Homer's original. | [Lister retelling in French](https://catalogue.bnf.fr/ark:/12148/cb34935932d), [Homer translation](https://catalogue.bnf.fr/ark:/12148/cb35846267j) |
+| 13 | Tanigawa's novel and Gaku Tsugano's manga adaptation share a romanised source title. The candidate takes in more manga volumes while retaining the novel in the same cluster. | [Novel](https://catalogue.bnf.fr/ark:/12148/cb420484714), [manga vol. 1](https://catalogue.bnf.fr/ark:/12148/cb42015603v), [manga vol. 18](https://catalogue.bnf.fr/ark:/12148/cb452180746) |
+| 62 | Natsume Sōseki's *Meian* and *Mon* are separate novels. | [*Clair-obscur*](https://catalogue.bnf.fr/ark:/12148/cb44353824h), [*La porte*](https://catalogue.bnf.fr/ark:/12148/cb349720143) |
+| 73 | The candidate joins Gogol's *Dead Souls* to a French translation of Bulgakov's stage adaptation. The BnF records carry the same source title and automatically assigned work authority. | [Stage adaptation](https://catalogue.bnf.fr/ark:/12148/cb34589241r), [Gogol translation](https://catalogue.bnf.fr/ark:/12148/cb435690187) |
+| 94 | Plato's *Laches* and *Lysis* (*Lusis*) are distinct dialogues with separate work authorities. | [*Lachès*](https://catalogue.bnf.fr/ark:/12148/cb123208028), [*Lysis*](https://catalogue.bnf.fr/ark:/12148/cb12309348z), [*Le souci du bien*](https://catalogue.bnf.fr/ark:/12148/cb35559984g) |
+| 114 | The picture-book edition translates Sybil Gräfin Schönfeldt's German retelling *Die Nase*. The other editions translate Gogol's Russian story *Nos*. | [Translation of the German retelling](https://catalogue.bnf.fr/ark:/12148/cb355559746), [Direct translation](https://catalogue.bnf.fr/ark:/12148/cb47512389d) |
+| 121 | Lamotte's adaptation of Poe is catalogued as a comic in field 608. Other members are translations of the novel. | [Comics adaptation](https://catalogue.bnf.fr/ark:/12148/cb475538666), [Novel translation](https://catalogue.bnf.fr/ark:/12148/cb34652277m) |
+| 166 | The rule collapses the first source title *Kao* (The Face) in one Matsumoto anthology into *Koe* (The Voice), the first source title in another. The former anthology also contains *Koe*, which explains the shared French title *La voix*. | [Collection with both source titles](https://catalogue.bnf.fr/ark:/12148/cb355096807), [collection catalogued under *Koe*](https://catalogue.bnf.fr/ark:/12148/cb42805203x) |
+| 167 | Mishima's *Kinjiki* and *Kinkakuji* are separate novels. | [*Les amours interdites*](https://catalogue.bnf.fr/ark:/12148/cb356835105), [*Le Pavillon d'or*](https://catalogue.bnf.fr/ark:/12148/cb34564808z) |
+| 240 | Ryō Takagi's *Prince Game* and *King Game* are distinct stories. | [*Prince game*](https://catalogue.bnf.fr/ark:/12148/cb42313251n), [*King game*](https://catalogue.bnf.fr/ark:/12148/cb42321909h) |
+| 253 | The French edition of *Oma* carries the source title *Das war der Hirbel* in field 454. The catalogued plots differ, and the German *Oma* and its Spanish translation support the separate work identity. | [French *Oma*](https://catalogue.bnf.fr/ark:/12148/cb34630649k), [German *Oma*](https://catalogue.bnf.fr/ark:/12148/cb35426538p), [Spanish *Oma*](https://catalogue.bnf.fr/ark:/12148/cb43434812c), [*On l'appelait Filot*](https://catalogue.bnf.fr/ark:/12148/cb346533863) |
+| 260 | BnF field 454 gives *En som Hodder* for both French books. The second book's plot follows Anna and her missing doll, which matches the Danish publisher's *Kaptajn Bimse & Goggeletten*. | [*Je suis Hodder*](https://catalogue.bnf.fr/ark:/12148/cb38866196p), [*Le capitaine Bimse et le Gogguelet*](https://catalogue.bnf.fr/ark:/12148/cb42371089j), [*En som Hodder*](https://catalogue.bnf.fr/ark:/12148/cb40012530g), [Danish publisher](https://www.gyldendal.dk/produkter/kaptajn-bimse-og-goggeletten-9788702089707) |
+
+## Matches needing human review
+
+| # | What to compare | BnF evidence |
+|---|---|---|
+| 24 | Lucien Bély's short guide and the 64-page Japanese book in the *Aisuru* series have different publication descriptions. Check the French source edition for the latter against *Le Mont-Saint-Michel* and *Aimer le Mont-Saint-Michel*. | [32-page guide](https://catalogue.bnf.fr/ark:/12148/cb34602975t), [64-page Japanese edition](https://catalogue.bnf.fr/ark:/12148/cb443005091), [translation of *Aimer le Mont-Saint-Michel*](https://catalogue.bnf.fr/ark:/12148/cb355214836) |
+| 45 | The same Jean-Paul Benoît title covers 32-, 45- and 61-page guides. Compare their French source editions and contents to determine whether they are versions of one guide. | [32-page edition](https://catalogue.bnf.fr/ark:/12148/cb356906389), [45-page edition](https://catalogue.bnf.fr/ark:/12148/cb35688727n), [61-page edition](https://catalogue.bnf.fr/ark:/12148/cb414478439) |
+| 48 | The BnF identifies one *Le loup des mers* as Frédérique Sauvage's illustrated adaptation. Compare its text with the direct editions to distinguish an abridgment from a separate retelling. | [Illustrated adaptation](https://catalogue.bnf.fr/ark:/12148/cb346310673), [Other edition](https://catalogue.bnf.fr/ark:/12148/cb34590295q) |
+| 49 | The variants of *Rubāʿiyyāt* cover editions based on a Bodleian manuscript, a critical collection by Sadegh Hedayat and short selections. Compare the poem lists and decide how to represent this corpus. | [Bodleian-based edition](https://catalogue.bnf.fr/ark:/12148/cb346085844), [Hedayat edition](https://catalogue.bnf.fr/ark:/12148/cb35592855r), [short edition](https://catalogue.bnf.fr/ark:/12148/cb34647836p) |
+| 92 | *Cinq quatrains* explicitly excerpts *Cent un quatrains*. The same cluster includes different editions under the corpus title. Compare their selections before treating the cluster as one defined work. | [Five poems](https://catalogue.bnf.fr/ark:/12148/cb400150884), [101 poems](https://catalogue.bnf.fr/ark:/12148/cb38929165g), [illustrated edition](https://catalogue.bnf.fr/ark:/12148/cb358161111), [multilingual edition](https://catalogue.bnf.fr/ark:/12148/cb437970866) |
+| 154 | One record translates Dostoevsky's novel. The shorter illustrated edition credits Thamar de Letay for the adapted text. Compare the texts to determine the scope of the rewriting. | [Novel translation](https://catalogue.bnf.fr/ark:/12148/cb372109905), [Illustrated adaptation](https://catalogue.bnf.fr/ark:/12148/cb34709876r) |
+| 157 | Both editions give an Arabic source title for al-Ghazālī's *L'alchimie du bonheur*. One prints Arabic alongside French and describes a possible Persian antecedent. The other specifies self-knowledge and knowledge of God and adds a selection. Compare the Arabic base texts to establish their scope. | [Boutaleb edition](https://catalogue.bnf.fr/ark:/12148/cb469194517), [Chouiref edition](https://catalogue.bnf.fr/ark:/12148/cb45153588q) |
+| 226 | The spelling variants of *Ikiru chikara toshite no zen* link two separately titled selections of Sawaki's teachings. Compare the Japanese and German contents to establish whether they share one source work or belong to separate collections. | [*Force vitale*](https://catalogue.bnf.fr/ark:/12148/cb47049818q), [*Le zen*](https://catalogue.bnf.fr/ark:/12148/cb47461658k), [publisher description reproduced by the bookseller](https://www.maraisdulivre.fr/product/show/9782383570332/le-zen) |
+
+## Confirmed work identity in previously unresolved rows
+
+- **93.** The four records in the 2025 cluster link to BnF authority
+  FRBNF12011564 for Plato's *Alcibiades I*. The authority distinguishes the
+  second dialogue. [Short source title](https://catalogue.bnf.fr/ark:/12148/cb35576291h),
+  [numbered source title](https://catalogue.bnf.fr/ark:/12148/cb36160856f),
+  [work authority](https://catalogue.bnf.fr/ark:/12148/cb12011564h).
+- **129.** The three records use *Puthia* or *Pythia* for Pindar's
+  *Pythiques* and share BnF work authority FRBNF12252835.
+  [*Puthia*](https://catalogue.bnf.fr/ark:/12148/cb392448615),
+  [*Pythia*](https://catalogue.bnf.fr/ark:/12148/cb35528899c),
+  [work authority](https://catalogue.bnf.fr/ark:/12148/cb122528355).
+
+## Examples of scope differences within a work
+
+- **15, 47 and 66.** The source title can cover the collected work, a
+  volume, or a selection. Examples include Plutarch's
+  [*Vies des hommes illustres*](https://catalogue.bnf.fr/ark:/12148/cb34862919x)
+  and [*Nicias, Crassus*](https://catalogue.bnf.fr/ark:/12148/cb35427618k),
+  Herodotus's [*Enquête*](https://catalogue.bnf.fr/ark:/12148/cb42804112c)
+  and [*Marathon*, Book 6](https://catalogue.bnf.fr/ark:/12148/cb43600900d),
+  and Trotsky's [first volume](https://catalogue.bnf.fr/ark:/12148/cb47305170m)
+  and [selected passages](https://catalogue.bnf.fr/ark:/12148/cb345700127).
+- **68.** The anthology lists *Eugène Onéguine* first. Its automatic work
+  link for *La Dame de pique* describes a different item in the same book.
+  [Anthology](https://catalogue.bnf.fr/ark:/12148/cb34573023m),
+  [standalone *Eugène Onéguine*](https://catalogue.bnf.fr/ark:/12148/cb35802309v).
+- **201, 204 and 220.** The records represent a
+  [volume of Hadzis's collection](https://catalogue.bnf.fr/ark:/12148/cb35071460q)
+  alongside the [single-volume edition](https://catalogue.bnf.fr/ark:/12148/cb38921006r),
+  consecutive volumes of Tsutsui's *Paprika*
+  ([1](https://catalogue.bnf.fr/ark:/12148/cb46776530q),
+  [2](https://catalogue.bnf.fr/ark:/12148/cb470015978)), and different
+  parts of Sivoukhine's physics course
+  ([mechanics and thermodynamics](https://catalogue.bnf.fr/ark:/12148/cb37698459x),
+  [optics](https://catalogue.bnf.fr/ark:/12148/cb34765950m)).
+- **214.** The publisher describes *Journal inactuel de l'oubli* as a revised
+  and expanded translation, with the same team credited for *Horizon
+  vertical*. [Earlier edition](https://catalogue.bnf.fr/ark:/12148/cb37024448t),
+  [revised translation](https://catalogue.bnf.fr/ark:/12148/cb475278985),
+  [publisher](https://editionsasymetrie.org/ouvrage/journal-inactuel-de-loubli-dapres-leducation-del-janabi/).
+- **234 and 261.** *The Minish Cap* appears alone and in an omnibus with
+  *Phantom Hourglass*. Sharani's book on almsgiving is a revised partial
+  edition of *Les secrets des cinq piliers de l'islam* with additional
+  material. [Standalone manga](https://catalogue.bnf.fr/ark:/12148/cb42196149v),
+  [omnibus](https://catalogue.bnf.fr/ark:/12148/cb45366012c),
+  [five pillars](https://catalogue.bnf.fr/ark:/12148/cb47208739p),
+  [partial edition](https://catalogue.bnf.fr/ark:/12148/cb476557777).

@@ -201,9 +201,10 @@ and 52 of 60 at part level (<!-- claim:phase1.pre-review-part -->86.7<!-- /claim
 Independent human adjudication of the sample and author listings remains
 pending for the roadmap's ≥ 95 % exit criterion.
 
-The [candidate rule review](bnf/candidate-review.md) identifies five
-distinct-work collisions and six cases needing additional evidence. The
-published work rule stays in use.
+The [candidate rule pre-review](bnf/candidate-review.md) records provisional
+verdicts for all 290 proposed merges, with BnF evidence for distinct works
+and unresolved cases. Human adjudication is pending. The published work
+rule stays in use.
 
 Not yet solved, in priority order (Phase 2):
 
