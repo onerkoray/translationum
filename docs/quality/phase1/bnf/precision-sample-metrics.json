@@ -1,0 +1,20 @@
+{
+  "schema": "translationum.precision_sample_metrics/1",
+  "catalogue": "BnF",
+  "sample_path": "precision-sample.md",
+  "sample_commit": "5522f39d0d51eb94635ce9ab8a20b67d356fb6ab",
+  "review_method": "ai_assisted_catalogue_pre_review",
+  "sampled_clusters": 60,
+  "work_level": {
+    "matching_clusters": 59,
+    "precision_percent": 98.3
+  },
+  "part_level": {
+    "matching_clusters": 52,
+    "precision_percent": 86.7
+  },
+  "phase1_exit_criterion": {
+    "minimum_precision_percent": 95,
+    "independent_human_adjudication": "pending"
+  }
+}

@@ -13,6 +13,7 @@ SHA-256 digests match [`../bulk/bnf/livres-2025/`](../bulk/bnf/livres-2025/).
 | metrics | [bnf/metrics.json](bnf/metrics.json) (`translationum.work_metrics/1`) |
 | author listings for review | [Tolstoy](bnf/authors/tolstoy.md), [Dostoevsky](bnf/authors/dostoevsky.md), [Kafka](bnf/authors/kafka.md), [Shakespeare](bnf/authors/shakespeare.md), [Camus](bnf/authors/camus.md), [Murakami](bnf/authors/murakami.md), [Pamuk](bnf/authors/pamuk.md) |
 | precision sample | [bnf/precision-sample.md](bnf/precision-sample.md), 60 multi-record works picked by SHA-256 of the key |
+| AI-assisted pre-review metrics | [bnf/precision-sample-metrics.json](bnf/precision-sample-metrics.json) |
 | largest works | [by records](bnf/top-works-by-records.csv), [by distinct translators](bnf/top-works-by-translators.csv) |
 | reproduce | `python3 scripts/phase1-bnf-works.py work/` |
 
@@ -194,9 +195,11 @@ review is done, so the precision sample under review does not move.
 **Provisional go for BnF translations into French, using the published rule
 at work level.** Part-level results remain available for volume questions.
 The manual-link reference gives precision 0.98 and same-level recall 0.86.
-The AI-assisted [catalogue pre-review](bnf/precision-sample.md) supports 59
-of 60 work groups and 52 of 60 at part level. The roadmap's ≥ 95 % exit
-criterion still requires human adjudication of the sample and author listings.
+The AI-assisted [catalogue pre-review](bnf/precision-sample.md) supports
+59 of 60 clusters at work level (<!-- claim:phase1.pre-review-work -->98.3<!-- /claim --> %)
+and 52 of 60 at part level (<!-- claim:phase1.pre-review-part -->86.7<!-- /claim --> %).
+Independent human adjudication of the sample and author listings remains
+pending for the roadmap's ≥ 95 % exit criterion.
 
 The [candidate rule review](bnf/candidate-review.md) identifies five
 distinct-work collisions and six cases needing additional evidence. The

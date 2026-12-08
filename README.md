@@ -46,6 +46,11 @@ own manually made work links the rule reaches <!-- claim:readme.phase1-precision
 disagreements are granularity (the catalogue links a volume to its series,
 or a part to its own work), not matching errors.
 
+The AI-assisted [catalogue pre-review](docs/quality/phase1/bnf/precision-sample.md) supports
+<!-- claim:readme.phase1-pre-review-work -->98.3<!-- /claim --> % of sampled clusters at work level and
+<!-- claim:readme.phase1-pre-review-part -->86.7<!-- /claim --> % at part level.
+Independent human adjudication for the Phase 1 exit criterion is pending.
+
 ```sh
 translationum --format unimarc --source BnF --observations --candidates-only P174_0.mrc > p0.jsonl
 translationum-works p0.jsonl p1.jsonl … --works works.jsonl --metrics metrics.json
