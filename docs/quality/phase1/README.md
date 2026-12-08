@@ -208,6 +208,19 @@ verdicts for all 290 proposed merges, with BnF evidence for distinct works
 and unresolved cases. Human adjudication is pending. The published work
 rule stays in use.
 
+### Author listings (pre-review)
+
+An AI-assisted pre-review of the seven [author listings](bnf/authors/)
+(225 works) read the BnF records behind every row. It found **no row that
+joins two different works** (no `split`). It found 56 rows that repeat a work
+already listed under another spelling and should be merged: romanisation
+variants (*Vojna i mir* / *Voïna i mir*), typing slips (*Anna Karina*),
+fuller or older title forms (*The tragedy of Hamlet*), English titles
+catalogued as originals, and original-language codes catalogued wrongly. Shakespeare
+alone accounts for 29. These lower recall, not precision, and are what the
+candidate folding rule and uniform titles are meant to fix. Owner decisions
+are pending.
+
 Not yet solved, in priority order (Phase 2):
 
 1. a **granularity field** beyond 454 `$h`: clusters whose 454 names a
