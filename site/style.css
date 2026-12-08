@@ -1,0 +1,32 @@
+:root { --ink:#1d1d1b; --muted:#6b6862; --line:#e4e1da; --bg:#faf9f6; --accent:#8a3b12; --hl:#f3ede2;
+  font: 16px/1.5 Georgia, "Iowan Old Style", "Times New Roman", serif; color: var(--ink); background: var(--bg); }
+@media (prefers-color-scheme: dark) { :root { --ink:#ecebe7; --muted:#a29f98; --line:#34332f; --bg:#171715; --accent:#e39a6c; --hl:#26241f; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 52rem; padding: 2.5rem 1.25rem 4rem; }
+a { color: var(--accent); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.brand { font-size: 1.9rem; font-weight: 700; text-decoration: none; color: var(--ink); letter-spacing: .01em; }
+.lede { color: var(--muted); max-width: 40rem; margin: .4rem 0 1.4rem; }
+input[type=search] { width: 100%; font: inherit; font-size: 1.1rem; padding: .7rem .9rem; border: 1px solid var(--line);
+  border-radius: 6px; background: transparent; color: var(--ink); }
+input[type=search]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+main { margin-top: 1.5rem; min-height: 40vh; }
+h2 { font-size: 1.45rem; margin: 0 0 .2rem; }
+.sub, .meta { color: var(--muted); font-size: .92rem; }
+ol.results, ol.works { list-style: none; padding: 0; margin: 1rem 0; }
+.results li, .works > li { border-top: 1px solid var(--line); padding: .6rem 0; }
+.results a { text-decoration: none; }
+.results .kind { font: .75rem/1 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: .5rem; }
+.works summary { cursor: pointer; list-style: none; }
+.works summary::-webkit-details-marker { display: none; }
+.works summary .t { font-weight: 600; }
+.works details[open] summary { margin-bottom: .4rem; }
+.count { font: .82rem system-ui, sans-serif; color: var(--muted); white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: .3rem .5rem .3rem 0; border-top: 1px solid var(--line); }
+th { font: .75rem system-ui, sans-serif; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+td.y { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hl { background: var(--hl); }
+.empty { color: var(--muted); }
+footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--muted); font-size: .86rem; }
+@media (max-width: 560px) { td.p, th.p { display: none; } }
