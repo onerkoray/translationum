@@ -21,6 +21,7 @@ test('MARC language codes get English names', () => {
   assert.equal(language('ger'), 'German');
   assert.equal(language('fre'), 'French');
   assert.equal(language('tur'), 'Turkish');
+  assert.equal(language('grc'), 'Ancient Greek');
 });
 
 test('data: every search hit resolves to an author shard', async () => {
