@@ -4,8 +4,8 @@
 translation records join. The two catalogues share no record or authority
 identifiers, so the join runs through a person key and the original title.
 Where both catalogues know the author's ISNI, it agrees in 3 601 of 3 725
-joined works (96.7 %). The 124 others were the same person in every case
-reviewed so far: ISNI holds two records for that person.
+joined works (96.7 %). The other 124 are documented in the
+[ISNI conflict pre-review](isni-conflicts.md).
 
 | | |
 |---|---|
@@ -62,10 +62,10 @@ different forms.
 ## Checks
 
 * **ISNI agreement.** 3 725 joined works have an ISNI on both sides; 3 601
-  agree. The 25 conflicts reviewed so far (L. M. Montgomery, H. P. Lovecraft,
-  Mark Twain, P. D. James, Curzio Malaparte …) are each one person with two
-  ISNI records. So the conflicts measure duplication in ISNI, not errors of
-  the person key.
+  agree. The [AI-assisted pre-review](isni-conflicts.md) covers all 124
+  discrepant work rows and their 40 distinct ISNI pairs. It documents
+  registry merges, separate name records and namesake identifiers. Independent
+  human adjudication is pending.
 * **Catalogue pre-review.** The [AI-assisted review](crosswalk-sample.md)
   records provisional decisions on all 60 sampled joins, with catalogue
   evidence for mixed adaptations and unresolved volume or version scope.
