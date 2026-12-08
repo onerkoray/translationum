@@ -66,11 +66,11 @@ different forms.
   Mark Twain, P. D. James, Curzio Malaparte …) are each one person with two
   ISNI records. So the conflicts measure duplication in ISNI, not errors of
   the person key.
-* **Catalogue pre-review.** The original titles and creator headings in the
-  linked records support all 60 sampled work joins in the
-  [AI-assisted review](crosswalk-sample.md). The corpus-wide counts measure
-  join coverage and ISNI agreement. A human review and a shared reference
-  would support an independent precision estimate.
+* **Catalogue pre-review.** The [AI-assisted review](crosswalk-sample.md)
+  records provisional decisions on all 60 sampled joins, with catalogue
+  evidence for mixed adaptations and unresolved volume or version scope.
+  Independent human adjudication is pending. The corpus-wide counts
+  measure join coverage and ISNI agreement.
 
 ## What the join shows
 

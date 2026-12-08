@@ -1,6 +1,28 @@
 # Cross-catalogue review sample (BnF × DNB)
 
-60 of 13046 joined works, picked by SHA-256 of the key. Each row joins BnF translations into French and DNB translations into German of what the rule takes to be one original. Verdict: **ok** (same original work) or **wrong**.
+**Review status: AI-assisted pre-review. Independent human adjudication is pending.**
+
+The table contains 60 of 13,046 candidate joins, selected by SHA-256 of
+the key. Each join groups records by the inferred creator, original
+language and source title. The catalogues include translations into French,
+German and other languages.
+
+| Provisional verdict | Rows | Meaning |
+|---|---:|---|
+| `ok` | 56 | The records examined support the same original work. |
+| `wrong` | 2 | The cluster includes a separately created work or adaptation. |
+| `unresolved` | 2 | The source volume or version needs human adjudication. |
+
+The review compared all 115 BnF and 118 DNB records linked in the table
+using the [BnF SRU catalogue](https://api.bnf.fr/fr/api-sru-catalogue-general)
+and the [DNB SRU catalogue](https://www.dnb.de/sru). It checked creator and
+translation credits, published and original titles, and volume, contents
+or genre when available. For rows 2, 4, 18, 20, 36, 39 and 57, where a
+catalogue lists more records than the table links, additional author and
+title searches supplied supporting evidence. The table's record totals
+come from the original dumps, with at most five links per catalogue per
+row. Review coverage for the seven rows includes the linked records and
+additional matches returned by the live searches.
 
 | # | Person key | Lang. | BnF original titles (records) | DNB original titles (records) | BnF records | DNB records | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -17,10 +39,10 @@
 | 11 | `hrgrv|k|1990` | eng | The mercies (5) | The Mercies (1); The mercies (2) | [FRBNF466205790000006](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF466205790000006), [FRBNF466267570000007](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF466267570000007), [FRBNF467868480000008](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF467868480000008), [FRBNF468485790000005](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF468485790000005), [FRBNF468912280000006](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF468912280000006) | [1198619937](https://d-nb.info/1198619937), [1205654631](https://d-nb.info/1205654631), [1220716162](https://d-nb.info/1220716162) | ok |
 | 12 | `mrl|c|1890` | eng | Parnassus on wheels (1) | Parnassus on wheels (1) | [FRBNF485587060000009](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF485587060000009) | [1099722683](https://d-nb.info/1099722683) | ok |
 | 13 | `rn|d|1977` | eng | Strange flowers (1) | Strange flowers (2) | [FRBNF485327570000003](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF485327570000003) | [1285605667](https://d-nb.info/1285605667), [1322722064](https://d-nb.info/1322722064) | ok |
-| 14 | `rl|r|1973` | eng | Fangirl (5) | Fangirl (1) | [FRBNF437723200000002](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF437723200000002), [FRBNF442846260000003](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF442846260000003), [FRBNF455241950000001](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF455241950000001), [FRBNF485580710000009](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF485580710000009), [FRBNF486199950000002](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF486199950000002) | [1171738595](https://d-nb.info/1171738595) | ok |
+| 14 | `rl|r|1973` | eng | Fangirl (5) | Fangirl (1) | [FRBNF437723200000002](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF437723200000002), [FRBNF442846260000003](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF442846260000003), [FRBNF455241950000001](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF455241950000001), [FRBNF485580710000009](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF485580710000009), [FRBNF486199950000002](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF486199950000002) | [1171738595](https://d-nb.info/1171738595) | wrong |
 | 15 | `hstn|b|1954` | eng | There is more (1) | There is More (1); There is more (1) | [FRBNF457180320000006](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF457180320000006) | [1154728838](https://d-nb.info/1154728838), [1162005858](https://d-nb.info/1162005858) | ok |
 | 16 | `hsfr|m|1920` | ger | Wir Töten Stella (1); Wir töten Stella (1) | Wir töten Stella (5) | [FRBNF348762790000006](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF348762790000006), [FRBNF357730420000000](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF357730420000000) | [1236707540](https://d-nb.info/1236707540), [1279340630](https://d-nb.info/1279340630), [132274792X](https://d-nb.info/132274792X), [1341914410](https://d-nb.info/1341914410), [1368824714](https://d-nb.info/1368824714) | ok |
-| 17 | `crtrsc|m|1956` | rum | Orbitor (1) | Orbitor (2) | [FRBNF370778660000009](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF370778660000009) | [1069867446](https://d-nb.info/1069867446), [1318173728](https://d-nb.info/1318173728) | ok |
+| 17 | `crtrsc|m|1956` | rum | Orbitor (1) | Orbitor (2) | [FRBNF370778660000009](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF370778660000009) | [1069867446](https://d-nb.info/1069867446), [1318173728](https://d-nb.info/1318173728) | unresolved |
 | 18 | `hs|h|1877` | ger | Gertrud (4) | Gertrud (10) | [FRBNF347056470000001](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF347056470000001), [FRBNF347782410000005](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF347782410000005), [FRBNF354247920000009](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF354247920000009), [FRBNF357248830000003](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF357248830000003) | [1067265635](https://d-nb.info/1067265635), [1076931723](https://d-nb.info/1076931723), [1187681520](https://d-nb.info/1187681520), [1197083820](https://d-nb.info/1197083820), [1203334648](https://d-nb.info/1203334648) | ok |
 | 19 | `rsr|j|1940` | eng | Be careful what you wish for (3) | Be careful what you wish for (1) | [FRBNF445230290000004](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF445230290000004), [FRBNF450397200000006](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF450397200000006), [FRBNF475727500000005](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF475727500000005) | [1080813179](https://d-nb.info/1080813179) | ok |
 | 20 | `bnlc|j|1966` | ger | Bretonisches Gold (1) | Bretonisches Gold (20) | [FRBNF450267610000001](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF450267610000001) | [1071422367](https://d-nb.info/1071422367), [1072571773](https://d-nb.info/1072571773), [1073620174](https://d-nb.info/1073620174), [1096175711](https://d-nb.info/1096175711), [1098454170](https://d-nb.info/1098454170) | ok |
@@ -51,8 +73,8 @@
 | 45 | `tlkn|j|1892` | eng | The Father Christmas letters (1) | The Father Christmas letters (1) | [FRBNF345862110000005](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF345862110000005) | [1207860719](https://d-nb.info/1207860719) | ok |
 | 46 | `gbn|e|1737` | eng | The history of the decline and fall of the Roman Empire (1) | History of the decline and fall of the Roman Empire (1) | [FRBNF353035020000006](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF353035020000006) | [1117035875](https://d-nb.info/1117035875) | ok |
 | 47 | `b|r|1972` | eng | Come again (1) | Come Again (1); Come again (1) | [FRBNF467811840000003](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF467811840000003) | [1244853305](https://d-nb.info/1244853305), [1258710838](https://d-nb.info/1258710838) | ok |
-| 48 | `rgs|r|1979` | eng | Miss Peregrine's home for peculiar children (3) | Miss Peregrine's home for peculiar children (4) | [FRBNF451255650000008](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF451255650000008), [FRBNF451336490000004](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF451336490000004), [FRBNF452118110000004](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF452118110000004) | [1079403701](https://d-nb.info/1079403701), [1097765245](https://d-nb.info/1097765245), [1098206606](https://d-nb.info/1098206606), [1264374917](https://d-nb.info/1264374917) | ok |
-| 49 | `hrvt|o|1901` | ger | Geschichten aus dem Wiener Wald (3) | Geschichten aus dem Wiener Wald (2) | [FRBNF411235760000005](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF411235760000005), [FRBNF474234530000004](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF474234530000004), [FRBNF47423527000000X](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF47423527000000X) | [1303192667](https://d-nb.info/1303192667), [1309073759](https://d-nb.info/1309073759) | ok |
+| 48 | `rgs|r|1979` | eng | Miss Peregrine's home for peculiar children (3) | Miss Peregrine's home for peculiar children (4) | [FRBNF451255650000008](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF451255650000008), [FRBNF451336490000004](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF451336490000004), [FRBNF452118110000004](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF452118110000004) | [1079403701](https://d-nb.info/1079403701), [1097765245](https://d-nb.info/1097765245), [1098206606](https://d-nb.info/1098206606), [1264374917](https://d-nb.info/1264374917) | wrong |
+| 49 | `hrvt|o|1901` | ger | Geschichten aus dem Wiener Wald (3) | Geschichten aus dem Wiener Wald (2) | [FRBNF411235760000005](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF411235760000005), [FRBNF474234530000004](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF474234530000004), [FRBNF47423527000000X](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF47423527000000X) | [1303192667](https://d-nb.info/1303192667), [1309073759](https://d-nb.info/1309073759) | unresolved |
 | 50 | `sml|j|1924` | ger | Bitte, lasst die Blumen leben (1) | Bitte, lasst die Blumen leben (1) | [FRBNF347700190000007](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF347700190000007) | [1191841553](https://d-nb.info/1191841553) | ok |
 | 51 | `dtmr|p|1978` | eng | Immune (1) | Immune (5) | [FRBNF469780850000009](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF469780850000009) | [1229759166](https://d-nb.info/1229759166), [123181926X](https://d-nb.info/123181926X), [1255039981](https://d-nb.info/1255039981), [1255043032](https://d-nb.info/1255043032), [1369580428](https://d-nb.info/1369580428) | ok |
 | 52 | `br|s|1955` | eng | The Kaiser's web (2); The kaiser's web (1) | The Kaiser's web (1) | [FRBNF468618050000003](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF468618050000003), [FRBNF468681520000007](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF468681520000007), [FRBNF471808920000004](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF471808920000004) | [1244857440](https://d-nb.info/1244857440) | ok |
@@ -64,3 +86,42 @@
 | 58 | `prst|m|1871` | fre | Le côté de Guermantes (1) | Le côté de Guermantes (2) | [FRBNF450719100000009](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF450719100000009) | [1141208741](https://d-nb.info/1141208741), [1324700491](https://d-nb.info/1324700491) | ok |
 | 59 | `md|j|1912` | por | Mar morto (1) | Mar morto (1) | [FRBNF34687421000000X](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF34687421000000X) | [1142126382](https://d-nb.info/1142126382) | ok |
 | 60 | `stftr|a|1805` | ger | Bergkristall (1) | Bergkristall (1) | [FRBNF465767240000001](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF465767240000001) | [1225049911](https://d-nb.info/1225049911) | ok |
+
+## Incorrect joins
+
+| # | Finding | BnF | DNB |
+|---|---|---|---|
+| 14 | The French cluster includes Rainbow Rowell's novel and two volumes of its manga adaptation. The German edition translates the novel. The adaptation shares the original title used by the join. | [Novel](https://catalogue.bnf.fr/ark:/12148/cb43772320g), [manga vol. 3](https://catalogue.bnf.fr/ark:/12148/cb48558071x), [manga vol. 4](https://catalogue.bnf.fr/ark:/12148/cb486199950) | [Novel](https://d-nb.info/1171738595) |
+| 48 | Both sides group Ransom Riggs's novel with the graphic adaptation drawn by Cassandra Jean. There are corresponding novel and comic records across the catalogues, and the single cluster conflates them. | [Novel](https://catalogue.bnf.fr/ark:/12148/cb45133649p), [graphic adaptation](https://catalogue.bnf.fr/ark:/12148/cb45125565x) | [Novel](https://d-nb.info/1098206606), [comic adaptation](https://d-nb.info/1079403701) |
+
+## Joins requiring human adjudication
+
+| # | Finding | BnF | DNB |
+|---|---|---|---|
+| 17 | The French record is *Orbitor* volume I. The German records are *Der Körper* (II) and *Die Flügel* (III). The shared title supports a trilogy-level link. Adjudication is needed on whether to count that link as one work in this sample. [French bibliography](https://www.pol-editeur.com/index.php?numauteur=6172&spec=auteur), [German bibliography](https://www.literaturhaus-graz.at/mitwirkende/mircea-cartarescu/) | [French volume I](https://catalogue.bnf.fr/ark:/12148/cb37077866m) | [German volume II](https://d-nb.info/1318173728), [German volume III](https://d-nb.info/1069867446) |
+| 49 | The French records include distinct versions of Horváth's play. The Slovenian theatre programme's contents list the play text alongside other material. The Swiss German edition is a two-act dialect adaptation. Compare the scripts to establish which version each translates or adapts and how extensively the text was changed. | [First version](https://catalogue.bnf.fr/ark:/12148/cb47423453z), [second version](https://catalogue.bnf.fr/ark:/12148/cb47423527p) | [Slovenian programme](https://d-nb.info/1303192667), [programme contents](https://d-nb.info/1303192667/04), [Swiss German adaptation](https://d-nb.info/1309073759) |
+
+## Scope differences within provisional matches
+
+- **27.** The English *We're Flying* includes both *Wir fliegen* and
+  *Seerücken*. The French record translates *Wir fliegen*. [BnF](https://catalogue.bnf.fr/ark:/12148/cb42198231j),
+  [DNB](https://d-nb.info/1125386193),
+  [Swiss National Bibliography, entry 686](https://ead.nb.admin.ch/web/sb-pdf/2012/sb201218.pdf#page=46).
+- **28.** The French translation covers the expanded 1999–2022 edition of
+  Geert Mak's *Grote verwachtingen*. DNB also includes the earlier
+  1999–2019 edition. [BnF](https://catalogue.bnf.fr/ark:/12148/cb471691965),
+  [DNB earlier edition](https://d-nb.info/1207858986),
+  [DNB expanded edition](https://d-nb.info/1244859761).
+- **36.** The French omnibus contains *An Unsuitable Job for a Woman* and two
+  other P. D. James novels. DNB's linked edition is the standalone novel.
+  [BnF omnibus](https://catalogue.bnf.fr/ark:/12148/cb355663729),
+  [DNB standalone](https://d-nb.info/1170418864).
+- **46.** The French Gibbon is an abridged edition. The German edition ends at
+  the fall of the Western Empire. Both draw on the same original history.
+  [BnF](https://catalogue.bnf.fr/ark:/12148/cb35303502c),
+  [DNB](https://d-nb.info/1117035875).
+- **58.** BnF records a Basque translation of *Le côté de Guermantes*.
+  The linked German translations place the same component at a different
+  number in their edition of Proust's larger work.
+  [BnF Basque edition](https://catalogue.bnf.fr/ark:/12148/cb45071910n),
+  [DNB German edition](https://d-nb.info/1141208741).
