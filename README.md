@@ -13,7 +13,7 @@ in 1979. Translationum asks what such a register looks like when it is rebuilt
 from open national-library catalogues, with every statement traceable to the
 record it came from.
 
-**Search it:** the [public explorer](https://korayoner.dev/translationum/) holds
+**Search it:** the [public explorer](https://translationum.korayoner.dev/) holds
 the Phase 1 pilot: <!-- claim:readme.explorer-works -->207 195<!-- /claim --> works in French translation from the BnF national
 bibliography, with translator, year and publisher for each edition and a link
 to its catalogue record. It is a static site built by
