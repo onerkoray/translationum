@@ -7,11 +7,26 @@ the key. Each join groups records by the inferred creator, original
 language and source title. The catalogues include translations into French,
 German and other languages.
 
+## Counting works and volumes
+
+Count a documented multi-part original as one work when both catalogues
+identify its components as parts of that original. A common series title
+alone is insufficient evidence. Count distinct originals and separately
+created adaptations as separate works. Keep volume alignment as a separate
+judgment, with a match only when both records identify the same component.
+Mark abridgments, excerpts and omnibus records with their scope. A common
+work link does not establish that the editions cover the same text.
+
+The initial pre-review classified 56 matches, two wrong joins and two open
+cases. Applying the work rule to row 17 supports one additional work match.
+This is an AI-assisted determination. Independent human adjudication is
+pending, and the sample does not establish corpus-wide precision.
+
 | Provisional verdict | Rows | Meaning |
 |---|---:|---|
-| `ok` | 56 | The records examined support the same original work. |
+| `ok` | 57 | The records examined support the same original work. |
 | `wrong` | 2 | The cluster includes a separately created work or adaptation. |
-| `unresolved` | 2 | The source volume or version needs human adjudication. |
+| `unresolved` | 1 | The relationship between versions needs human adjudication. |
 
 The review compared all 115 BnF and 118 DNB records linked in the table
 using the [BnF SRU catalogue](https://api.bnf.fr/fr/api-sru-catalogue-general)
@@ -42,7 +57,7 @@ additional matches returned by the live searches.
 | 14 | `rl|r|1973` | eng | Fangirl (5) | Fangirl (1) | [FRBNF437723200000002](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF437723200000002), [FRBNF442846260000003](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF442846260000003), [FRBNF455241950000001](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF455241950000001), [FRBNF485580710000009](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF485580710000009), [FRBNF486199950000002](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF486199950000002) | [1171738595](https://d-nb.info/1171738595) | wrong |
 | 15 | `hstn|b|1954` | eng | There is more (1) | There is More (1); There is more (1) | [FRBNF457180320000006](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF457180320000006) | [1154728838](https://d-nb.info/1154728838), [1162005858](https://d-nb.info/1162005858) | ok |
 | 16 | `hsfr|m|1920` | ger | Wir Töten Stella (1); Wir töten Stella (1) | Wir töten Stella (5) | [FRBNF348762790000006](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF348762790000006), [FRBNF357730420000000](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF357730420000000) | [1236707540](https://d-nb.info/1236707540), [1279340630](https://d-nb.info/1279340630), [132274792X](https://d-nb.info/132274792X), [1341914410](https://d-nb.info/1341914410), [1368824714](https://d-nb.info/1368824714) | ok |
-| 17 | `crtrsc|m|1956` | rum | Orbitor (1) | Orbitor (2) | [FRBNF370778660000009](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF370778660000009) | [1069867446](https://d-nb.info/1069867446), [1318173728](https://d-nb.info/1318173728) | unresolved |
+| 17 | `crtrsc|m|1956` | rum | Orbitor (1) | Orbitor (2) | [FRBNF370778660000009](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF370778660000009) | [1069867446](https://d-nb.info/1069867446), [1318173728](https://d-nb.info/1318173728) | ok |
 | 18 | `hs|h|1877` | ger | Gertrud (4) | Gertrud (10) | [FRBNF347056470000001](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF347056470000001), [FRBNF347782410000005](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF347782410000005), [FRBNF354247920000009](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF354247920000009), [FRBNF357248830000003](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF357248830000003) | [1067265635](https://d-nb.info/1067265635), [1076931723](https://d-nb.info/1076931723), [1187681520](https://d-nb.info/1187681520), [1197083820](https://d-nb.info/1197083820), [1203334648](https://d-nb.info/1203334648) | ok |
 | 19 | `rsr|j|1940` | eng | Be careful what you wish for (3) | Be careful what you wish for (1) | [FRBNF445230290000004](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF445230290000004), [FRBNF450397200000006](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF450397200000006), [FRBNF475727500000005](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF475727500000005) | [1080813179](https://d-nb.info/1080813179) | ok |
 | 20 | `bnlc|j|1966` | ger | Bretonisches Gold (1) | Bretonisches Gold (20) | [FRBNF450267610000001](https://catalogue.bnf.fr/rechercher.do?motRecherche=FRBNF450267610000001) | [1071422367](https://d-nb.info/1071422367), [1072571773](https://d-nb.info/1072571773), [1073620174](https://d-nb.info/1073620174), [1096175711](https://d-nb.info/1096175711), [1098454170](https://d-nb.info/1098454170) | ok |
@@ -94,11 +109,21 @@ additional matches returned by the live searches.
 | 14 | The French cluster includes Rainbow Rowell's novel and two volumes of its manga adaptation. The German edition translates the novel. The adaptation shares the original title used by the join. | [Novel](https://catalogue.bnf.fr/ark:/12148/cb43772320g), [manga vol. 3](https://catalogue.bnf.fr/ark:/12148/cb48558071x), [manga vol. 4](https://catalogue.bnf.fr/ark:/12148/cb486199950) | [Novel](https://d-nb.info/1171738595) |
 | 48 | Both sides group Ransom Riggs's novel with the graphic adaptation drawn by Cassandra Jean. There are corresponding novel and comic records across the catalogues, and the single cluster conflates them. | [Novel](https://catalogue.bnf.fr/ark:/12148/cb45133649p), [graphic adaptation](https://catalogue.bnf.fr/ark:/12148/cb45125565x) | [Novel](https://d-nb.info/1098206606), [comic adaptation](https://d-nb.info/1079403701) |
 
+## One work with different volumes
+
+**17. Orbitor.** The linked BnF record is volume I. The DNB records are
+*Der Körper* (II) and *Die Flügel* (III). The publisher and the German
+bibliography identify the source trilogy. Work match: yes. Volume match:
+no for these linked records. [BnF volume I](https://catalogue.bnf.fr/ark:/12148/cb37077866m),
+[DNB volume II](https://d-nb.info/1318173728),
+[DNB volume III](https://d-nb.info/1069867446),
+[French bibliography](https://www.pol-editeur.com/index.php?numauteur=6172&spec=auteur),
+[German bibliography](https://www.literaturhaus-graz.at/mitwirkende/mircea-cartarescu/).
+
 ## Joins requiring human adjudication
 
 | # | Finding | BnF | DNB |
 |---|---|---|---|
-| 17 | The French record is *Orbitor* volume I. The German records are *Der Körper* (II) and *Die Flügel* (III). The shared title supports a trilogy-level link. Adjudication is needed on whether to count that link as one work in this sample. [French bibliography](https://www.pol-editeur.com/index.php?numauteur=6172&spec=auteur), [German bibliography](https://www.literaturhaus-graz.at/mitwirkende/mircea-cartarescu/) | [French volume I](https://catalogue.bnf.fr/ark:/12148/cb37077866m) | [German volume II](https://d-nb.info/1318173728), [German volume III](https://d-nb.info/1069867446) |
 | 49 | The French records include distinct versions of Horváth's play. The Slovenian theatre programme's contents list the play text alongside other material. The Swiss German edition is a two-act dialect adaptation. Compare the scripts to establish which version each translates or adapts and how extensively the text was changed. | [First version](https://catalogue.bnf.fr/ark:/12148/cb47423453z), [second version](https://catalogue.bnf.fr/ark:/12148/cb47423527p) | [Slovenian programme](https://d-nb.info/1303192667), [programme contents](https://d-nb.info/1303192667/04), [Swiss German adaptation](https://d-nb.info/1309073759) |
 
 ## Scope differences within provisional matches
