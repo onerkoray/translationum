@@ -123,7 +123,7 @@ async function overview() {
       <div class="kpi"><span>Original languages</span><b>${fmt.format(Object.keys(m.languages).length)}</b><small>${esc(language(Object.keys(m.languages)[0]))} first</small></div>
     </div>
     <div class="grid2">
-      <section class="box flow"><h2>From which languages</h2><p>Every catalogued translation by its original language and target. Select a band to list that language's works.</p>${flow(h.flows, narrow() ? { width: 360, height: 420, show: 10 } : { width: 620, height: 430, show: 12 })}</section>
+      <section class="box flow"><h2>From which languages</h2><p>Every catalogued translation by its original language and target. Select a band to list that language's works.</p>${flow(h.flows, narrow() ? { width: 360, height: 420, show: 10, compact: true } : { width: 620, height: 430, show: 12 })}</section>
       <section class="box"><h2>Most translated works</h2><p>Ranked by distinct translators, so reprints do not count twice.</p>${top(h.works.slice(0, 13), ([u, i, t, a, , , , f, d, o]) => `<li data-sel="w:${esc(u)}/${i}"><span class="t">${esc(t)} <small>${esc(a)}</small></span>${badges(f, d, o)}</li>`)}</section>
     </div>
     <section class="box timeline"><h2>Editions per year, 1930–2025</h2><p>The catalogues mark a book as a translation reliably only in recent decades: the BnF from about 1970, the DNB mostly from the 1990s. Earlier translations exist; their open records do not say they are translations.</p>
