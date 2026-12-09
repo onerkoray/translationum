@@ -13,14 +13,20 @@ in 1979. Translationum asks what such a register looks like when it is rebuilt
 from open national-library catalogues, with every statement traceable to the
 record it came from.
 
-**Search it:** the [public explorer](https://translationum.korayoner.dev/) holds
-the Phase 1 pilot: <!-- claim:readme.explorer-works -->207 195<!-- /claim --> works in French translation from the BnF national
-bibliography, with translator, year and publisher for each edition and a link
-to its catalogue record. It is a static site built by
-[`scripts/site-data.py`](scripts/site-data.py) from the pinned dumps; the same
-inputs rebuild it byte for byte. The same records are in
-[`datasets/phase1-bnf-translations.csv.gz`](datasets/README.md), one row per
-catalogue record.
+**Search it:** the [public explorer](https://translationum.korayoner.dev/) is a
+workspace over two open catalogues: <!-- claim:readme.explorer-bnf -->435 669<!-- /claim --> translation records from the
+BnF national bibliography and <!-- claim:readme.explorer-dnb -->724 223<!-- /claim --> from the DNB, including German
+books translated into other languages. They form <!-- claim:readme.explorer-works -->323 460<!-- /claim --> works
+by <!-- claim:readme.explorer-authors -->224 991<!-- /claim --> authors; <!-- claim:readme.explorer-joined -->26 604<!-- /claim --> authors are matched across the two
+catalogues by ISNI or by the crosswalk's person key. Every edition links to its
+catalogue record. Records without a recorded original title are listed under
+their author but not grouped into works. Lists filter in the browser
+(`lang:jpn into:both year:1990..2000 tr:>3`); <kbd>Ctrl K</kbd> searches everything.
+The site is static and built by [`scripts/site-data.py`](scripts/site-data.py)
+from the pinned dumps (DNB display fields: [`scripts/dnb-display.py`](scripts/dnb-display.py),
+every stream checked against the DNB's published SHA-256). Two runs give
+byte-identical output. The Phase 1 BnF works are also in
+[`datasets/phase1-bnf-translations.csv.gz`](datasets/README.md), one row per record.
 
 **Status** · Research preview. The Rust CLI measures field
 coverage in bibliographic MARC21 XML and BnF UNIMARC MarcXchange files. It

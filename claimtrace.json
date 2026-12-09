@@ -8,7 +8,8 @@
     "bnf": { "kind": "json", "path": "docs/quality/bulk/bnf/bnf-livres-2025-summary.json" },
     "phase1": { "kind": "json", "path": "docs/quality/phase1/bnf/metrics.json" },
     "phase1_precision_sample": { "kind": "json", "path": "docs/quality/phase1/bnf/precision-sample-metrics.json" },
-    "crosswalk": { "kind": "json", "path": "docs/quality/crosswalk/metrics.json" }
+    "crosswalk": { "kind": "json", "path": "docs/quality/crosswalk/metrics.json" },
+    "explorer": { "kind": "json", "path": "site/data/meta.json" }
   },
   "claims": [
     { "id": "readme.dnb-records", "document": "README.md", "source": "dnb", "type": "number",
@@ -38,8 +39,16 @@
       "rule": { "kind": "formatted_number", "fractionDigits": 0 } },
     { "id": "readme.phase1-works", "document": "README.md", "source": "phase1", "type": "number",
       "selector": { "kind": "pointer", "pointer": "/works/normalised_full_title/works" } },
-    { "id": "readme.explorer-works", "document": "README.md", "source": "phase1", "type": "number",
-      "selector": { "kind": "pointer", "pointer": "/works/normalised_full_title/works" } },
+    { "id": "readme.explorer-bnf", "document": "README.md", "source": "explorer", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/records/b" } },
+    { "id": "readme.explorer-dnb", "document": "README.md", "source": "explorer", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/records/d" } },
+    { "id": "readme.explorer-works", "document": "README.md", "source": "explorer", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/works" } },
+    { "id": "readme.explorer-authors", "document": "README.md", "source": "explorer", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/authors" } },
+    { "id": "readme.explorer-joined", "document": "README.md", "source": "explorer", "type": "number",
+      "selector": { "kind": "pointer", "pointer": "/joined_authors" } },
     { "id": "readme.phase1-precision", "document": "README.md", "source": "phase1", "type": "number",
       "selector": { "kind": "pointer", "pointer": "/agreement/10/precision" },
       "rule": { "kind": "formatted_number", "fractionDigits": 3 } },
