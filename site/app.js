@@ -95,7 +95,8 @@ async function renderSide() {
     <h4>Original language</h4>${langs}<h4>Period</h4>${decades}</div>` : ''}
     <div class="meter"><b>${fmt.format(total)}</b> catalogued translations
       <div class="bar"><i style="width:${(100 * m.targets.fr) / total}%;background:var(--fr)"></i><i style="width:${(100 * m.targets.de) / total}%;background:var(--de)"></i><i style="width:${(100 * m.targets.xx) / total}%;background:var(--xx)"></i></div>
-      <p>Into French, German and other languages. ${Math.round((100 * grouped) / total)}% are grouped into works; the rest lack a recorded original title.</p></div>`;
+      <p>Into French, German and other languages. ${Math.round((100 * grouped) / total)}% are grouped into works; the rest lack a recorded original title.</p></div>
+    <p class="byline">Built and maintained by <a href="https://korayoner.dev/koray-oner/">Koray Öner</a></p>`;
 }
 side.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-tok]');
@@ -113,7 +114,7 @@ async function overview() {
   const total = m.records.b + m.records.d;
   const top = (rows, fn) => `<ul class="mini">${rows.map(fn).join('')}</ul>`;
   center.innerHTML = `<div class="over">
-    <p class="lede"><b>Who translated what, from which language, and when.</b> UNESCO's <em>Index Translationum</em> registered the world's translations from 1932. This register rebuilds one from two open national-library catalogues, the BnF in France and the DNB in Germany, and links every edition to its record. The DNB also catalogues German books translated into other languages. Press <kbd>Ctrl K</kbd> to search, or open a view on the left.</p>
+    <p class="lede"><b>Who translated what, from which language, and when.</b> UNESCO's <em>Index Translationum</em> registered the world's translations from 1932. This register rebuilds one from two open national-library catalogues, the BnF in France and the DNB in Germany, and links every edition to its record. The DNB also catalogues German books translated into other languages. <span class="desk">Press <kbd>Ctrl K</kbd> to search, or open a view on the left.</span><span class="mob">Tap the search bar, or open a view below.</span></p>
     <div class="kpis">
       <div class="kpi"><span>Catalogued translations</span><b>${fmt.format(total)}</b><small><span class="fr">${compact(m.targets.fr)} fr</span> · <span class="de">${compact(m.targets.de)} de</span> · <span style="color:var(--xx)">+${compact(m.targets.xx)}</span></small></div>
       <div class="kpi"><span>Works</span><b>${fmt.format(m.works)}</b><small>${Math.round((100 * m.grouped) / total)}% of records grouped</small></div>
@@ -133,7 +134,7 @@ async function overview() {
       <section class="box"><h2>Translators</h2>${top(h.translators.slice(0, 10), ([t, n, recs]) => `<li data-sel="t:${esc(t)}"><span class="t">${esc(n || t)} <small>${t.startsWith('g') ? 'DNB' : 'BnF'}</small></span><span class="mono muted">${fmt.format(recs)}</span></li>`)}</section>
       <section class="box"><h2>Translated into both</h2>${top(h.both.slice(0, 10), ([u, i, t, a, , , , f, d, o]) => `<li data-sel="w:${esc(u)}/${i}"><span class="t">${esc(t)} <small>${esc(a)}</small></span>${badges(f, d, o)}</li>`)}</section>
     </div>
-    <p class="foot-note">Sources: Bibliothèque nationale de France, 2025 cumulative national bibliography files (<a href="https://www.bnf.fr/fr/conditions-de-reutilisations-des-donnees-de-la-bnf">Licence Ouverte</a>); Deutsche Nationalbibliothek, complete title data of 13 October 2026 (CC0). Works are grouped by author, original language and original title; in a reviewed sample of 60 groups, 59 were correct. <a href="https://github.com/onerkoray/translationum/blob/main/docs/quality/phase1/README.md">Method and limits</a> · <a href="https://github.com/onerkoray/translationum/blob/main/datasets/README.md">Data</a>. Translationum is independent and not affiliated with UNESCO. Type: Inter and JetBrains Mono (OFL).</p>
+    <p class="foot-note">Sources: Bibliothèque nationale de France, 2025 cumulative national bibliography files (<a href="https://www.bnf.fr/fr/conditions-de-reutilisations-des-donnees-de-la-bnf">Licence Ouverte</a>); Deutsche Nationalbibliothek, complete title data of 13 October 2026 (CC0). Works are grouped by author, original language and original title; in a reviewed sample of 60 groups, 59 were correct. <a href="https://github.com/onerkoray/translationum/blob/main/docs/quality/phase1/README.md">Method and limits</a> · <a href="https://github.com/onerkoray/translationum/blob/main/datasets/README.md">Data</a>. Translationum is an independent project by <a href="https://korayoner.dev/koray-oner/">Koray Öner</a>, not affiliated with UNESCO. Type: Inter and JetBrains Mono (OFL).</p>
   </div>`;
 }
 
