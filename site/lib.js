@@ -90,10 +90,10 @@ export const timeline = ({ fr = [], de = [], xx = [], from = 1930, to = 2026, ev
 };
 
 // Source languages flowing into the two catalogues. rows: [[code, fr, de], ...].
-export const flow = (rows, { width = 640, height = 420, show = 11 } = {}) => {
+export const flow = (rows, { width = 640, height = 420, show = 11, compact = false } = {}) => {
   const top = rows.slice(0, show);
   const rest = rows.slice(show).reduce((a, r) => [a[0] + r[1], a[1] + r[2], a[2] + (r[3] || 0)], [0, 0, 0]);
-  const src = [...top.map(([c, f, d, x]) => ({ c, label: language(c), f, d, x: x || 0 })), { c: null, label: `${rows.length - show} other languages`, f: rest[0], d: rest[1], x: rest[2] }];
+  const src = [...top.map(([c, f, d, x]) => ({ c, label: language(c), f, d, x: x || 0 })), { c: null, label: compact ? `${rows.length - show} more` : `${rows.length - show} other languages`, f: rest[0], d: rest[1], x: rest[2] }];
   const tf = src.reduce((a, s) => a + s.f, 0), td = src.reduce((a, s) => a + s.d, 0), tx = src.reduce((a, s) => a + s.x, 0), total = tf + td + tx;
   const gapL = 5, gapR = 26, x0 = Math.min(150, width * .36), x1 = width - Math.min(150, width * .26), nw = 8, minH = 15;
   // Small languages get a readable minimum height; the rest share what is left.
@@ -133,12 +133,12 @@ export const flow = (rows, { width = 640, height = 420, show = 11 } = {}) => {
     }
     y += h + gapL;
   }
-  for (const [t, label, v] of [['f', 'into French', tf], ['d', 'into German', td], ['x', 'into other languages', tx]]) {
+  for (const [t, label, v] of compact ? [['f', 'French', tf], ['d', 'German', td], ['x', 'other', tx]] : [['f', 'into French', tf], ['d', 'into German', td], ['x', 'into other languages', tx]]) {
     const r = R[t];
     if (!v) continue;
     nodes += `<g class="dst"><rect x="${x1}" y="${r.y}" width="${nw}" height="${r.h}" fill="var(--${VAR[t]})"/>
       <text class="big" x="${x1 + nw + 10}" y="${r.y + r.h / 2 - 2}">${label}</text>
-      <text class="n" x="${x1 + nw + 10}" y="${r.y + r.h / 2 + 15}">${fmt.format(v)} records</text></g>`;
+      <text class="n" x="${x1 + nw + 10}" y="${r.y + r.h / 2 + 15}">${fmt.format(v)}${compact ? "" : " records"}</text></g>`;
   }
   return s + `<g>${ribs}</g>${nodes}</svg>`;
 };
