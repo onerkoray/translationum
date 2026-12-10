@@ -38,15 +38,14 @@ button { font: inherit; color: inherit; }
 kbd { font: 11px var(--mono); color: var(--muted); border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--raise); }
 
 /* frame */
-.app { display: grid; grid-template-columns: 240px minmax(0, 1fr) 380px; grid-template-rows: 48px minmax(0, 1fr); height: 100vh; }
+.app { display: grid; grid-template-columns: 240px minmax(0, 1fr) 380px; grid-template-rows: 56px minmax(0, 1fr) auto; height: 100vh; height: 100dvh; }
+.kd-foot { grid-column: 1 / -1; grid-row: 3; }
 .app.collapsed { grid-template-columns: 64px minmax(0, 1fr) 380px; }
 .app.noinspect { grid-template-columns: 240px minmax(0, 1fr) 0; }
 .app.collapsed.noinspect { grid-template-columns: 64px minmax(0, 1fr) 0; }
 .side { grid-column: 1; grid-row: 2; } .center { grid-column: 2; grid-row: 2; } .insp { grid-column: 3; grid-row: 2; }
 .top { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 14px; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
-.logo { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: linear-gradient(135deg, var(--fr) 0 50%, var(--de) 50% 100%); flex: none; }
-.logo::after { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--bg); }
 .brand small { font-weight: 400; color: var(--muted); }
 .cmdk { margin: 0 auto; width: min(520px, 46vw); display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--muted); cursor: pointer; }
 .cmdk:hover { border-color: var(--line2); }
@@ -211,17 +210,18 @@ mark { background: none; color: var(--fr); font-weight: 600; }
   .app, .app.collapsed, .app.noinspect, .app.collapsed.noinspect { grid-template-columns: 64px minmax(0, 1fr) 0; }
   .app .side h4, .app .side .lbl, .app .side .c, .app .meter, .app .flist, .app .byline { display: none; }
   .app .nav a { justify-content: center; }
-  .insp { position: fixed; right: 0; top: 48px; bottom: 0; width: min(420px, 100vw); z-index: 20; box-shadow: -20px 0 60px -20px rgba(0,0,0,.5); }
+  .insp { position: fixed; right: 0; top: 56px; bottom: 0; width: min(420px, 100vw); z-index: 20; box-shadow: -20px 0 60px -20px rgba(0,0,0,.5); }
   .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .grid2, .grid3 { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .app, .app.collapsed, .app.noinspect, .app.collapsed.noinspect { grid-template-columns: 0 minmax(0, 1fr) 0; grid-template-rows: 48px minmax(0, 1fr) 56px; }
-  .side { grid-row: 3; grid-column: 1 / -1; padding: 4px 6px; border: 0; border-top: 1px solid var(--line); overflow: hidden; }
+  .app, .app.collapsed, .app.noinspect, .app.collapsed.noinspect { grid-template-columns: 0 minmax(0, 1fr) 0; grid-template-rows: 56px minmax(0, 1fr) auto 56px; }
+  .kd-foot .kd-grow, .kd-foot > span:nth-last-of-type(1):not(.kd-by) { display: none; }
+  .side { grid-row: 4; grid-column: 1 / -1; padding: 4px 6px; border: 0; border-top: 1px solid var(--line); overflow: hidden; }
   .side .nav { display: flex; justify-content: space-around; }
   .side .nav a { width: auto; flex-direction: column; height: 46px; gap: 2px; font-size: 10.5px; justify-content: center; }
   .app .side .nav .lbl { display: block; }
-  .brand small, .brand .name, .cmdk kbd, #collapse { display: none; }
+  .brand small, .brand > span, .cmdk kbd, #collapse { display: none; }
   .cmdk { width: auto; flex: 1; min-width: 0; margin: 0; }
   .top { gap: 6px; padding: 0 8px 0 10px; }
   .desk { display: none; } .mob { display: inline; }
@@ -231,7 +231,8 @@ mark { background: none; color: var(--fr); font-weight: 600; }
   .row .badges { grid-row: 1 / span 2; grid-column: 2; }
   .row .a { grid-column: 1; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .insp { top: 48px; bottom: 56px; width: 100vw; }
+  .insp { top: 56px; bottom: 56px; width: 100vw; }
+  .kd-family nav { max-height: 60vh; overflow-y: auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .flow .rib { animation: pour .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * 40ms); }

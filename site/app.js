@@ -95,8 +95,7 @@ async function renderSide() {
     <h4>Original language</h4>${langs}<h4>Period</h4>${decades}</div>` : ''}
     <div class="meter"><b>${fmt.format(total)}</b> catalogued translations
       <div class="bar"><i style="width:${(100 * m.targets.fr) / total}%;background:var(--fr)"></i><i style="width:${(100 * m.targets.de) / total}%;background:var(--de)"></i><i style="width:${(100 * m.targets.xx) / total}%;background:var(--xx)"></i></div>
-      <p>Into French, German and other languages. ${Math.round((100 * grouped) / total)}% are grouped into works; the rest lack a recorded original title.</p></div>
-    <p class="byline">Built and maintained by <a href="https://korayoner.dev/koray-oner/">Koray Öner</a></p>`;
+      <p>Into French, German and other languages. ${Math.round((100 * grouped) / total)}% are grouped into works; the rest lack a recorded original title.</p></div>`;
 }
 side.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-tok]');
