@@ -1,5 +1,8 @@
 # Translationum
 
+<!-- project-logo -->
+<img src="brand/logo.svg" alt="Translationum logo" width="72">
+
 [![CI](https://github.com/onerkoray/translationum/actions/workflows/ci.yml/badge.svg)](https://github.com/onerkoray/translationum/actions/workflows/ci.yml)
 
 Translationum is a research project for tracing published translations across

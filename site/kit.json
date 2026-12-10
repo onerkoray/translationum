@@ -6,5 +6,6 @@
   "note": "An independent register, not affiliated with UNESCO. <a href=\"https://github.com/onerkoray/translationum/blob/main/docs/quality/phase1/README.md\">Method and limits</a>",
   "repo": "onerkoray/translationum",
   "licence": "Apache-2.0 · data CC BY 4.0",
+  "logo": "../brand/logo.svg",
   "brand_href": "#"
 }
