@@ -179,6 +179,8 @@ The workflow processes catalogue metadata. It does not fetch book contents.
 [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) ·
 [PostgreSQL schema](schema/001_init.sql)
 
+Source code · Software Heritage [`swh:1:rev:0015025541e77fe3a03a4e80eb9e41f43fb062e0`](https://archive.softwareheritage.org/swh:1:rev:0015025541e77fe3a03a4e80eb9e41f43fb062e0/)
+
 ## Licensing
 
 The code uses [Apache-2.0](LICENSE). The project's original derived outputs
