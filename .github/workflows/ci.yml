@@ -16,6 +16,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - name: Check for personal paths and cache files
+        shell: bash
+        run: |
+          # Check tracked files only. Never print a matching path or its contents.
+          git ls-files -z > "$RUNNER_TEMP/tracked-files"
+          if grep -ziE '(^|/)(__pycache__/|[^/]*\.py[co]$|\.DS_Store$|Thumbs\.db$)' "$RUNNER_TEMP/tracked-files" >/dev/null; then
+            echo "::error::Remove tracked bytecode or desktop cache files."
+            exit 1
+          fi
+          if git grep --cached -ailE '([a-z]:[\\/]+users[\\/]+|(^|[^[:alnum:]_./-])/(Users|home)/[^/[:space:]]+/)' -- >/dev/null; then
+            echo "::error::Remove local user directory paths from tracked files."
+            exit 1
+          else
+            result=$?
+            if [ "$result" -ne 1 ]; then exit "$result"; fi
+          fi
+
       - run: rustup toolchain install 1.89.0 --profile minimal --component rustfmt --component clippy
       - run: cargo +1.89.0 fmt --all -- --check
       - run: cargo +1.89.0 clippy --locked --workspace --all-targets -- -D warnings
