@@ -2,3 +2,7 @@
 /data/
 .claimtrace/
 .claimtrace-tool/
+
+# Python cache files may contain absolute source paths.
+__pycache__/
+*.py[cod]
